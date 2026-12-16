@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar UAS Kecerdasan Buatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Gaya Neo Brutalism: border hitam tebal, bayangan keras, warna cerah */
+:root{
+  --bg:#fdf3e7; --card:#fffdf8; --ink:#141414; --muted:#4a4a4a; --line:#141414;
+  --coral:#f46a63; --purple:#a685f0; --teal:#4fd1c5; --yellow:#fde36b; --orange:#f59e5b; --pink:#f9c4c4; --mint:#c9f2e6; --lilac:#e4dafc;
+  --pri:#141414; --pri-soft:#fde36b; --ok:#16855a; --ok-soft:#c9f2e6;
+  --warn:#141414; --warn-soft:#ffe0c2; --bad:#c62f27; --bad-soft:#f9c4c4;
+  --sp:#a685f0; --cf:#4fd1c5; --fz:#f46a63;
+  --bw:2.5px; --sh:4px 4px 0 #141414; --sh-sm:3px 3px 0 #141414; --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Space Grotesk","Lexend","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;
+  background-image:radial-gradient(#14141418 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--ink);font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--yellow)}
+code,pre{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+code{background:var(--lilac);padding:1px 6px;border:1.5px solid var(--ink);border-radius:5px}
+pre{background:#fff;color:var(--ink);padding:12px 14px;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh-sm);overflow:auto;line-height:1.45}
+pre code{background:none;border:none;padding:0}
+b,strong{font-weight:700}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 22px;background:var(--yellow);border-bottom:var(--bw) solid var(--ink)}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);white-space:nowrap;font-size:1.1rem;padding:4px 12px;background:#fff;border:var(--bw) solid var(--ink);border-radius:8px;box-shadow:var(--sh-sm)}
+.brand:hover{background:#fff}
+.topbar nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:700;border:var(--bw) solid var(--ink);background:#fff;box-shadow:var(--sh-sm);transition:transform .08s,box-shadow .08s}
+.topbar nav a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);background:#fff}
+.topbar nav a.active{background:var(--coral);color:#141414;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.menu-btn{display:none;margin-left:auto;border:var(--bw) solid var(--ink);background:#fff;border-radius:8px;font-size:20px;padding:2px 10px;cursor:pointer;box-shadow:var(--sh-sm)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+.foot{text-align:center;color:var(--ink);font-size:13px;padding:16px;font-weight:600;border-top:var(--bw) solid var(--ink);background:var(--pink)}
+
+h1{font-size:2rem;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.5px}
+h2{font-size:1.4rem;margin:.2em 0 .5em;font-weight:800}
+h3{margin:.8em 0 .4em;font-weight:800}
+h4{margin:1.1em 0 .4em;font-size:1.04rem;font-weight:800;display:inline-block;background:var(--yellow);padding:0 8px;border:2px solid var(--ink);border-radius:6px}
+.muted{color:var(--muted)}
+
+/* Kartu dan kotak */
+.card{background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
+.card .card{box-shadow:var(--sh-sm)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.grid2 .card:nth-child(1){background:var(--lilac)} .grid2 .card:nth-child(2){background:var(--mint)}
+.grid2 .card h4{background:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{border-radius:var(--r);padding:10px 14px;margin:14px 0;border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm)}
+.box.info{background:var(--lilac)}
+.box.tip{background:var(--mint)}
+.box.warn{background:var(--warn-soft)}
+.formula{background:#fff;border:var(--bw) solid var(--ink);border-left:10px solid var(--teal);border-radius:var(--r);padding:10px 14px;margin:12px 0;font-family:"Space Mono",ui-monospace,Consolas,monospace;font-size:.95rem;overflow-x:auto;box-shadow:var(--sh-sm)}
+.formula.big{font-size:1.08rem;text-align:center;border-left-color:var(--coral)}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;background:#fff;font-size:.95rem;border:var(--bw) solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm)}
+th,td{border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+tr>*:last-child{border-right:none} tr:last-child>td{border-bottom:none}
+th{background:var(--yellow);font-weight:800}
+.tablewrap{overflow-x:auto;padding:2px 6px 6px 2px}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:6px 0 6px 42px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:5px;width:28px;height:28px;border-radius:8px;background:var(--orange);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+
+/* Tombol */
+.btn{display:inline-block;border:var(--bw) solid var(--ink);background:var(--coral);color:var(--ink);padding:8px 16px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink);background:var(--coral)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.ok{background:var(--teal)}
+.btn:disabled{opacity:.5;cursor:default;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:6px 9px;border:var(--bw) solid var(--ink)!important;border-radius:8px!important;background:#fff;box-shadow:2px 2px 0 var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{background:#fffbe0;box-shadow:3px 3px 0 var(--coral)}
+input[type=number]{width:110px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--coral);vertical-align:middle}
+input[type=range]{accent-color:var(--coral)}
+
+/* Beranda */
+.hero{background:var(--yellow);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:18px;padding:28px 30px;margin-bottom:24px;box-shadow:6px 6px 0 var(--ink);position:relative;overflow:hidden}
+.hero::after{content:"✦";position:absolute;right:28px;top:18px;width:64px;height:64px;background:var(--coral);border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;font-size:30px}
+.hero h1{margin-top:0;font-size:2.4rem;padding-right:90px}
+.hero p{max-width:760px;font-weight:500}
+.dots{display:flex;gap:8px;margin-bottom:12px}
+.dots span{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.mcard{border-top-width:var(--bw)}
+.mcard h3{margin-top:0;background:var(--c);display:inline-block;padding:2px 10px;border:2px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+.bar{height:16px;background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;margin:10px 0}
+.bar>span{display:block;height:100%;background:var(--c,var(--coral));border-right:2px solid var(--ink)}
+.howto li{margin:4px 0}
+
+/* Materi */
+.mtabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.mtabs a{padding:7px 16px;border-radius:10px;border:var(--bw) solid var(--ink);background:#fff;text-decoration:none;color:var(--ink);font-weight:800;box-shadow:var(--sh-sm)}
+.mtabs a.active{background:var(--c);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;padding:10px}
+.side a{display:flex;gap:8px;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem;line-height:1.35;font-weight:500;border:2px solid transparent;margin-bottom:3px}
+.side a:hover{background:var(--lilac);border-color:var(--ink)}
+.side a.active{background:var(--yellow);border-color:var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.side .pg{flex:0 0 54px;color:var(--muted);font-size:.78rem;padding-top:1px;font-weight:700}
+.side .done::after{content:"✓";margin-left:auto;background:var(--teal);border:2px solid var(--ink);border-radius:6px;width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+.content h2 .pgtag{font-size:.8rem;font-weight:800;background:var(--teal);color:var(--ink);padding:2px 10px;border:2px solid var(--ink);border-radius:8px;vertical-align:middle;margin-right:8px;box-shadow:2px 2px 0 var(--ink)}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:var(--bw) dashed var(--ink);padding-top:16px;flex-wrap:wrap}
+
+/* Latihan */
+.soal{margin-bottom:22px}
+.soal .meta{font-size:.82rem;color:var(--muted);font-weight:600}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;color:var(--ink);background:var(--c);padding:1px 9px;border:2px solid var(--ink);border-radius:20px;margin-right:6px}
+.steplist{margin:12px 0 0;padding-left:0;list-style:none}
+.steplist li{padding:9px 13px;border:2px solid var(--ink);border-left:8px solid var(--purple);background:#fff;margin:8px 0;border-radius:8px;box-shadow:2px 2px 0 var(--ink);animation:pop .2s}
+.final{background:var(--mint)!important;border-left-color:var(--teal)!important}
+.fb{font-weight:800;margin-left:6px;padding:3px 10px;border-radius:8px}
+.fb.ok{background:var(--mint);border:2px solid var(--ink)} .fb.bad{background:var(--pink);border:2px solid var(--ink)}
+.fb:empty{display:none}
+@keyframes pop{from{opacity:0;transform:translate(-4px,-4px)}to{opacity:1}}
+.filter{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
+.filter a{padding:5px 14px;border-radius:20px;border:var(--bw) solid var(--ink);background:#fff;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:700;box-shadow:var(--sh-sm)}
+.filter a.active{background:var(--purple);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+/* Kuis */
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:11px 15px;border:var(--bw) solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .08s,box-shadow .08s}
+.opt:hover:not(:disabled){background:var(--yellow);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.opt.right{background:var(--teal)}
+.opt.wrong{background:var(--coral)}
+.qprog{font-size:.9rem;font-weight:700}
+.score{font-size:3rem;font-weight:800;display:inline-block;background:var(--yellow);padding:0 18px;border:var(--bw) solid var(--ink);border-radius:12px;box-shadow:var(--sh)}
+
+/* Lab */
+.labnav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.labnav a{padding:7px 14px;border-radius:10px;border:var(--bw) solid var(--ink);background:#fff;text-decoration:none;color:var(--ink);font-weight:800;box-shadow:var(--sh-sm)}
+.labnav a:nth-child(1).active{background:var(--purple)} .labnav a:nth-child(2).active{background:var(--teal)}
+.labnav a:nth-child(3).active{background:var(--orange)} .labnav a:nth-child(4).active{background:var(--yellow)} .labnav a:nth-child(5).active{background:var(--coral)}
+.labnav a.active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.form label{display:flex;flex-direction:column;font-size:.85rem;color:var(--ink);font-weight:700;gap:4px}
+canvas{max-width:100%;background:#fff;border:var(--bw) solid var(--ink);border-radius:12px;box-shadow:var(--sh-sm)}
+.rule-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px;border:2px solid var(--ink);border-radius:10px;margin:8px 0;background:var(--lilac);box-shadow:2px 2px 0 var(--ink)}
+.rule-row label{font-weight:600;color:var(--ink)}
+.fact{display:inline-block;padding:3px 11px;margin:4px;border-radius:20px;background:var(--lilac);border:2px solid var(--ink);font-weight:700;font-size:.9rem;box-shadow:2px 2px 0 var(--ink)}
+.fact.new{background:var(--teal)}
+.log li{margin:4px 0}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;max-height:300px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  .topbar{flex-wrap:wrap}
+  .topbar nav{display:none;width:100%}
+  .topbar nav.open{display:flex;flex-direction:column}
+  main{padding:18px 12px}
+  .hero h1{font-size:1.8rem}
+  .hero::after{display:none}
+}
+@media print{.topbar,.side,.navrow,.foot{display:none}.layout{display:block}body{background:#fff}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">Belajar UAS · Kecerdasan Buatan</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  <nav id="mainNav">
+    <a href="#home" data-nav="home">Beranda</a>
+    <a href="#materi/sp" data-nav="materi">Materi</a>
+    <a href="#latihan/semua" data-nav="latihan">Latihan</a>
+    <a href="#kuis" data-nav="kuis">Kuis</a>
+    <a href="#lab/chaining" data-nav="lab">Lab Hitung</a>
+    <a href="#rumus" data-nav="rumus">Rumus</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="foot">Materi: Sistem Pakar (5), Ketidakpastian (6), Fuzzy (7). Progres disimpan di browser ini.</footer>
+
+<script>
+/* Materi 5: Sistem Pakar Berbasis Aturan (Rule Base Expert System) — 55 halaman */
+window.MATERI = window.MATERI || {};
+window.MATERI.sp = {
+  id: "sp",
+  judul: "Sistem Pakar Berbasis Aturan",
+  sub: "Materi 5 · Rule Base Expert System · 55 halaman",
+  entries: [
+{
+p: "1–2", t: "Judul dan Outline",
+h: `
+<p>Materi ini membahas <b>sistem pakar berbasis aturan</b> (<i>rule-based expert system</i>). Urutan yang akan kamu pelajari:</p>
+<ol>
+<li><b>Pendahuluan</b>: apa itu sistem pakar.</li>
+<li><b>Komponen</b> sistem berbasis aturan: fakta, aturan, kriteria berhenti.</li>
+<li><b>Struktur</b> sistem pakar: knowledge base, database, inference engine, dll.</li>
+<li><b>Jenis</b>: forward chaining dan backward chaining.</li>
+<li><b>Kelebihan dan kekurangan</b>.</li>
+<li><b>Contoh</b> sistem pakar dan implementasinya dalam program.</li>
+</ol>
+<div class="box tip"><b>Fokus UAS:</b> bagian yang paling sering keluar biasanya struktur sistem pakar, perbedaan forward vs backward chaining, dan menelusuri rantai aturan (contoh obligasi).</div>`
+},
+{
+p: "3", t: "Pendahuluan: Apa Itu Sistem Pakar?",
+h: `
+<p><b>Sistem berbasis aturan</b> juga disebut <i>production system</i> atau <b>sistem pakar</b> (<i>expert system</i>).</p>
+<ul>
+<li><b>Sistem pakar</b> = program yang <b>meniru keahlian seorang pakar</b> di bidang tertentu untuk menyelesaikan masalah. Contoh: meniru dokter mendiagnosis penyakit.</li>
+<li>Pengetahuannya disimpan sebagai <b>kumpulan aturan</b> (rules) yang memberi tahu apa yang harus dilakukan atau disimpulkan.</li>
+<li>Sistem pakar bisa <b>berdialog</b> dengan pengguna (bertanya, menerima jawaban) lalu memberi <b>saran atau kesimpulan</b>.</li>
+</ul>
+<div class="box info"><b>Analogi:</b> bayangkan kamu menelepon dokter. Dokter bertanya "demam?", "batuk berapa lama?", lalu menyimpulkan. Sistem pakar melakukan hal yang sama, tetapi "isi kepala" dokter sudah ditulis menjadi aturan IF-THEN.</div>`
+},
+{
+p: "4", t: "Bentuk Paling Sederhana: Aturan IF-THEN",
+h: `
+<p>Sistem pakar paling sederhana dibuat dari <b>pernyataan (fakta)</b> dan <b>aturan</b>. Aturan ditulis sebagai:</p>
+<div class="formula">IF P THEN Q &nbsp;&nbsp;≡&nbsp;&nbsp; P ⇒ Q</div>
+<p>Aturan ini disebut <b>aturan IF-THEN</b> atau <b>aturan produksi</b>. Artinya: jika P benar, maka Q dapat disimpulkan (implikasi logika).</p>
+<p>Sebuah sistem pakar terdiri dari:</p>
+<ol>
+<li>himpunan <b>aturan</b> IF-THEN,</li>
+<li>himpunan <b>fakta</b>,</li>
+<li><b>interpreter</b> (mesin inferensi) yang mengendalikan kapan aturan dipakai berdasarkan fakta.</li>
+</ol>
+<div class="box warn"><b>Catatan penting:</b> area masalah <b>tidak boleh terlalu luas</b>. Jika terlalu luas, jumlah aturan menjadi sangat banyak dan penalaran menjadi tidak efisien. Karena itu sistem pakar biasanya untuk domain sempit (misalnya "penyakit paru pada anak", bukan "semua penyakit").</div>`
+},
+{
+p: "5–6", t: "Komponen Sistem Pakar",
+h: `
+<p>Ada tiga komponen dasar:</p>
+<table>
+<tr><th>Komponen</th><th>Penjelasan</th><th>Contoh</th></tr>
+<tr><td><b>Himpunan fakta</b></td><td>Pernyataan tentang kondisi awal sistem, berupa <b>data</b> dan <b>kondisi</b>.</td><td><code>suhu &lt; 0</code> (suhu = data, &lt; 0 = kondisi)</td></tr>
+<tr><td><b>Himpunan aturan</b></td><td>Semua tindakan untuk menyelesaikan masalah. Menghubungkan fakta di bagian IF dengan aksi di bagian THEN.</td><td>IF suhu &lt; 0 THEN cuaca dingin</td></tr>
+<tr><td><b>Kriteria berhenti</b></td><td>Kondisi yang menyatakan solusi sudah ditemukan, atau dipastikan tidak ada.</td><td>"Diagnosis ditemukan" atau "tidak ada aturan lagi yang bisa jalan"</td></tr>
+</table>
+<h4>Halaman 6: contoh interaksi komponen</h4>
+<table>
+<tr><th>Data</th><th>Conditions</th></tr>
+<tr><td>temperature</td><td>&lt;0, &gt;0</td></tr>
+<tr><td>wind blowing</td><td>strongly, gently</td></tr>
+<tr><td>road</td><td>slippery, not slippery</td></tr>
+<tr><td>weather</td><td>cold, warm, hot</td></tr>
+</table>
+<p>Aturannya: <code>IF temperature &lt; 0 AND wind is strongly OR road is slippery THEN weather is cold</code>. Bagian IF disebut <b>premis</b>, bagian THEN disebut <b>kesimpulan</b>.</p>
+<p>Ada <b>2 cara aturan menetapkan nilai baru</b> pada data:</p>
+<ul>
+<li><b>By assignment</b>: nilai variabel diisi langsung (misal <code>weather = cold</code>).</li>
+<li><b>By assertion</b>: menambahkan fakta baru ke memori kerja (misal menegaskan fakta "cuaca dingin" sebagai benar).</li>
+</ul>`
+},
+{
+p: "7", t: "Aturan: Antecedent dan Consequent",
+h: `
+<p>Setiap aturan punya <b>dua bagian</b>:</p>
+<table>
+<tr><th>Bagian</th><th>Nama lain</th><th>Isi</th></tr>
+<tr><td><b>IF</b></td><td><b>antecedent</b> / premise / condition</td><td>syarat yang harus dipenuhi</td></tr>
+<tr><td><b>THEN</b></td><td><b>consequent</b> / conclusion / action</td><td>kesimpulan atau tindakan</td></tr>
+</table>
+<div class="formula">IF premis<br>THEN tindakan</div>
+<p>Contoh: <code>IF musim adalah dingin THEN cuaca adalah dingin</code>.</p>
+<div class="box tip"><b>Hafalkan istilahnya:</b> antecedent = IF, consequent = THEN. Soal pilihan ganda sering menukar dua istilah ini.</div>`
+},
+{
+p: "8–9", t: "Aturan dengan Banyak Premis (AND / OR)",
+h: `
+<p>Premis bisa lebih dari satu, dihubungkan dengan <b>AND</b> atau <b>OR</b>.</p>
+<div class="grid2">
+<div class="card"><h4>AND</h4><p><b>Semua</b> premis harus benar.</p><pre>IF Musim Dingin
+AND temperatur &lt; 0 derajat
+AND Berangin
+THEN Cuaca adalah Dingin</pre></div>
+<div class="card"><h4>OR</h4><p><b>Cukup satu</b> premis benar.</p><pre>IF Musim Dingin
+OR temperatur &lt; 0 derajat
+OR Berangin
+THEN Cuaca adalah Dingin</pre></div>
+</div>
+<p><b>Halaman 9:</b> AND dan OR bisa dikombinasikan dalam satu aturan, misalnya <code>IF Musim Dingin AND temperatur &lt; 0 OR Berangin THEN Cuaca Dingin</code>.</p>
+<div class="box info"><b>Contoh cek:</b> Musim = dingin (benar), temperatur = 5° (salah), berangin = benar.<br>• Versi AND: tidak semua benar → aturan <b>tidak</b> berlaku.<br>• Versi OR: ada yang benar → aturan <b>berlaku</b>, cuaca dingin.</div>`
+},
+{
+p: "10", t: "Aturan dengan Banyak Akibat",
+h: `
+<p>Satu aturan juga boleh punya <b>banyak tindakan/kesimpulan</b> di bagian THEN:</p>
+<pre>IF Musim Dingin
+THEN Temperatur rendah
+     Jalan Licin
+     Ramalan Bersalju</pre>
+<p>Jika premis terpenuhi, <b>semua</b> kesimpulan di bagian THEN ditambahkan sebagai fakta baru sekaligus.</p>`
+},
+{
+p: "11–13", t: "Fungsi Dasar dan Struktur Sistem Pakar",
+h: `
+<p><b>Halaman 11 (diagram):</b> pengguna (<i>User</i>) memberikan <b>fakta</b> ke sistem pakar, lalu sistem pakar mengembalikan <b>keahlian</b> (<i>expertise</i>: saran/kesimpulan). Di dalam sistem pakar ada <b>Knowledge Base</b> dan <b>Inference Engine</b>.</p>
+<h4>Struktur lengkap sistem pakar (halaman 12–13)</h4>
+<table>
+<tr><th>Komponen</th><th>Fungsi</th></tr>
+<tr><td><b>Knowledge base</b> (basis pengetahuan)</td><td>Pengetahuan domain dalam bentuk aturan IF-THEN.</td></tr>
+<tr><td><b>Database</b> (working memory)</td><td>Himpunan <b>fakta</b> yang dicocokkan dengan bagian IF aturan.</td></tr>
+<tr><td><b>Inference engine</b> (mesin inferensi)</td><td>"Otak" yang memakai basis pengetahuan untuk menarik kesimpulan dan menyusun penalaran sampai solusi.</td></tr>
+<tr><td><b>Knowledge acquisition subsystem</b></td><td>Memeriksa dan memperbarui basis pengetahuan yang terus tumbuh; mendeteksi info tak-konsisten/tak-lengkap.</td></tr>
+<tr><td><b>Explanation subsystem</b></td><td>Menjelaskan ke pengguna <b>bagaimana</b> kesimpulan dicapai dan fakta apa yang dipakai (fasilitas "why/how").</td></tr>
+<tr><td><b>User interface</b></td><td>Komunikasi pengguna dan sistem: bahasa alami atau GUI bermenu.</td></tr>
+</table>
+<div class="box tip"><b>Cara mengingat:</b> Knowledge base = <i>buku resep</i>, Database = <i>bahan yang ada di dapur</i>, Inference engine = <i>koki</i> yang mencocokkan bahan dengan resep.</div>`
+},
+{
+p: "14–15", t: "Knowledge Engineering: Cara Membuat Sistem Pakar",
+h: `
+<p>Proses pembuatan sistem pakar disebut <b>knowledge engineering</b>:</p>
+<ol class="steps">
+<li><b>Knowledge engineer</b> berdialog dengan <b>pakar</b> untuk menggali pengetahuan.</li>
+<li>Knowledge engineer <b>mengodekan</b> pengetahuan itu secara eksplisit (menjadi aturan) ke dalam basis pengetahuan.</li>
+<li><b>Pakar mengevaluasi</b> sistem pakar dan memberi kritik ke knowledge engineer. Siklus berulang.</li>
+</ol>
+<p><b>Halaman 15 (diagram):</b> Human Expert ⇄ (dialog) ⇄ Knowledge Engineer → (explicit knowledge) → Knowledge Base, lalu ada panah balik dari Knowledge Base ke Human Expert (evaluasi).</p>
+<div class="box info"><b>Siapa itu knowledge engineer?</b> Orang (biasanya ahli IT) yang menjembatani pakar (misal dokter) dan komputer. Pakar tidak perlu bisa coding.</div>`
+},
+{
+p: "16", t: "Cara Kerja Penalaran (Siklus Inferensi)",
+h: `
+<ol class="steps">
+<li>Mulai dari <b>rule-base</b> (semua aturan) dan <b>working memory</b> (fakta awal, boleh kosong).</li>
+<li>Sistem <b>menguji kondisi IF</b> semua aturan. Aturan yang kondisinya terpenuhi dikumpulkan menjadi <b>himpunan konflik</b> (<i>conflict set</i>).</li>
+<li>Satu aturan dipilih dan <b>dieksekusi</b>: aksi THEN-nya dijalankan. Aksi bisa mengubah working memory (menambah fakta), mengubah rule-base, atau melakukan hal lain.</li>
+<li><b>Loop</b> diulang sampai <b>kriteria berhenti</b>: tidak ada lagi aturan yang terpenuhi, atau ada aturan yang memerintahkan berhenti.</li>
+</ol>
+<div class="box tip"><b>Istilah penting:</b> <i>conflict set</i> = kumpulan aturan yang "siap jalan" pada satu putaran.</div>`
+},
+{
+p: "17", t: "Jenis: Forward Chaining vs Backward Chaining",
+h: `
+<div class="grid2">
+<div class="card"><h4>Forward chaining</h4><p>Mulai dari <b>fakta awal</b>, terus jalankan aturan untuk mendapat kesimpulan baru.</p><p><b>Data-driven</b>. Pertanyaan khasnya: <i>"Apa yang bisa terjadi selanjutnya?"</i></p></div>
+<div class="card"><h4>Backward chaining</h4><p>Mulai dari <b>hipotesis/goal</b>, cari aturan yang bisa membuktikannya, buat sub-goal baru sampai ketemu fakta.</p><p><b>Goal-driven</b>. Pertanyaan khasnya: <i>"Mengapa ini terjadi?"</i></p></div>
+</div>`
+},
+{
+p: "18–19", t: "Contoh Obligasi: Forward Chaining",
+h: `
+<p>Aturan:</p>
+<pre>R1: IF suku bunga turun        THEN harga obligasi naik
+R2: IF suku bunga naik         THEN harga obligasi turun
+R3: IF suku bunga tidak berubah THEN harga obligasi tidak berubah
+R4: IF dolar naik              THEN suku bunga turun
+R5: IF dolar turun             THEN suku bunga naik
+R6: IF harga obligasi turun    THEN beli obligasi</pre>
+<p><b>Pertanyaan:</b> diketahui dolar turun. Apakah sebaiknya membeli obligasi?</p>
+<h4>Penyelesaian forward chaining (dari fakta ke kesimpulan)</h4>
+<ol class="steps">
+<li>Fakta: <b>dolar turun</b>. Aturan yang IF-nya cocok: <b>R5</b> → suku bunga <b>naik</b>.</li>
+<li>Fakta baru "suku bunga naik" cocok dengan <b>R2</b> → harga obligasi <b>turun</b>.</li>
+<li>Fakta baru "harga obligasi turun" cocok dengan <b>R6</b> → <b>beli obligasi</b>.</li>
+</ol>
+<div class="formula">dolar turun →(R5)→ suku bunga naik →(R2)→ harga obligasi turun →(R6)→ BELI OBLIGASI</div>
+<p>Jawaban: <b>ya, beli obligasi</b>. Coba sendiri di <a href="#lab/chaining">Lab Chaining</a>.</p>`
+},
+{
+p: "20", t: "Diagram Mesin Inferensi Forward Chaining",
+h: `
+<p>Diagramnya: Fact 1 <b>AND</b> Fact 2 → Decision 1; Fact 3 <b>OR</b> Fact 4 → Decision 2; Decision 1 <b>AND</b> Decision 2 → Decision 4.</p>
+<p>Arah panah <b>dari kiri (fakta) ke kanan (keputusan)</b>. Sistem mengumpulkan fakta dulu, lalu bergerak ke keputusan.</p>
+<div class="box info">Contoh: jika Fact 1, Fact 2, dan Fact 4 benar → Decision 1 benar (AND terpenuhi), Decision 2 benar (OR cukup satu) → Decision 4 benar.</div>`
+},
+{
+p: "21–22", t: "Contoh Obligasi: Backward Chaining",
+h: `
+<p>Sekarang kita mulai dari <b>goal</b>: "beli obligasi". Apakah bisa dibuktikan?</p>
+<ol class="steps">
+<li>Goal <b>beli obligasi</b>. Aturan yang THEN-nya "beli obligasi" adalah <b>R6</b>. Sub-goal: buktikan <b>harga obligasi turun</b>.</li>
+<li>Aturan yang THEN-nya "harga obligasi turun" adalah <b>R2</b>. Sub-goal: buktikan <b>suku bunga naik</b>.</li>
+<li>Aturan yang THEN-nya "suku bunga naik" adalah <b>R5</b>. Sub-goal: <b>dolar turun</b>. Ini <b>fakta yang diketahui</b>. ✓</li>
+<li>Semua sub-goal terbukti, maka goal "beli obligasi" <b>benar</b>.</li>
+</ol>
+<p><b>Halaman 22 (diagram):</b> sama dengan diagram forward, tetapi panahnya <b>terbalik</b>: dari Decision 4 ke Decision 1 dan 2, lalu ke Fact 1–4.</p>
+<div class="box tip">Perhatikan: hasil forward dan backward sama (beli obligasi). Yang berbeda adalah <b>arah penelusurannya</b>.</div>`
+},
+{
+p: "23", t: "Tabel Perbandingan Forward vs Backward",
+h: `
+<table>
+<tr><th>No</th><th>Forward Chaining</th><th>Backward Chaining</th></tr>
+<tr><td>1</td><td>Mulai dari <b>fakta</b>, terapkan aturan sampai mencapai goal</td><td>Mulai dari <b>goal</b>, mundur lewat aturan mencari fakta pendukung</td></tr>
+<tr><td>2</td><td><b>Bottom-up</b></td><td><b>Top-down</b></td></tr>
+<tr><td>3</td><td><b>Data-driven</b></td><td><b>Goal-driven</b></td></tr>
+<tr><td>4</td><td>Strategi pencarian <b>breadth-first</b> (BFS)</td><td>Strategi pencarian <b>depth-first</b> (DFS)</td></tr>
+<tr><td>5</td><td>Menguji <b>semua</b> aturan yang tersedia</td><td>Hanya menguji <b>sedikit</b> aturan yang diperlukan</td></tr>
+<tr><td>6</td><td>Cocok untuk <b>planning, monitoring, control, interpretasi</b></td><td>Cocok untuk <b>diagnosis, preskripsi, debugging</b></td></tr>
+</table>
+<div class="box tip"><b>Trik hafalan:</b> <b>F</b>orward = <b>F</b>akta dulu = BFS = monitoring. <b>B</b>ackward = goal (hipotesis) dulu = DFS = diagnosis (dokter menduga penyakit lalu mencari gejala).</div>`
+},
+{
+p: "24–25", t: "Kapan Memakai Forward atau Backward?",
+h: `
+<p>Pertama, <b>amati cara pakar</b> menyelesaikan masalah:</p>
+<ul>
+<li>Pakar mengumpulkan semua informasi dulu, lalu menyimpulkan apa saja yang bisa → <b>forward chaining</b>.</li>
+<li>Pakar mulai dengan dugaan solusi, lalu mencari fakta untuk membuktikannya → <b>backward chaining</b>.</li>
+</ul>
+<h4>Alasan umum (halaman 25)</h4>
+<table>
+<tr><th>Forward chaining dipilih jika…</th><th>Backward chaining dipilih jika…</th></tr>
+<tr><td>Semua/sebagian besar data <b>sudah tersedia</b> di soal</td><td>Data <b>belum tersedia</b>/sulit didapat, tetapi bisa ditanyakan saat dibutuhkan</td></tr>
+<tr><td>Ada sangat banyak tujuan potensial, tetapi hanya sedikit yang tercapai</td><td>Banyak aturan cocok dengan fakta sehingga muncul banyak kesimpulan; memilih tujuan memangkas ruang pencarian</td></tr>
+<tr><td><b>Sulit</b> merumuskan tujuan/hipotesis</td><td><b>Mudah</b> merumuskan tujuan/hipotesis</td></tr>
+</table>`
+},
+{
+p: "26", t: "Pakar vs Sistem Pakar",
+h: `
+<table>
+<tr><th>Faktor</th><th>Pakar (manusia)</th><th>Sistem Pakar</th></tr>
+<tr><td>Waktu tersedia</td><td>Hari kerja</td><td>Setiap saat</td></tr>
+<tr><td>Geografis</td><td>Lokal/tertentu</td><td>Di mana saja</td></tr>
+<tr><td>Keamanan</td><td>Tidak tergantikan</td><td>Dapat diganti</td></tr>
+<tr><td>Dapat habis (perishable)</td><td>Ya (pensiun, meninggal)</td><td>Tidak</td></tr>
+<tr><td>Performa</td><td>Bervariasi</td><td>Konsisten</td></tr>
+<tr><td>Kecepatan</td><td>Bervariasi</td><td>Konsisten</td></tr>
+<tr><td>Biaya</td><td>Tinggi</td><td>Terjangkau</td></tr>
+</table>`
+},
+{
+p: "27–28", t: "Keuntungan dan Kelemahan Sistem Pakar",
+h: `
+<div class="grid2">
+<div class="card"><h4>Keuntungan</h4><ol type="a">
+<li><b>Easy to replicate</b>: mudah digandakan.</li>
+<li><b>Availability</b>: mudah diproduksi massal, selalu tersedia.</li>
+<li><b>Less production cost</b>: biaya masuk akal.</li>
+<li><b>Speed</b>: cepat.</li>
+<li><b>Less error rate</b>: potensi error lebih rendah dari manusia.</li>
+<li><b>Reducing risk</b>: bisa bekerja di lingkungan berbahaya.</li>
+<li><b>Steady response</b>: stabil, tidak butuh motivasi.</li>
+</ol></div>
+<div class="card"><h4>Kelemahan</h4><ol>
+<li>Tidak bisa menangani pengetahuan yang <b>tidak konsisten</b>.</li>
+<li>Tidak selalu mudah mengodekan pengetahuan menjadi aturan.</li>
+<li>Pakar sering tidak sadar cara berpikirnya sendiri (sulit dijelaskan).</li>
+<li>Validasi/verifikasi sistem besar sangat sulit.</li>
+<li>Jika aturan banyak, efek penambahan aturan baru sulit dinilai.</li>
+<li>Tidak punya penilaian, intuisi, dan <i>common sense</i>.</li>
+<li>Tidak bisa merespons secara kreatif pada keadaan tidak biasa.</li>
+<li>Kurang fleksibel; pertanyaannya standar dan tidak bisa berubah.</li>
+<li>Tidak 100% benar, jadi harus diuji ulang sebelum dipakai.</li>
+</ol></div>
+</div>
+<div class="box warn">Kesimpulan slide: <b>peran manusia tetap menjadi faktor yang dominan</b>.</div>`
+},
+{
+p: "29–34", t: "Contoh Aplikasi: Identifikasi dan Sistem Pakar Buah",
+h: `
+<p>Halaman 30–32 menampilkan contoh dari situs Mcgoo: sistem pakar untuk <b>mengidentifikasi koin Australia</b>, <b>bendera Australia</b>, dan <b>kapal layar</b>. Polanya sama: sistem bertanya ciri-ciri satu per satu, lalu menyimpulkan objeknya.</p>
+<h4>Contoh dialog sistem pakar buah (halaman 33–34)</h4>
+<pre>SP: Apakah buah berbentuk bulat?                                  U: Ya
+SP: Hijau ketika muda dan kuning ketika tua?                      U: Tidak
+SP: Hijau ketika muda dan merah ketika tua?                       U: Ya
+SP: Apakah berbatang?                                             U: Ya
+SP: Menurut pengetahuan saya, APEL memenuhi kriteria buah tersebut.</pre>
+<p>Ini contoh <b>backward chaining</b> yang khas: sistem punya hipotesis (misalnya "apel"), lalu menanyakan fakta yang diperlukan untuk membuktikannya. Aturannya kira-kira:</p>
+<pre>IF bulat AND (hijau→merah) AND berbatang THEN APEL</pre>`
+},
+{
+p: "35–44", t: "Contoh Sistem Pakar Nyata (Tangkapan Layar)",
+h: `
+<p>Halaman-halaman ini berisi tangkapan layar aplikasi sistem pakar:</p>
+<ul>
+<li><b>Diagnosis penyakit paru-paru pada anak</b> (hal. 35).</li>
+<li><b>Konsultasi hukum</b> (hal. 36–37).</li>
+<li><b>Diagnosis penyakit epilepsi</b> (hal. 38–44): ada menu akuisisi pengetahuan (menambah aturan gejala), diagnosis, terapi, dan daftar aturan. Aturannya berbentuk "JIKA mengalami gejala … DAN mengalami gejala … MAKA menderita … dengan CF 0.7".</li>
+</ul>
+<div class="box info">Perhatikan contoh epilepsi memakai <b>CF (certainty factor)</b>. Ini jembatan ke materi berikutnya (Ketidakpastian): aturan pakar sering tidak 100% pasti.</div>
+<p>Yang perlu kamu tangkap: setiap aplikasi punya <b>antarmuka pengguna</b>, <b>menu akuisisi pengetahuan</b> (untuk menambah aturan), dan <b>mesin inferensi</b> yang menjalankan konsultasi. Sesuai struktur di halaman 12–13.</p>`
+},
+{
+p: "45–47", t: "Implementasi: Hard-Coded vs Soft-Coded AI",
+h: `
+<p><b>Kasus (hal. 45):</b> sistem pakar untuk menentukan apakah seseorang boleh melamar kerja:</p>
+<ul><li>Laki-laki: boleh jika umur <b>&lt; 35</b>.</li><li>Perempuan: boleh jika umur <b>&lt; 30</b>.</li></ul>
+<div class="grid2">
+<div class="card"><h4>Hard-coded (hal. 46)</h4><p>Aturan ditulis langsung sebagai if-else di program:</p><pre>IF (male) THEN
+  IF (age &lt; 35) THEN Accept ELSE Reject
+ELSE
+  IF (age &lt; 30) THEN Accept ELSE Reject</pre><p>Kelemahan: setiap aturan berubah, <b>kode harus diubah</b>.</p></div>
+<div class="card"><h4>Soft-coded (hal. 47)</h4><p>Aturan disimpan terpisah (tabel/file = <b>knowledge base</b>). Program hanya berisi <b>loop inferensi</b> yang membaca tabel itu.</p><p>Keuntungan: kode kecil, <b>fleksibel</b> saat pengetahuan diperbarui. Di AI, file seperti ini disebut "inference engine", "knowledge base", "model", atau "hasil training".</p></div>
+</div>`
+},
+{
+p: "48–50", t: "Tabel Inferensi dan Pseudocode",
+h: `
+<p><b>Representasi sederhana (hal. 48)</b>: tabel keputusan dan pohon keputusan.</p>
+<table><tr><th>Gender</th><th>Age</th><th>Conclusion</th></tr>
+<tr><td>Male</td><td>&lt;35</td><td>Accept</td></tr><tr><td>Male</td><td>≥35</td><td>Reject</td></tr>
+<tr><td>Female</td><td>&lt;30</td><td>Accept</td></tr><tr><td>Female</td><td>≥30</td><td>Reject</td></tr></table>
+<p><b>Tabel inferensi (hal. 49)</b>:</p>
+<table><tr><th>Rule</th><th>Statement</th><th>Option 1</th><th>Option 2</th><th>Is Conclusion?</th></tr>
+<tr><td>Start</td><td>What is your gender?</td><td>R1</td><td>R2</td><td>No</td></tr>
+<tr><td>R1</td><td>Is your age less than 35?</td><td>C1</td><td>C2</td><td>No</td></tr>
+<tr><td>R2</td><td>Is your age less than 30?</td><td>C1</td><td>C2</td><td>No</td></tr>
+<tr><td>C1</td><td>Application Accepted</td><td>-</td><td>-</td><td>Yes</td></tr>
+<tr><td>C2</td><td>Application Rejected</td><td>-</td><td>-</td><td>Yes</td></tr></table>
+<p><b>Pseudocode (hal. 50)</b>:</p>
+<pre>Used_Rule ← Start
+While (Used_Rule.Is_Conclusion = false) do
+    Ask Used_Rule.Statement to User
+    Used_Rule ← Option_Chosen_By_User
+Endwhile
+Write Used_Rule.Statement to User</pre>
+<div class="box info"><b>Telusuri:</b> perempuan umur 32. Start → pilih Female → R2 ("umur &lt; 30?") → jawab No (Option 2) → C2 → <b>Application Rejected</b>.</div>`
+},
+{
+p: "51–52", t: "Tabel Inferensi Kasus Obligasi",
+h: `
+<p><b>Soal (hal. 51):</b> buat tabel inferensi dari aturan obligasi R1–R6.</p>
+<p><b>Jawaban (hal. 52):</b></p>
+<table><tr><th>Rule</th><th>Condition</th><th>Consequence</th><th>Rule to Go</th></tr>
+<tr><td>R1</td><td>suku bunga turun</td><td>harga obligasi naik</td><td>C1</td></tr>
+<tr><td>R2</td><td>suku bunga naik</td><td>harga obligasi turun</td><td>R6</td></tr>
+<tr><td>R3</td><td>suku bunga tetap</td><td>harga obligasi tetap</td><td>C1</td></tr>
+<tr><td>R4</td><td>dolar naik</td><td>suku bunga turun</td><td>R1</td></tr>
+<tr><td>R5</td><td>dolar turun</td><td>suku bunga naik</td><td>R2</td></tr>
+<tr><td>R6</td><td>harga obligasi turun</td><td>beli obligasi</td><td>C2</td></tr>
+<tr><td>C1</td><td>jangan beli obligasi</td><td>-</td><td>Stop</td></tr>
+<tr><td>C2</td><td>beli obligasi</td><td>-</td><td>Stop</td></tr></table>
+<p><b>Cara membaca "Rule to Go":</b> setelah konsekuensi suatu aturan didapat, aturan mana yang memakai konsekuensi itu sebagai kondisi? Misalnya R5 menghasilkan "suku bunga naik", yang menjadi kondisi R2, maka R5 → R2.</p>
+<div class="box info">Telusuri: dolar naik → R4 → R1 → C1 (jangan beli). Dolar turun → R5 → R2 → R6 → C2 (beli).</div>`
+},
+{
+p: "53–55", t: "Siapa yang Membuat Tabel Inferensi? dan Penutup",
+h: `
+<p>Dalam AI praktis, "model" (tabel inferensi/basis pengetahuan) bisa dibangun lewat <b>training</b>: kumpulkan semua data, lalu olah menjadi "otak". Ini disebut proses <b>machine learning</b>, yang dibahas di pertemuan lain.</p>
+<div class="box tip"><b>Ringkasan Materi 5:</b><br>1. Sistem pakar meniru keahlian pakar dengan aturan IF-THEN.<br>2. Komponen: fakta, aturan, kriteria berhenti. Struktur: knowledge base, database, inference engine, akuisisi pengetahuan, penjelasan, antarmuka.<br>3. Forward = data-driven, BFS, monitoring. Backward = goal-driven, DFS, diagnosis.<br>4. Soft-coded memisahkan basis pengetahuan dari mesin inferensi.</div>`
+}
+  ]
+};
+
+</script>
+<script>
+/* Materi 6: Metode untuk Ketidakpastian (Certainty Factor dan Bayes) — 125 halaman */
+window.MATERI = window.MATERI || {};
+window.MATERI.cf = {
+  id: "cf",
+  judul: "Ketidakpastian: Certainty Factor dan Bayes",
+  sub: "Materi 6 · Uncertainty v3.6 · 125 halaman",
+  entries: [
+{
+p: "1–5", t: "Pembuka, Capaian, dan Outline",
+h: `
+<p>Materi 6 (RPS minggu 11) membahas cara sistem pakar menangani <b>ketidakpastian</b>. <b>Kuis 2 pada minggu 13 mencakup materi ini.</b></p>
+<h4>Capaian pembelajaran</h4>
+<ol>
+<li>Membedakan ketidakpastian karena <b>informasi belum lengkap</b> dengan <b>ketidaktegasan batas kategori</b> (fuzzy).</li>
+<li>Menerapkan <b>teorema Bayes</b> untuk memutakhirkan keyakinan berdasarkan bukti baru.</li>
+<li>Menjelaskan asumsi <b>kebebasan bersyarat</b> dan akibatnya bila tidak terpenuhi.</li>
+<li>Menghitung dan menggabungkan <b>certainty factor</b> pada aturan berantai.</li>
+<li>Menambahkan derajat keyakinan pada basis aturan (minggu 9–10).</li>
+<li>Menjelaskan mengapa CF <b>tidak berdasar probabilitas yang ketat</b>.</li>
+</ol>
+<h4>Outline</h4>
+<ol><li>Ketidakpastian dan Certainty Factor</li><li>Dasar Peluang</li><li>Teorema Bayes</li><li>Penalaran Bayes dan Jaringan Bayes</li><li>Batas dan Perbandingan</li></ol>`
+},
+{
+p: "6–7", t: "Mengapa Aturan Pakar Tidak Selalu Pasti",
+h: `
+<p>Di minggu 9–10, aturan dianggap <b>tegas</b>: <code>IF dolar naik THEN suku bunga turun</code> pasti benar atau salah.</p>
+<p>Padahal pakar sungguhan bicara seperti ini:</p>
+<ul><li>"<i>Biasanya</i> suku bunga turun"</li><li>"<i>Kemungkinan besar</i> hama wereng"</li><li>"<i>Hampir pasti</i> penyebabnya busi"</li></ul>
+<p>Maka sistem pakar butuh <b>tiga kemampuan</b>:</p>
+<ol><li><b>Mewakili</b> derajat keyakinan sebagai angka.</li><li><b>Menghitung</b> keyakinan sepanjang rantai aturan.</li><li><b>Menyampaikan</b> keyakinan itu kepada pengguna.</li></ol>`
+},
+{
+p: "8", t: "Empat Sumber Ketidakpastian",
+h: `
+<table>
+<tr><th>Sumber</th><th>Contoh</th><th>Akibat pada aturan</th></tr>
+<tr><td><b>Informasi tidak lengkap</b></td><td>Sensor kelembapan rusak; petani tidak tahu varietas padinya.</td><td>Premis tidak bisa dipastikan benar atau salah.</td></tr>
+<tr><td><b>Data tidak akurat</b></td><td>Pengukuran ada error; user menjawab "sepertinya iya".</td><td>Premis benar hanya sampai tingkat tertentu.</td></tr>
+<tr><td><b>Pakar hanya tahu kecenderungan</b></td><td>"Daun menguning <i>biasanya</i> kelebihan air."</td><td>Aturan benar pada umumnya, bukan selalu.</td></tr>
+<tr><td><b>Aturan punya pengecualian</b></td><td>"Dolar naik, suku bunga turun", kecuali saat krisis.</td><td>Kesimpulan bisa meleset walau premis terpenuhi.</td></tr>
+</table>
+<div class="box tip">Kalimat kunci slide: <b>ketidakpastian bukan cacat; yang berbahaya adalah sistem yang menyembunyikannya.</b></div>`
+},
+{
+p: "9", t: "Tiga Metode Menangani Ketidakpastian",
+h: `
+<table>
+<tr><th></th><th>Certainty Factor</th><th>Teorema Bayes</th><th>Logika Fuzzy</th></tr>
+<tr><td>Untuk</td><td>Fakta/aturan yang belum pasti</td><td>Ketidakpastian sebagai <b>peluang</b></td><td><b>Batas kategori</b> yang tidak tegas</td></tr>
+<tr><td>Nilai</td><td>Satu angka, <b>−1 sampai 1</b></td><td>Peluang <b>0 sampai 1</b>, berubah tiap ada bukti</td><td>Derajat keanggotaan <b>0 sampai 1</b> (bukan peluang)</td></tr>
+<tr><td>Asal</td><td>Penilaian pakar (heuristik)</td><td>Peluang dari pakar atau data</td><td>Nilai pasti, batas kategorinya kabur</td></tr>
+<tr><td>Dibahas</td><td>Bagian 1</td><td>Bagian 2–4</td><td>Materi 7</td></tr>
+</table>
+<div class="box warn"><b>Sering ditanya:</b> CF rentangnya <b>−1 s.d. 1</b>, peluang dan derajat fuzzy <b>0 s.d. 1</b>.</div>`
+},
+{
+p: "10–11", t: "Konsep Certainty Factor (CF)",
+h: `
+<p><b>Certainty factor</b> (faktor kepastian) memakai pendekatan <b>heuristik</b>. Pakar memberi bobot keyakinan dengan istilah seperti "tidak mungkin", "mungkin", "sangat mungkin", "hampir pasti".</p>
+<ul>
+<li>CF <b>bukan peluang</b> dan <b>bukan nilai kebenaran</b>. CF adalah heuristik dari pengalaman.</li>
+<li>CF menyatakan seberapa akurat, benar, dan andal suatu dugaan.</li>
+</ul>
+<h4>CF dapat dipasang pada (hal. 11)</h4>
+<table>
+<tr><th>Pada</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td>1. Fakta/premis</td><td>Derajat percaya (atau tidak percaya) pada fakta</td><td>Demam tinggi pada pasien, CF = 0.8</td></tr>
+<tr><td>2. Rule</td><td>Derajat konfirmasi (atau diskonfirmasi) hipotesis</td><td>JIKA demam tinggi MAKA DBD, CF rule = 0.7</td></tr>
+<tr><td>3. Keduanya</td><td>Nilainya dikombinasikan</td><td>0.8 × 0.7 = 0.56 → dugaan DBD cukup kuat</td></tr>
+</table>`
+},
+{
+p: "12–13", t: "Arti Nilai CF dan Istilahnya",
+h: `
+<p>Hipotesis: "pasien menderita DBD".</p>
+<table>
+<tr><th>CF mendekati −1</th><th>CF sekitar 0</th><th>CF mendekati 1</th></tr>
+<tr><td>Bukti <b>menolak</b> hipotesis makin kuat. Contoh: tidak demam, trombosit normal → hampir pasti bukan DBD.</td><td>Ada bukti pendukung dan penentang → <b>belum bisa disimpulkan</b>. Contoh: demam tinggi tapi trombosit normal.</td><td>Bukti <b>mendukung</b> makin kuat. Contoh: demam, bintik merah, trombosit turun → hampir pasti DBD.</td></tr>
+</table>
+<h4>Tabel istilah (hal. 13)</h4>
+<table>
+<tr><th>Istilah</th><th>CF (umum)</th><th>CF (lebih spesifik)</th></tr>
+<tr><td>Pasti</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>Hampir pasti</td><td>0.8</td><td>0.7</td></tr>
+<tr><td>Sangat mungkin</td><td>–</td><td>0.6</td></tr>
+<tr><td>Mungkin</td><td>0.5</td><td>0.4</td></tr>
+<tr><td>Tidak diketahui</td><td>0</td><td>0</td></tr>
+<tr><td>Mungkin tidak</td><td>−0.5</td><td>−0.4</td></tr>
+<tr><td>Sangat mungkin tidak</td><td>–</td><td>−0.6</td></tr>
+<tr><td>Hampir pasti tidak</td><td>−0.8</td><td>−0.7</td></tr>
+<tr><td>Pasti tidak</td><td>−1.0</td><td>−1.0</td></tr>
+</table>`
+},
+{
+p: "14–15", t: "Bentuk Rule CF dan Tiga Nilai CF",
+h: `
+<div class="formula">IF E (bukti) THEN H (hipotesis) {CF}</div>
+<p>CF di sini = kepercayaan pada H <b>dengan syarat</b> E terjadi.</p>
+<p>Dalam satu rule ada <b>tiga</b> nilai CF berbeda yang sering tertukar:</p>
+<table>
+<tr><th>Simbol</th><th>Arti</th><th>Sumber</th></tr>
+<tr><td><b>CF(E)</b></td><td>Kepercayaan pada bukti</td><td>Fakta pasien/pengguna. <b>Boleh negatif.</b> Berbeda tiap pasien.</td></tr>
+<tr><td><b>CF(H|E)</b></td><td>CF pada H bila E pasti benar</td><td>Ditulis pakar di rule. Disebut juga <b>CF rule</b>. Tetap.</td></tr>
+<tr><td><b>CF(H)</b></td><td>Hasil untuk hipotesis</td><td>Dihitung: CF(E) × CF(H|E) jika CF(E) &gt; 0, selain itu 0.</td></tr>
+</table>`
+},
+{
+p: "16", t: "Contoh: Menghitung CF(H)",
+h: `
+<p><b>Soal:</b> Rule: IF demam tinggi THEN DBD {CF = 0.7}. Pasien: demam tinggi CF = 0.8. Berapa CF(DBD)?</p>
+<ol class="steps">
+<li><b>Cek CF(E)</b>: 0.8 &gt; 0, maka rule berlaku.</li>
+<li><b>Kalikan</b>: CF(H) = CF(E) × CF(H|E) = 0.8 × 0.7 = <b>0.56</b>.</li>
+</ol>
+<div class="box warn"><b>Jika CF(E) ≤ 0</b>, misal −0.2: rule <b>tidak berlaku</b>, CF(H) = <b>0</b>, bukan −0.2 × 0.7 = −0.14. Ini jebakan yang sering muncul!</div>
+<p>Jika premis banyak: CF(E) = <b>min</b> (AND) atau <b>max</b> (OR), lalu dikali CF rule.</p>`
+},
+{
+p: "17–19", t: "Evidence Tidak Pasti dan Rantai Aturan",
+h: `
+<p>Rule 1: IF A THEN B {0.4}. Rule 2: IF B THEN C {0.3}.</p>
+<p>Jika A pasti benar, fakta B diperkirakan dengan CF 0.4. Jika A tidak pasti, CF-nya dirambatkan:</p>
+<div class="formula">CF(A) = 0.9 → CF(B) = 0.9 × 0.4 = 0.36 → CF(C) = 0.36 × 0.3 = 0.108</div>
+<p>CF(B) hasil Rule 1 menjadi <b>evidence</b> untuk Rule 2.</p>
+<h4>Rumus umum (hal. 19)</h4>
+<div class="formula">CF(H) = CF(E) × CF(rule) &nbsp; jika CF(E) &gt; 0<br>CF(H) = 0 &nbsp; selain itu</div>
+<p>Contoh: IF E THEN H {0.6}, CF(E) = −0.2 → E tidak bisa dikatakan benar, rule tidak berlaku, CF(H) = 0 ("tidak tahu", bukan "salah").</p>`
+},
+{
+p: "20–21", t: "Kasus Rantai: Daun Menguning",
+h: `
+<p>Rule 1: IF daun menguning THEN kelebihan air {0.6}. Rule 2: IF kelebihan air THEN akar busuk {0.7}. CF(daun menguning) = 0.8.</p>
+<ol class="steps">
+<li>Rule 1: 0.8 &gt; 0 → CF(kelebihan air) = 0.8 × 0.6 = <b>0.48</b>.</li>
+<li>Rule 2: 0.48 &gt; 0 → CF(akar busuk) = 0.48 × 0.7 = <b>0.336 ≈ 0.34</b>.</li>
+<li>Variasi CF(daun menguning) = −0.2 → Rule 1 tidak berlaku → CF(kelebihan air) = 0 → rantai berhenti.</li>
+</ol>
+<div class="box info"><b>Pelajaran:</b> keyakinan <b>menyusut</b> di tiap langkah (0.8 → 0.48 → 0.34). Evidence negatif memutus rantai.</div>
+<p><b>Arti CF = 0 (hal. 21):</b> tidak tahu apa-apa; pengetahuan tidak berubah; bukan percaya dan bukan tidak percaya.</p>`
+},
+{
+p: "22–25", t: "Banyak Premis dengan AND (ambil minimum)",
+h: `
+<p>Contoh: IF demam tinggi AND batuk kering AND nyeri otot THEN flu.</p>
+<div class="formula">CF(H) = min{CF(E1), …, CF(En)} × CF(rule) &nbsp; jika semua CF(Ei) &gt; 0<br>CF(H) = 0 &nbsp; selain itu</div>
+<p><b>Mengapa minimum?</b> AND berarti semua premis harus benar sekaligus, jadi kesimpulan hanya seyakin premis <b>terlemah</b>. Contoh: 0.8 dan 0.3 → keduanya benar paling banyak 0.3.</p>
+<p><b>Penghentian dini (hal. 24):</b> jika satu saja premis ≤ 0, rule tidak berlaku; evaluasi bisa langsung dihentikan.</p>
+<h4>Contoh (hal. 25)</h4>
+<p>E1 = 0.8, E2 = 0.7, E3 = 0.5, E4 = 0.3, E5 = 0.9, CF rule = 0.65.</p>
+<p>min = 0.3 → CF(H) = 0.3 × 0.65 = <b>0.195</b>.</p>`
+},
+{
+p: "26–28", t: "Banyak Premis dengan OR (ambil maksimum)",
+h: `
+<p>Contoh: IF bersin OR mata gatal OR hidung berair THEN alergi.</p>
+<div class="formula">CF(H) = max{CF(E1), …, CF(En)} × CF(rule) &nbsp; jika max &gt; 0</div>
+<p><b>Mengapa maksimum?</b> OR cukup satu premis benar, jadi kesimpulan seyakin premis <b>terkuat</b>. 0.8 dan 0.3 → 0.8.</p>
+<h4>Contoh (hal. 28)</h4>
+<p>E1–E5 sama (0.8, 0.7, 0.5, 0.3, 0.9), CF rule = 0.65. max = 0.9 → CF(H) = 0.9 × 0.65 = <b>0.585</b>.</p>`
+},
+{
+p: "29", t: "Premis Negatif: Kapan Rule Berlaku?",
+h: `
+<p>Rule: IF A [AND/OR] B THEN H {0.8}.</p>
+<table>
+<tr><th>Kondisi</th><th>Hitung</th><th>Hasil</th></tr>
+<tr><td>AND, A=0.9, B=−0.3</td><td>min = −0.3 ≤ 0</td><td>Tidak berlaku, CF = 0</td></tr>
+<tr><td>OR, A=0.9, B=−0.3</td><td>max = 0.9 &gt; 0</td><td>Berlaku: 0.9 × 0.8 = 0.72</td></tr>
+<tr><td>OR, A=−0.2, B=−0.3</td><td>max = −0.2 ≤ 0</td><td>Tidak berlaku, CF = 0</td></tr>
+</table>
+<div class="box tip"><b>AND gugur</b> bila satu saja premis ≤ 0. <b>OR gugur</b> hanya bila <b>semua</b> premis ≤ 0. Rule yang gugur bernilai 0, bukan negatif.</div>`
+},
+{
+p: "30–31", t: "Menggabungkan CF dari Beberapa Rule",
+h: `
+<p>Jika beberapa rule menghasilkan hipotesis yang <b>sama</b> (misal dua rule sama-sama menyimpulkan "flu"), CF-nya digabung dengan rumus:</p>
+<div class="formula">
+Kedua &gt; 0: &nbsp; CF = CF1 + CF2 × (1 − CF1)<br>
+Kedua &lt; 0: &nbsp; CF = CF1 + CF2 × (1 + CF1)<br>
+Beda tanda: &nbsp; CF = (CF1 + CF2) ÷ (1 − min{|CF1|, |CF2|})
+</div>
+<ul>
+<li><b>Tanda sama</b>: bukti saling menguatkan; hasil tetap di dalam −1 s.d. 1.</li>
+<li><b>Tanda beda</b>: saling mengurangi.</li>
+<li><b>Tiga rule atau lebih</b>: gabung dua dulu, lalu hasilnya digabung dengan rule berikutnya.</li>
+</ul>
+<p>Coba di <a href="#lab/cf">Lab CF</a>.</p>`
+},
+{
+p: "32–33", t: "Contoh Menggabungkan CF",
+h: `
+<h4>Beda tanda (hal. 32)</h4>
+<p>Demam tinggi CF1 = 0.6, rapid test negatif CF2 = −0.3.</p>
+<div class="formula">CF = (0.6 + (−0.3)) ÷ (1 − min{0.6, 0.3}) = 0.3 ÷ 0.7 = <b>0.43</b></div>
+<p>Dugaan flu melemah dari 0.6 ke 0.43, tetapi belum gugur.</p>
+<h4>Tanda sama (hal. 33)</h4>
+<p>Dua positif 0.5 dan 0.6: CF = 0.5 + 0.6 × (1 − 0.5) = 0.5 + 0.3 = <b>0.8</b> (lebih besar dari keduanya, tapi ≤ 1).</p>
+<p>Dua negatif −0.4 dan −0.5: CF = −0.4 + (−0.5) × (1 + (−0.4)) = −0.4 − 0.3 = <b>−0.7</b> (lebih negatif, tapi ≥ −1).</p>`
+},
+{
+p: "34", t: "Kasus: Tiga Gejala untuk Satu Diagnosis (DBD)",
+h: `
+<p>Rule 1 demam tinggi = 0.4; Rule 2 nyeri sendi = 0.5; Rule 3 rapid test negatif = −0.3.</p>
+<ol class="steps">
+<li>Gabung R1 dan R2 (sama positif): 0.4 + 0.5 × (1 − 0.4) = 0.4 + 0.3 = <b>0.7</b>.</li>
+<li>Gabung 0.7 dengan −0.3 (beda tanda): (0.7 − 0.3) ÷ (1 − min{0.7, 0.3}) = 0.4 ÷ 0.7 = <b>0.57</b>.</li>
+</ol>
+<p>Kesimpulan: dugaan DBD cukup kuat (0.57), belum pasti.</p>`
+},
+{
+p: "35", t: "Alur Menghitung CF: Empat Langkah",
+h: `
+<ol class="steps">
+<li><b>CF premis</b>: AND → minimum, OR → maksimum, satu premis → nilainya sendiri.</li>
+<li><b>Cek tanda</b>: CF premis ≤ 0 → rule tidak berlaku, CF(H) = 0. Jika &gt; 0 lanjut.</li>
+<li><b>Kalikan</b>: CF(H) = CF premis × CF rule (CF rule boleh negatif).</li>
+<li><b>Gabungkan</b> rule-rule dengan kesimpulan sama, dua-dua, pakai rumus sesuai tanda.</li>
+</ol>
+<div class="box warn">Tulis hasil akhir <b>2 angka di belakang koma</b>. Kesalahan paling sering ada di <b>langkah 2</b> (lupa cek tanda).</div>`
+},
+{
+p: "36–37", t: "Contoh Hitung: Keracunan dan Asma",
+h: `
+<h4>Contoh 1 (hal. 36): keracunan</h4>
+<p>R1: IF mual AND muntah THEN keracunan {0.6}. R2: IF demam OR pusing THEN keracunan {0.5}. Mual 0.9, muntah 0.7, demam −0.4, pusing 0.6.</p>
+<ol class="steps">
+<li>R1: min{0.9, 0.7} = 0.7 → 0.7 × 0.6 = 0.42.</li>
+<li>R2: max{−0.4, 0.6} = 0.6 → 0.6 × 0.5 = 0.3.</li>
+<li>Gabung: 0.42 + 0.3 × (1 − 0.42) = 0.42 + 0.174 = 0.594 ≈ <b>0.59</b>.</li>
+</ol>
+<h4>Contoh 2 (hal. 37): asma</h4>
+<p>R1: IF sesak AND nyeri dada THEN asma {0.7}. R2: IF mengi OR batuk THEN asma {0.4}. Sesak 0.8, nyeri dada −0.5, mengi 0.5, batuk 0.2.</p>
+<ol class="steps">
+<li>R1: min{0.8, −0.5} = −0.5 ≤ 0 → <b>tidak berlaku</b>, CF = 0.</li>
+<li>R2: max{0.5, 0.2} = 0.5 → 0.5 × 0.4 = 0.2.</li>
+<li>Hasil akhir = <b>0.2</b> (rule yang gugur tidak mengubah hasil).</li>
+</ol>
+<p>Variasi nyeri dada = 0.6: R1 = 0.6 × 0.7 = 0.42 → gabung 0.42 + 0.2 × 0.58 = <b>0.54</b>.</p>`
+},
+{
+p: "38–45", t: "Latihan 1–4 dan Kuncinya",
+h: `
+<p>Keempat latihan ini lengkap dengan cara jawab di menu <a href="#latihan/cf">Latihan → Ketidakpastian</a>. Ringkasan jawabannya:</p>
+<table>
+<tr><th>Latihan</th><th>Inti</th><th>Jawaban</th></tr>
+<tr><td>1 (Flu)</td><td>R1 AND: min{0.8,0.5}×0.6 = 0.3; R2 OR: max{−0.6,0.4}×0.7 = 0.28; gabung 0.3 + 0.28×0.7</td><td><b>0.50</b></td></tr>
+<tr><td>2 (Malaria)</td><td>R1 AND gugur (menggigil −0.2); R2 OR: 0.7 × 0.6</td><td><b>0.42</b></td></tr>
+<tr><td>3 (Tifus)</td><td>R1 OR: 0.9 × (−0.3) = −0.27; R2 AND: 0.6 × 0.8 = 0.48; beda tanda 0.21/0.73</td><td><b>0.29</b></td></tr>
+<tr><td>4 (Alergi)</td><td>R1 = 0.3, R2 = 0.2 → 0.44; R3 = 0.5 × (−0.6) = −0.3; beda tanda 0.14/0.7</td><td><b>0.20</b></td></tr>
+</table>
+<div class="box tip">Latihan 3 mengajarkan bahwa <b>CF rule boleh negatif</b>. Rule tetap berlaku karena yang dicek adalah CF <b>premis</b> (0.9 &gt; 0), bukan CF rule.</div>`
+},
+{
+p: "46–54", t: "Studi Kasus: Sistem Pakar Diagnosis Flu",
+h: `
+<p><b>Fakta pasien:</b> demam 37.4 (pasti), batuk &lt; 24 jam (pasti), bersin (pasti), sakit kepala 0.4, hidung tersumbat 0.5.</p>
+<table><tr><th>Rule</th><th>IF</th><th>THEN</th><th>CF</th></tr>
+<tr><td>R1</td><td>demam &lt; 37.5</td><td>gejala flu</td><td>0.5</td></tr>
+<tr><td>R2</td><td>demam &gt; 37.5</td><td>gejala flu</td><td>0.9</td></tr>
+<tr><td>R3</td><td>batuk &gt; 24 jam</td><td>sakit tenggorokan</td><td>0.5</td></tr>
+<tr><td>R4</td><td>batuk &gt; 48 jam</td><td>sakit tenggorokan</td><td>1.0</td></tr>
+<tr><td>R5</td><td>gejala flu AND bersin</td><td>terkena flu</td><td>−0.2</td></tr>
+<tr><td>R6</td><td>sakit tenggorokan</td><td>terkena flu</td><td>0.5</td></tr>
+<tr><td>R7</td><td>sakit kepala AND hidung tersumbat</td><td>terkena flu</td><td>0.7</td></tr></table>
+<p><b>Mengapa R5 negatif?</b> Bersin lebih khas alergi daripada flu, jadi sedikit menyangkal flu.</p>
+<h4>Penalaran</h4>
+<ol class="steps">
+<li>Demam 37.4 → CF(demam &lt; 37.5) = 1.0, CF(demam &gt; 37.5) = −1.0. Batuk &lt; 24 jam → CF(batuk &gt; 24 jam) = CF(batuk &gt; 48 jam) = −1.0.</li>
+<li>R1: CF(gejala flu) = 1.0 × 0.5 = <b>0.5</b>. R2 premis negatif → tidak berpengaruh.</li>
+<li>R3, R4 premis negatif → CF(sakit tenggorokan) = 0 → R6 juga tidak berlaku.</li>
+<li>R5: min{0.5, 1.0} × (−0.2) = <b>−0.1</b>.</li>
+<li>R7: min{0.4, 0.5} × 0.7 = <b>0.28</b>.</li>
+<li>Gabung 0.28 dan −0.1 (beda tanda): (0.28 − 0.1) ÷ (1 − 0.1) = 0.18 ÷ 0.9 = <b>0.2</b>.</li>
+</ol>
+<p>Kesimpulan: CF flu = 0.2 → bukti sedikit lebih mendukung daripada menolak (dugaan lemah).</p>`
+},
+{
+p: "55–61", t: "Contoh Lengkap: Diagnosis Maag",
+h: `
+<p><b>Fakta:</b> nyeri ulu hati 0.5, perut kembung 0.7, mual 0.5, muntah −0.4, sering telat makan 0.7, stres berat −1.0, endoskopi normal 0.4.</p>
+<table><tr><th>Rule</th><th>IF</th><th>THEN</th><th>CF</th></tr>
+<tr><td>R1</td><td>nyeri ulu hati AND perut kembung</td><td>gangguan lambung</td><td>0.8</td></tr>
+<tr><td>R2</td><td>mual OR muntah</td><td>gangguan lambung</td><td>0.5</td></tr>
+<tr><td>R3</td><td>sering telat makan</td><td>pola makan buruk</td><td>0.8</td></tr>
+<tr><td>R4</td><td>gangguan lambung AND pola makan buruk</td><td>maag</td><td>0.8</td></tr>
+<tr><td>R5</td><td>stres berat</td><td>maag</td><td>0.6</td></tr>
+<tr><td>R6</td><td>endoskopi normal</td><td>maag</td><td>−0.5</td></tr></table>
+<h4>Tahap 1: gangguan lambung</h4>
+<p>R1: min{0.5, 0.7} × 0.8 = 0.4. R2: max{0.5, −0.4} × 0.5 = 0.25. Gabung: 0.4 + 0.25 × 0.6 = <b>0.55</b>.</p>
+<h4>Tahap 2</h4>
+<p>R3: 0.7 × 0.8 = <b>0.56</b> (pola makan buruk). R4: min{0.55, 0.56} × 0.8 = <b>0.44</b>. R5: stres −1.0 ≤ 0 → <b>gugur</b>. R6: 0.4 × (−0.5) = <b>−0.2</b>.</p>
+<h4>Tahap 3: gabung untuk maag</h4>
+<p>(0.44 + (−0.2)) ÷ (1 − min{0.44, 0.2}) = 0.24 ÷ 0.8 = <b>0.3</b>.</p>
+<p>Kesimpulan: dugaan maag didukung tapi lemah; endoskopi normal menurunkan dari 0.44 ke 0.3.</p>
+<div class="box info">Ini contoh <b>rantai aturan</b>: R1–R3 menghasilkan simpul antara (gangguan lambung, pola makan buruk) yang dipakai R4.</div>`
+},
+{
+p: "62–67", t: "Dasar Peluang",
+h: `
+<p><b>Probabilitas</b> = proporsi terjadinya suatu kejadian, bilangan real di <b>[0, 1]</b>. 0 = mustahil, 1 = pasti. Jumlah peluang semua kemungkinan dalam satu domain = 1.</p>
+<ul>
+<li><b>Ramalan hujan (hal. 64):</b> P(hujan) = 0.3, P(tidak hujan) = 0.7 → 0.3 + 0.7 = 1.</li>
+<li><b>Sukses dan gagal (hal. 65):</b> P(sukses) + P(gagal) = 1.</li>
+<li><b>Dadu (hal. 66):</b> P(muncul 2) = 1/6, P(tidak muncul 2) = 5/6.</li>
+<li><b>Kesembuhan (hal. 67):</b> 10 pasien, 7 sembuh → P(sembuh) = 0.7, P(belum sembuh) = 0.3.</li>
+</ul>`
+},
+{
+p: "68", t: "Jenis Kejadian",
+h: `
+<table>
+<tr><th>Jenis</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td><b>Mutually exclusive</b> (saling lepas)</td><td>Tidak dapat terjadi bersamaan</td><td>Hasil rapid test satu pasien: positif atau negatif, tidak bisa keduanya</td></tr>
+<tr><td><b>Independen</b> (saling bebas)</td><td>Satu kejadian tidak mengubah peluang kejadian lain</td><td>Dua pasien tanpa kontak: A flu tidak mengubah peluang B</td></tr>
+<tr><td><b>Dependen</b> (bergantung)</td><td>Satu kejadian memengaruhi kejadian lain</td><td>Flu menular dalam keluarga</td></tr>
+</table>`
+},
+{
+p: "69–70", t: "Tiga Aksioma Probabilitas",
+h: `
+<p><b>Aksioma</b> = pernyataan dasar yang diterima benar tanpa bukti; rumus lain diturunkan darinya.</p>
+<ol>
+<li><b>Batas:</b> 0 ≤ P(E) ≤ 1. Peluang 1.2 atau −0.3 tidak mungkin.</li>
+<li><b>Total:</b> jumlah peluang semua kejadian yang mungkin = 1. Contoh 0.7 + 0.3 = 1.</li>
+<li><b>Penjumlahan:</b> bila E1 dan E2 mutually exclusive, P(E1 ∪ E2) = P(E1) + P(E2). Contoh: demam ringan 0.5, demam tinggi 0.2 → 0.7.</li>
+</ol>
+<div class="box tip">Gunakan aksioma sebagai <b>pemeriksa hitungan</b>: kalau hasilmu &gt; 1 atau negatif, pasti ada yang salah.</div>`
+},
+{
+p: "71–72", t: "Kejadian Majemuk dan Peluang Bersyarat",
+h: `
+<div class="formula">Irisan independen: P(A ∩ B) = P(A) × P(B)<br>
+Gabungan dua: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<br>
+Gabungan tiga: P(A∪B∪C) = P(A)+P(B)+P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C)</div>
+<ul>
+<li>A sembuh 0.7, B sembuh 0.8, saling bebas → keduanya 0.56.</li>
+<li>Batuk 0.6, demam 0.5, keduanya 0.3 → batuk atau demam = 0.8.</li>
+<li>Tiga: 0.6 + 0.5 + 0.4 − 0.3 − 0.2 − 0.2 + 0.1 = 0.9.</li>
+</ul>
+<h4>Peluang bersyarat</h4>
+<div class="formula">P(A|B) = P(A ∩ B) ÷ P(B)</div>
+<p>100 pasien, 40 demam (B), 30 di antaranya flu (A): P(A|B) = 30/40 = 0.75.</p>
+<p><b>Joint probability</b> P(A ∩ B) = banyaknya A dan B terjadi bersama: 30/100 = 0.30.</p>`
+},
+{
+p: "73–76", t: "Teorema Bayes: Konsep",
+h: `
+<p><b>Teorema Bayes</b> = metode mencari peluang suatu kejadian dari kejadian-kejadian yang sudah diketahui. Dasarnya teori peluang.</p>
+<p>Bayes juga dipakai sebagai metode <b>klasifikasi</b>: menentukan peluang sesuatu apabila kejadian lain sedang berlangsung.</p>
+<div class="box info"><b>Contoh (hal. 76):</b> tanpa informasi, P(flu) = 0.50. Setelah tahu pasien <b>demam</b>, P(flu | demam) = 0.75. Peluang awal <b>dimutakhirkan</b> oleh bukti.</div>`
+},
+{
+p: "77–81", t: "Penurunan dan Rumus Bayes",
+h: `
+<p>Irisan bisa dihitung dari dua arah:</p>
+<div class="formula">P(A|B) · P(B) = P(A ∩ B) = P(B|A) · P(A)</div>
+<p>Bagi kedua sisi dengan P(B):</p>
+<div class="formula big">P(A|B) = P(B|A) · P(A) ÷ P(B), &nbsp; P(B) ≠ 0</div>
+<h4>Contoh angka (hal. 78–79)</h4>
+<p>100 pasien: flu 50 (A), demam 40 (B), flu dan demam 30.</p>
+<ul><li>P(A|B) = 0.30/0.40 = 0.75</li><li>P(B|A) = 0.30/0.50 = 0.60</li><li>Bayes: P(flu|demam) = 0.60 × 0.50 ÷ 0.40 = <b>0.75</b> ✓</li></ul>
+<p><b>Mengapa berguna?</b> P(demam|flu) mudah didata (dari pasien flu). Dokter butuh P(flu|demam). Bayes <b>membalik arahnya</b>.</p>
+<h4>Istilah (hal. 80)</h4>
+<table><tr><th>Prior P(A)</th><th>Likelihood P(B|A)</th><th>Posterior P(A|B)</th></tr>
+<tr><td>Peluang hipotesis sebelum bukti</td><td>Seberapa sering bukti muncul bila hipotesis benar</td><td>Peluang hipotesis setelah bukti</td></tr></table>
+<div class="formula">posterior = prior × likelihood ÷ P(B)</div>
+<p><b>Aturan penjumlahan (hal. 81):</b> P(A|B) + P(¬A|B) = 1.</p>`
+},
+{
+p: "82–83", t: "Peluang Total",
+h: `
+<p>Jika B1, …, Bn mutually exclusive dan mencakup semua kemungkinan:</p>
+<div class="formula">P(A) = Σ P(A|Bi) · P(Bi)</div>
+<h4>Contoh (hal. 83): tiga obat</h4>
+<p>Obat 1 dipakai 50%, sembuh 80%. Obat 2 dipakai 30%, sembuh 60%. Obat 3 dipakai 20%, sembuh 50%.</p>
+<div class="formula">P(sembuh) = 0.8×0.5 + 0.6×0.3 + 0.5×0.2 = 0.40 + 0.18 + 0.10 = <b>0.68</b></div>
+<p>Artinya: rata-rata peluang tiap obat, dibobot oleh banyak pemakainya.</p>`
+},
+{
+p: "84–86", t: "Bayes dengan Penyebut Diuraikan: Tes Positif",
+h: `
+<div class="formula big">P(A|B) = P(B|A)P(A) ÷ [P(B|A)P(A) + P(B|¬A)P(¬A)]</div>
+<h4>Contoh (hal. 85)</h4>
+<p>Flu 10% pasien. Tes benar positif pada 90% pasien flu. Tes keliru positif pada 20% pasien sehat. Pasien tesnya positif, berapa peluang benar flu?</p>
+<div class="formula">P(A|B) = (0.9 × 0.1) ÷ [(0.9 × 0.1) + (0.2 × 0.9)] = 0.09 ÷ 0.27 = <b>0.33</b></div>
+<h4>Pohon frekuensi (hal. 86)</h4>
+<p>Dari 1.000 orang: 100 flu → 90 positif; 900 tidak flu → 180 positif. Total positif 270, yang benar flu 90 → 90/270 = 0.33.</p>
+<div class="box tip">Hasil positif lebih banyak dari kelompok tidak flu karena kelompok itu jauh lebih besar. <b>Prior kecil sangat berpengaruh.</b></div>`
+},
+{
+p: "87–88", t: "Banyak Hipotesis",
+h: `
+<div class="formula big">P(Ai|B) = P(B|Ai)P(Ai) ÷ Σj P(B|Aj)P(Aj)</div>
+<h4>Contoh (hal. 88): demam, penyakit apa?</h4>
+<p>Flu 50% (80% demam), DBD 30% (90% demam), Tifus 20% (60% demam).</p>
+<ul><li>Pembilang: flu 0.4, DBD 0.27, tifus 0.12. Penyebut 0.79.</li>
+<li>Flu 0.4/0.79 = <b>0.51</b>; DBD 0.27/0.79 = <b>0.34</b>; tifus 0.12/0.79 = <b>0.15</b>. Jumlah = 1.</li></ul>`
+},
+{
+p: "89–90", t: "Banyak Bukti (Bentuk Perkalian)",
+h: `
+<p>Jika bukti-bukti <b>saling bebas bila hipotesis diketahui</b> (kebebasan bersyarat):</p>
+<div class="formula big">P(Ai|B1,…,Bn) = P(Ai)·ΠP(Bk|Ai) ÷ Σj P(Aj)·ΠP(Bk|Aj)</div>
+<h4>Contoh (hal. 90): demam dan batuk</h4>
+<p>Flu 60%: demam 0.8, batuk 0.7. DBD 40%: demam 0.9, batuk 0.1.</p>
+<ul><li>Flu: 0.6 × 0.8 × 0.7 = 0.336. DBD: 0.4 × 0.9 × 0.1 = 0.036. Jumlah 0.372.</li>
+<li>Flu 0.336/0.372 = <b>0.90</b>; DBD = <b>0.10</b>.</li></ul>
+<p>Batuk jauh lebih khas flu, sehingga dugaan flu naik dari 0.6 ke 0.9.</p>`
+},
+{
+p: "91–94", t: "Contoh Soal Bayes 1–3",
+h: `
+<h4>1. Kopi dan teh (hal. 91)</h4>
+<p>40 mahasiswa: 24 kopi, 20 teh, 10 keduanya. P(kopi|teh)?</p>
+<p>P(teh|kopi) = 10/24; P(kopi) = 0.6; P(teh) = 0.5 → (10/24 × 0.6) ÷ 0.5 = 0.25 ÷ 0.5 = <b>0.50</b>. Cek langsung: 10/20 = 0.5 ✓</p>
+<h4>1b. Laptop dan tablet (hal. 92)</h4>
+<p>Survei 30 orang: 80% laptop, 50% tablet, 30% keduanya. P(L|T) = 0.30/0.50 = <b>0.60</b>. Jumlah 50 mahasiswa di kelas <b>tidak dipakai</b> (jebakan); hitung dalam kelompok yang disurvei.</p>
+<h4>2. Dua mesin (hal. 93)</h4>
+<p>A 60% (cacat 3%), B 40% (cacat 5%). P(cacat) = 0.018 + 0.02 = 0.038. P(A|cacat) = 0.018/0.038 = <b>0.47</b>; P(B|cacat) = <b>0.53</b>.</p>
+<h4>3. Tiga pemasok (hal. 94)</h4>
+<p>A 40% (lolos 0.9), B 35% (0.8), C 25% (0.5). Pembilang 0.36, 0.28, 0.125; penyebut 0.765. Posterior A <b>0.47</b>, B <b>0.37</b>, C <b>0.16</b>.</p>`
+},
+{
+p: "95–98", t: "Penalaran Bayes pada Sistem Pakar",
+h: `
+<p>Aturan berbentuk: <code>IF A benar THEN B benar [dengan peluang P]</code>.</p>
+<p>Contoh: IF pasien DBD (A) THEN muncul ruam (B) [0.5] → dari 100 pasien DBD, sekitar 50 ruam.</p>
+<h4>Pembagian peran</h4>
+<ul>
+<li>A = <b>hipotesis</b>, B = <b>bukti</b>.</li>
+<li><b>Pakar</b> menyediakan prior P(Ai) dan likelihood P(B|Ai).</li>
+<li><b>Pengguna</b> memberi bukti yang diamati.</li>
+<li><b>Sistem</b> menghitung <b>posterior</b> P(Ai|B).</li>
+</ul>
+<p>Contoh: prior DBD 0.30 → setelah bukti nyeri sendi, mual, ruam → posterior 0.81.</p>`
+},
+{
+p: "99–108", t: "Contoh Lengkap: Flu, DBD, Tifus",
+h: `
+<table><tr><th></th><th>A1 Flu</th><th>A2 DBD</th><th>A3 Tifus</th></tr>
+<tr><td>P(Ai)</td><td>0.5</td><td>0.3</td><td>0.2</td></tr>
+<tr><td>P(B1|Ai) nyeri sendi</td><td>0.6</td><td>0.7</td><td>0.1</td></tr>
+<tr><td>P(B2|Ai) mual</td><td>0.3</td><td>0.3</td><td>0.9</td></tr>
+<tr><td>P(B3|Ai) ruam</td><td>0.0</td><td>0.5</td><td>0.4</td></tr></table>
+<h4>Langkah 1: bukti B1</h4>
+<p>Flu 0.6×0.5 = 0.3; DBD 0.7×0.3 = 0.21; Tifus 0.1×0.2 = 0.02; penyebut 0.53 → <b>0.566, 0.396, 0.038</b>.</p>
+<h4>Langkah 2: bukti B1, B2</h4>
+<p>Flu 0.3×0.6×0.5 = 0.09; DBD 0.3×0.7×0.3 = 0.063; Tifus 0.9×0.1×0.2 = 0.018; penyebut 0.171 → <b>0.526, 0.368, 0.105</b>.</p>
+<h4>Langkah 3: bukti B1, B2, B3</h4>
+<p>Flu 0 (karena P(ruam|flu) = 0); DBD 0.5×0.3×0.7×0.3 = 0.0315; Tifus 0.4×0.9×0.1×0.2 = 0.0072; penyebut 0.0387 → <b>0, 0.814, 0.186</b>.</p>
+<div class="box info"><b>Hasil (hal. 107–108):</b> keyakinan bergeser tiap bukti. Flu yang semula teratas <b>gugur</b> karena flu tidak pernah menimbulkan ruam. Posterior akhir: DBD 0.81, tifus 0.19.</div>
+<p>Coba sendiri di <a href="#lab/bayes">Lab Bayes</a>.</p>`
+},
+{
+p: "109–112", t: "Jaringan Bayes",
+h: `
+<p><b>Bayesian network</b> = alat untuk memodelkan hubungan antar banyak variabel. Elemennya: <b>struktur jaringan</b> (menunjukkan independensi kondisional) dan <b>distribusi peluang</b> tiap variabel. <b>Node</b> = variabel/kejadian; <b>panah</b> = hubungan ketergantungan.</p>
+<div class="formula">Mendung → Sprinkler menyala → Rumput basah<br>Mendung → Hujan → Rumput basah</div>
+<table><tr><th>Tabel</th><th>T</th><th>F</th></tr>
+<tr><td>P(Mendung)</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>P(Sprinkler | mendung)</td><td>0.1</td><td>0.9</td></tr>
+<tr><td>P(Sprinkler | tidak mendung)</td><td>0.5</td><td>0.5</td></tr>
+<tr><td>P(Hujan | mendung)</td><td>0.8</td><td>0.2</td></tr>
+<tr><td>P(Hujan | tidak mendung)</td><td>0.2</td><td>0.8</td></tr></table>
+<table><tr><th>Sprinkler</th><th>Hujan</th><th>P(basah)</th><th>P(tidak basah)</th></tr>
+<tr><td>ya</td><td>ya</td><td>0.99</td><td>0.01</td></tr><tr><td>ya</td><td>tidak</td><td>0.9</td><td>0.1</td></tr>
+<tr><td>tidak</td><td>ya</td><td>0.9</td><td>0.1</td></tr><tr><td>tidak</td><td>tidak</td><td>0.0</td><td>1.0</td></tr></table>
+<p>Contoh membaca: P(hujan) = 0.8×0.5 + 0.2×0.5 = 0.5 (peluang total).</p>`
+},
+{
+p: "113–114", t: "Asumsi Kebebasan Bersyarat",
+h: `
+<p>Perkalian P(B1|Ai) × P(B2|Ai) × P(B3|Ai) hanya <b>sah</b> bila bukti saling bebas ketika hipotesis diketahui.</p>
+<p>Bila dua bukti saling berkaitan (misalnya mual dan muntah), perkalian <b>menghitung pengaruh yang sama dua kali</b>.</p>
+<p>Akibatnya posterior bisa <b>terlalu yakin</b> (mendekati 0 atau 1) padahal buktinya tidak sekuat itu.</p>`
+},
+{
+p: "115", t: "Certainty Factor vs Peluang Bersyarat",
+h: `
+<table><tr><th>Certainty factor</th><th>Peluang bersyarat</th></tr>
+<tr><td>Ukuran <b>kepercayaan</b> pada kemungkinan hasil</td><td>Tingkat <b>probabilitas</b> hasil</td></tr>
+<tr><td>Rentang <b>−1 sampai 1</b></td><td>Rentang <b>0 sampai 1</b></td></tr>
+<tr><td>CF 0.56: dugaan DBD cukup kuat; CF −0.6: bukti menolak DBD</td><td>P(DBD|demam tinggi) = 0.3: 30% pasien demam tinggi terkena DBD; tidak pernah negatif</td></tr></table>`
+},
+{
+p: "116–118", t: "MB, MD, dan CF dari Peluang",
+h: `
+<div class="formula">MB = (max{P(H|E), P(H)} − P(H)) ÷ (1 − P(H)) &nbsp;&nbsp; (MB = 1 bila P(H) = 1)<br>
+MD = (P(H) − min{P(H|E), P(H)}) ÷ P(H) &nbsp;&nbsp; (MD = 1 bila P(H) = 0)<br>
+CF = (MB − MD) ÷ (1 − min{MB, MD})</div>
+<ul><li><b>MB</b> (measure of belief): naik jika bukti menaikkan peluang.</li><li><b>MD</b> (measure of disbelief): naik jika bukti menurunkan peluang.</li><li>Salah satu dari MB dan MD selalu 0.</li></ul>
+<h4>Kasus DBD (hal. 117)</h4>
+<p>P(DBD) = 0.1, P(DBD|trombosit rendah) = 0.4. MB = 0.3/0.9 = 0.33; MD = 0; CF = <b>0.33</b>.</p>
+<h4>Kasus banjir (hal. 118)</h4>
+<p>P(banjir) = 0.3, P(banjir|curah hujan rendah) = 0.12. MB = 0; MD = (0.3 − 0.12)/0.3 = 0.6; CF = <b>−0.6</b>.</p>`
+},
+{
+p: "119–121", t: "Perbandingan CF dan Bayes, Batas CF",
+h: `
+<table><tr><th>Aspek</th><th>CF</th><th>Bayes</th></tr>
+<tr><td>Dasar</td><td>Heuristik pengalaman pakar</td><td>Teori probabilitas</td></tr>
+<tr><td>Rentang</td><td>−1 s.d. 1</td><td>0 s.d. 1</td></tr>
+<tr><td>Masukan pakar</td><td>Satu angka CF per aturan</td><td>Peluang awal dan bersyarat</td></tr>
+<tr><td>Menggabungkan</td><td>min, max, rumus penggabungan</td><td>Perkalian dengan asumsi kebebasan bersyarat</td></tr>
+<tr><td>Kelemahan</td><td>Tidak berdasar probabilitas ketat</td><td>Peluang sulit diperoleh, diasumsikan bebas</td></tr></table>
+<h4>Kapan CF bermasalah (hal. 120)</h4>
+<ul><li>Banyak aturan memakai <b>bukti yang sama</b> → keyakinan terlalu naik.</li>
+<li><b>Rantai panjang</b> → keyakinan menyusut tiap langkah.</li>
+<li><b>Keputusan berisiko</b> → CF tidak bisa dibaca sebagai peluang.</li></ul>
+<h4>Menyampaikan ke pengguna (hal. 121)</h4>
+<ul><li>Pakai <b>kata</b>, bukan angka mentah ("dugaan lemah", bukan "peluang 20%").</li><li>Tampilkan <b>alasan</b> lewat fasilitas penjelasan.</li><li>Nyatakan <b>batas</b>: keluaran adalah saran; keputusan tetap pada manusia.</li></ul>`
+},
+{
+p: "122–125", t: "Kegiatan Kelas dan Ringkasan",
+h: `
+<p><b>Kegiatan (hal. 122):</b> ambil basis aturan minggu 10 → beri CF pada aturan dan fakta → hitung CF kesimpulan (termasuk rantai dan penggabungan) → tambah satu fakta tidak pasti, catat perubahannya.</p>
+<div class="box tip"><b>Ringkasan:</b><br>1. CF: ukuran keyakinan heuristik −1 s.d. 1 pada fakta dan aturan.<br>2. AND = min, OR = max, kali CF rule; premis ≤ 0 → CF 0.<br>3. Penggabungan tiga kasus tanda.<br>4. Bayes: P(A|B) = P(B|A)P(A)/P(B); bukti memutakhirkan peluang.<br>5. Perkalian bukti butuh kebebasan bersyarat.<br>6. Pertemuan berikutnya: fuzzy (ketidaktegasan batas kategori, bukan peluang).</div>`
+}
+  ]
+};
+
+</script>
+<script>
+/* Materi 7: Sistem Pakar Fuzzy — 81 halaman */
+window.MATERI = window.MATERI || {};
+window.MATERI.fz = {
+  id: "fz",
+  judul: "Sistem Pakar Fuzzy (Tsukamoto)",
+  sub: "Materi 7 · Fuzzy v2.3 · 81 halaman",
+  entries: [
+{
+p: "1–5", t: "Pembuka, Capaian, dan Outline",
+h: `
+<p>Materi 7 (RPS minggu 12–13): himpunan fuzzy, fungsi keanggotaan, dan inferensi Tsukamoto.</p>
+<h4>Capaian pembelajaran</h4>
+<ol><li>Membedakan himpunan <b>tegas (crisp)</b> dan <b>fuzzy</b>, serta arti derajat keanggotaan.</li>
+<li>Menghitung derajat keanggotaan: <b>linier, segitiga, trapesium, bahu, kurva-S</b>.</li>
+<li>Menerapkan operasi <b>AND, OR, NOT</b> fuzzy.</li>
+<li>Menjelaskan tahapan: <b>fuzzifikasi, basis aturan, inferensi, defuzzifikasi</b>.</li>
+<li>Menghitung keluaran dengan metode <b>Tsukamoto</b>.</li></ol>
+<div class="box tip"><b>Fokus UAS:</b> hitung µ dari tiap bentuk kurva, dan soal Tsukamoto lengkap (seperti makanan kaleng). Latih sampai lancar!</div>`
+},
+{
+p: "6–8", t: "Bahasa Sehari-hari Bersifat Samar",
+h: `
+<p>Manusia memakai bahasa yang dipahami umum, bukan bahasa matematika yang akurat: "benda itu <b>sangat berat</b>", "Joko mahasiswa yang <b>tinggi</b>", "cuaca <b>panas</b>", "kampus <b>jauh</b> dari kost".</p>
+<p>Kata seperti <i>sangat berat, tinggi, panas, jauh</i> maknanya <b>samar (fuzzy)</b>:</p>
+<ul><li>Sulit diterjemahkan ke bahasa yang lebih tepat.</li><li>Jika salah diterjemahkan, makna (nilai semantik) bisa hilang.</li></ul>
+<p>Akibatnya, <b>sistem pakar harus mampu memakai informasi yang tidak tepat</b> dalam penalarannya.</p>`
+},
+{
+p: "9–10", t: "Sumber Ketidakpastian dan Metodenya",
+h: `
+<table><tr><th>Sumber</th><th>Penjelasan</th></tr>
+<tr><td>Bahasa tidak tepat</td><td>Salah menerjemahkan bahasa pakar ke IF-THEN</td></tr>
+<tr><td>Data/informasi/pengetahuan</td><td>Tidak lengkap, salah, hilang, tidak andal</td></tr>
+<tr><td>Terminologi</td><td>Tidak jelas atau berubah-ubah</td></tr>
+<tr><td>Pengetahuan</td><td>Berubah-ubah</td></tr>
+<tr><td>Data tidak tepat</td><td>Satu istilah banyak makna, atau banyak istilah satu makna</td></tr>
+<tr><td>Pandangan pakar</td><td>Kombinasi pandangan pakar yang berbeda</td></tr>
+<tr><td>Kesalahan lain</td><td>Error data atau proses</td></tr></table>
+<h4>Metode (hal. 10)</h4>
+<ul><li><b>Berbasis heuristik:</b> logika fuzzy, faktor kepastian (CF).</li>
+<li><b>Berbasis peluang:</b> objective, experimental, subjective probability.</li>
+<li>Teori yang banyak dipakai: Fuzzy, Bayesian Probability, Hartley, Shannon, Dempster-Shafer, Markov Models.</li></ul>`
+},
+{
+p: "11–13", t: "Teori Fuzzy dan Aplikasinya",
+h: `
+<p><b>Lotfi Zadeh (1965)</b> memperkenalkan teori himpunan fuzzy. Fuzzy bisa menangani: <b>keraguan, ketidaktepatan, kekurangan informasi, kebenaran sebagian</b>.</p>
+<h4>Mesin cuci fuzzy (1990)</h4>
+<p>Matsushita Electric (Jepang). Input: seberapa kotor, jenis kotoran, banyak cucian. Output: putaran mesin yang tepat. Sensor optik: makin kotor air, makin redup cahaya yang sampai.</p>
+<h4>Aplikasi lain</h4>
+<ul><li><b>Otomotif:</b> transmisi otomatis Nissan, hemat bensin 12–17%.</li>
+<li><b>Kedokteran/biologi:</b> diagnosis, penelitian kanker.</li>
+<li><b>Lingkungan:</b> kendali kualitas air, prediksi cuaca.</li>
+<li><b>Teknik:</b> perancangan jaringan komputer, prediksi gempa.</li></ul>`
+},
+{
+p: "14–15", t: "Fuzziness vs Probabilitas: Dua Peti",
+h: `
+<p>Kamu terdampar dan butuh 1 botol air. Ada 2 peti, masing-masing 50 botol:</p>
+<ul><li><b>Peti 1:</b> 1 dari 50 botol berisi racun mematikan (penuh).</li>
+<li><b>Peti 2:</b> sedikit racun dicampur merata ke 50 botol; 1 botol tidak mematikan.</li></ul>
+<p><b>Pembahasan:</b></p>
+<ul><li>Peti 1 = <b>probabilitas</b>: peluang ambil botol beracun 1/50, tetapi kalau sial, mati seketika. Botolnya beracun penuh atau tidak sama sekali.</li>
+<li>Peti 2 = <b>fuzziness</b>: setiap botol tercemar <b>sebagian</b>; derajat racunnya kecil. <b>Pilihan aman: peti 2.</b></li></ul>
+<div class="box tip"><b>Inti:</b> probabilitas menyatakan <b>apakah</b> suatu kejadian terjadi. Fuzzy menyatakan <b>seberapa besar derajat</b> suatu keadaan yang sudah diketahui.</div>`
+},
+{
+p: "16–17", t: "Variabel Linguistik, Semesta, dan Domain",
+h: `
+<p><b>Variabel linguistik</b> = istilah yang mewakili fakta samar.</p>
+<table><tr><th>Variabel</th><th>Nilai tipikal</th></tr>
+<tr><td>Suhu</td><td>panas, dingin</td></tr><tr><td>Ketinggian</td><td>pendek, cukup, tinggi</td></tr><tr><td>Kecepatan</td><td>sangat lambat, lambat, cepat</td></tr></table>
+<p>Dalam aturan: <code>R1: IF kecepatan rendah THEN akselerasi tinggi</code>; <code>R2: IF suhu rendah AND tekanan cukup THEN kecepatan rendah</code>.</p>
+<ul><li><b>Semesta pembicaraan</b> = rentang semua nilai yang mungkin pada variabel. Kecepatan: 0–200 km/jam.</li>
+<li><b>Domain</b> = segmen semesta yang ditempati satu nilai/himpunan. Kecepatan rendah: 0–30 km/jam.</li></ul>`
+},
+{
+p: "18–20", t: "Himpunan Tegas (Crisp Set)",
+h: `
+<p><b>Crisp</b> = jelas dan terpisah tegas. Anggota dan bukan anggota dibedakan dengan batas jelas. Nilai keanggotaan µ hanya <b>1 (anggota)</b> atau <b>0 (bukan)</b>.</p>
+<p>Contoh: C = { x | x integer, x &gt; 2 }.</p>
+<h4>Hal. 20</h4>
+<p>S = {1,2,3,4,5,6}, A = {1,2,3}, B = {3,4,5}.</p>
+<ul><li>µA[2] = 1 karena 2 ∈ A; µA[4] = 0 karena 4 ∉ A.</li>
+<li>µB[2] = <b>0</b> (2 bukan anggota B); µB[5] = <b>1</b> (5 anggota B). ← jawaban "isi sendiri"</li></ul>`
+},
+{
+p: "21–23", t: "Masalah Himpunan Tegas",
+h: `
+<h4>Kasus 1: beasiswa</h4>
+<p>Aturan: IF IP ≥ 3,00 AND TP ≥ 8,00 THEN layak. Mahasiswa A (IP 3,00; TP 8,00) dapat; B (IP 2,99; TP 9,5) <b>tidak</b>. Tidak adil: B hanya kurang 0,01.</p>
+<h4>Kasus 2: suhu panas</h4>
+<p>IF suhu ≥ 80°F THEN panas. 79,9°F "tidak panas", 80,1°F "panas". Crisp gagal membedakan anggota dalam himpunan yang sama (80,1 dan 100 sama-sama "panas" penuh).</p>
+<h4>Kasus 3: umur</h4>
+<p>MUDA &lt; 35, PAROBAYA 35–55, TUA &gt; 55. Umur 35 kurang 1 hari: tidak parobaya. 55 lebih ½ hari: tua.</p>
+<div class="box warn"><b>Masalahnya:</b> perubahan kecil pada nilai menghasilkan perbedaan kategori yang besar.</div>`
+},
+{
+p: "24–25", t: "Himpunan Fuzzy dan Derajat Keanggotaan",
+h: `
+<p>Pada himpunan fuzzy, seseorang bisa masuk <b>dua himpunan sekaligus</b> (misal MUDA dan PAROBAYA). Seberapa besar keanggotaannya ditunjukkan <b>derajat keanggotaan µ</b> (0 sampai 1).</p>
+<p>Grafik hal. 24: kurva MUDA turun, PAROBAYA naik lalu turun, TUA naik (sumbu umur 25–65). Di daerah tumpang tindih, satu umur punya dua nilai µ sekaligus, misalnya 0,25 di MUDA dan 0,75 di PAROBAYA.</p>
+<table><tr><th>µA[x] = 0</th><th>0 &lt; µA[x] &lt; 1</th><th>µA[x] = 1</th></tr>
+<tr><td>x bukan anggota A</td><td>x anggota <b>sebagian</b></td><td>x anggota penuh</td></tr>
+<tr><td>Umur 50: µMUDA = 0</td><td>Umur 40: µMUDA = 0,25</td><td>Umur 22: µMUDA = 1</td></tr></table>`
+},
+{
+p: "26–28", t: "Terminologi Sistem Fuzzy",
+h: `
+<table><tr><th>Istilah</th><th>Arti</th><th>Contoh</th></tr>
+<tr><td><b>Variabel fuzzy</b></td><td>Variabel yang dibahas</td><td>umur, temperatur, permintaan</td></tr>
+<tr><td><b>Himpunan fuzzy</b></td><td>Grup yang mewakili satu keadaan; atribut linguistik (muda) dan numeris (25)</td><td>umur: muda, parobaya, tua</td></tr>
+<tr><td><b>Semesta pembicaraan</b></td><td>Seluruh nilai yang boleh dioperasikan dalam satu variabel</td><td>umur: [0, 90]</td></tr>
+<tr><td><b>Domain</b></td><td>Nilai dalam semesta yang boleh dioperasikan pada satu himpunan</td><td>MUDA: [0, 35]</td></tr></table>
+<h4>Soal dan jawaban (hal. 27–28): lima himpunan temperatur</h4>
+<p>Semesta pembicaraan: <b>[0, 40] °C</b>.</p>
+<table><tr><th>Himpunan</th><th>Domain</th></tr>
+<tr><td>DINGIN</td><td>[0, 20]</td></tr><tr><td>SEJUK</td><td>[15, 25]</td></tr><tr><td>NORMAL</td><td>[20, 30]</td></tr><tr><td>HANGAT</td><td>[25, 35]</td></tr><tr><td>PANAS</td><td>[30, 40]</td></tr></table>`
+},
+{
+p: "29–30", t: "Fungsi Keanggotaan",
+h: `
+<p><b>Fungsi keanggotaan</b> (membership function) = kurva yang memetakan input ke derajat keanggotaan antara 0 dan 1.</p>
+<p>Lima bentuk: <b>1. Linier, 2. Segitiga, 3. Trapesium, 4. Bahu, 5. Kurva-S</b>.</p>
+<p>Gunakan <a href="#lab/mf">Lab Fungsi Keanggotaan</a> untuk melihat grafik dan menghitung µ secara interaktif.</p>`
+},
+{
+p: "31", t: "Representasi Linier (Naik dan Turun)",
+h: `
+<div class="grid2">
+<div class="card"><h4>Linier naik</h4><div class="formula">µ[x] = 0, &nbsp; x ≤ a<br>µ[x] = (x − a)/(b − a), &nbsp; a &lt; x ≤ b<br>µ[x] = 1, &nbsp; x &gt; b</div></div>
+<div class="card"><h4>Linier turun</h4><div class="formula">µ[x] = 1, &nbsp; x ≤ a<br>µ[x] = (b − x)/(b − a), &nbsp; a &lt; x &lt; b<br>µ[x] = 0, &nbsp; x ≥ b</div></div>
+</div>
+<div class="box tip"><b>Cara cepat:</b> naik = "jarak x dari a dibagi lebar"; turun = "jarak x ke b dibagi lebar". Selalu <b>cek dulu x ada di bagian mana</b>.</div>`
+},
+{
+p: "32–33", t: "Contoh Linier: PANAS dan DINGIN",
+h: `
+<h4>PANAS (linier naik), a = 25, b = 35</h4>
+<p>µ(32) = (32 − 25)/(35 − 25) = 7/10 = <b>0,7</b>.</p>
+<p><b>Coba hitung:</b> µ(27) = 2/10 = <b>0,2</b>; µ(34) = 9/10 = <b>0,9</b>; µ(38) = <b>1</b> (x &gt; b).</p>
+<h4>DINGIN (linier turun), a = 15, b = 30</h4>
+<p>µ(20) = (30 − 20)/(30 − 15) = 10/15 = <b>0,667</b>.</p>
+<p><b>Coba hitung:</b> µ(25) = 5/15 = <b>0,333</b>; µ(17) = 13/15 = <b>0,867</b>; µ(10) = <b>1</b> (x ≤ a).</p>`
+},
+{
+p: "34–36", t: "Representasi Segitiga",
+h: `
+<div class="formula">triangle(x; a, b, c) =<br>0, &nbsp; x ≤ a atau x ≥ c<br>(x − a)/(b − a), &nbsp; a ≤ x ≤ b<br>(c − x)/(c − b), &nbsp; b ≤ x ≤ c</div>
+<p>µ naik dari 0 di a ke 1 di b, lalu turun ke 0 di c.</p>
+<h4>Contoh NORMAL (hal. 35): a = 15, b = 25, c = 35</h4>
+<p>µ(23) = (23 − 15)/10 = <b>0,8</b>. Coba: µ(19) = 4/10 = <b>0,4</b>; µ(30) = (35 − 30)/10 = <b>0,5</b>; µ(12) = <b>0</b>.</p>
+<h4>Soal Latihan 1 (hal. 36): PANAS, a = 25, b = 45, c = 65</h4>
+<ul><li>µ(10) = <b>0</b> (di luar domain)</li><li>µ(30) = (30 − 25)/20 = <b>0,25</b></li><li>µ(50) = (65 − 50)/20 = <b>0,75</b></li><li>µ(70) = <b>0</b></li></ul>`
+},
+{
+p: "37–39", t: "Representasi Trapesium",
+h: `
+<div class="formula">trapezoid(x; a, b, c, d) =<br>0, &nbsp; x ≤ a atau x ≥ d<br>(x − a)/(b − a), &nbsp; a ≤ x ≤ b<br>1, &nbsp; b ≤ x ≤ c<br>(d − x)/(d − c), &nbsp; c ≤ x ≤ d</div>
+<p>Bedanya dengan segitiga: puncaknya <b>dataran</b> dari b sampai c.</p>
+<h4>Contoh NORMAL (hal. 38): a = 15, b = 24, c = 27, d = 35</h4>
+<p>µ(32) = (35 − 32)/8 = <b>0,375</b>. Coba: µ(21) = 6/9 = <b>0,667</b>; µ(25) = <b>1</b>; µ(33) = 2/8 = <b>0,25</b>.</p>
+<h4>Soal Latihan 2 (hal. 39): DINGIN, a = 10, b = 30, c = 40, d = 60</h4>
+<ul><li>µ(5) = <b>0</b></li><li>µ(15) = 5/20 = <b>0,25</b></li><li>µ(35) = <b>1</b></li><li>µ(45) = 15/20 = <b>0,75</b></li><li>µ(65) = <b>0</b></li></ul>`
+},
+{
+p: "40–41", t: "Representasi Bentuk Bahu",
+h: `
+<p>Himpunan di <b>tengah</b> berbentuk segitiga. Di <b>ujung</b>, salah satu sisi tidak berubah (datar). Setelah PANAS, suhu yang lebih tinggi tetap PANAS.</p>
+<ul><li><b>Bahu kiri:</b> dari benar (1) ke salah (0). Contoh DINGIN.</li><li><b>Bahu kanan:</b> dari salah (0) ke benar (1). Contoh PANAS.</li></ul>
+<table><tr><th>Himpunan</th><th>Bentuk</th><th>Domain</th><th>µ = 1 pada</th></tr>
+<tr><td>DINGIN</td><td>Bahu kiri</td><td>[0, 20]</td><td>0–15 °C</td></tr>
+<tr><td>SEJUK</td><td>Segitiga</td><td>[15, 25]</td><td>20 °C</td></tr>
+<tr><td>NORMAL</td><td>Segitiga</td><td>[20, 30]</td><td>25 °C</td></tr>
+<tr><td>HANGAT</td><td>Segitiga</td><td>[25, 35]</td><td>30 °C</td></tr>
+<tr><td>PANAS</td><td>Bahu kanan</td><td>[30, 40]</td><td>35–40 °C</td></tr></table>
+<p>Domain tiap himpunan <b>tumpang tindih 5 °C</b> dengan tetangganya.</p>
+<div class="box info">Contoh: suhu 17 °C → µDINGIN = (20 − 17)/5 = 0,6 dan µSEJUK = (17 − 15)/5 = 0,4.</div>`
+},
+{
+p: "42–44", t: "Representasi Kurva-S",
+h: `
+<p><b>Pertumbuhan:</b> dari kiri µ = 0 ke kanan µ = 1. <b>Penyusutan:</b> kebalikannya. Bertumpu pada <b>titik infleksi β</b> dengan µ = 0,5.</p>
+<p>α = awal, β = titik infleksi, γ = titik keanggotaan penuh. Pada kurva simetris β = (α + γ)/2.</p>
+<div class="grid2">
+<div class="card"><h4>S pertumbuhan</h4><div class="formula">0, &nbsp; x ≤ α<br>2((x − α)/(γ − α))², &nbsp; α ≤ x ≤ β<br>1 − 2((γ − x)/(γ − α))², &nbsp; β ≤ x ≤ γ<br>1, &nbsp; x ≥ γ</div></div>
+<div class="card"><h4>S penyusutan</h4><div class="formula">1, &nbsp; x ≤ α<br>1 − 2((x − α)/(γ − α))², &nbsp; α ≤ x ≤ β<br>2((γ − x)/(γ − α))², &nbsp; β ≤ x ≤ γ<br>0, &nbsp; x ≥ γ</div></div>
+</div>
+<div class="box tip"><b>Kunci:</b> bandingkan x dengan β dulu untuk memilih rumus. Rumus "2(…)²" dipakai di bagian yang dekat dengan µ = 0; rumus "1 − 2(…)²" di bagian yang dekat dengan µ = 1.</div>`
+},
+{
+p: "45–46", t: "Contoh Kurva-S: TUA dan MUDA",
+h: `
+<h4>TUA (pertumbuhan): α = 35, γ = 60, β = 47,5</h4>
+<p>µ(50): 50 ≥ β → 1 − 2((60 − 50)/25)² = 1 − 2(0,16) = <b>0,68</b>.</p>
+<p><b>Coba hitung:</b></p>
+<ul><li>µ(42): 42 &lt; β → 2((42 − 35)/25)² = 2(0,28)² = 2(0,0784) = <b>0,157</b></li>
+<li>µ(55): 55 &gt; β → 1 − 2((60 − 55)/25)² = 1 − 2(0,04) = <b>0,92</b></li>
+<li>µ(30): x ≤ α → <b>0</b></li></ul>
+<h4>MUDA (penyusutan): α = 20, γ = 50, β = 35</h4>
+<p>µ(37): 37 ≥ β → 2((50 − 37)/30)² = 2(0,1878) = <b>0,376</b>. (Slide asli menulis µMUDA[50], padahal hitungannya untuk umur 37.)</p>
+<ul><li>µ(42): 42 &gt; β → 2((50 − 42)/30)² = 2(0,0711) = <b>0,142</b></li>
+<li>µ(25): 25 &lt; β → 1 − 2((25 − 20)/30)² = 1 − 2(0,0278) = <b>0,944</b></li>
+<li>µ(55): x ≥ γ → <b>0</b></li></ul>`
+},
+{
+p: "47–49", t: "Operasi Himpunan Fuzzy (Zadeh)",
+h: `
+<p>Nilai keanggotaan hasil operasi dua himpunan disebut <b>fire strength</b> atau <b>α-predikat</b>.</p>
+<table><tr><th>Operasi</th><th>Rumus</th><th>Cara</th></tr>
+<tr><td><b>AND</b> (irisan)</td><td>µA∩B = min(µA[x], µB[y])</td><td>ambil terkecil</td></tr>
+<tr><td><b>OR</b> (gabungan)</td><td>µA∪B = max(µA[x], µB[y])</td><td>ambil terbesar</td></tr>
+<tr><td><b>NOT</b> (komplemen)</td><td>µA' = 1 − µA[x]</td><td>kurangkan dari 1</td></tr></table>
+<h4>Contoh (hal. 49)</h4>
+<p>µMUDA[27] = 0,6; µGAJITINGGI[2 juta] = 0,8.</p>
+<ul><li>MUDA <b>dan</b> gaji TINGGI = min(0,6; 0,8) = <b>0,6</b></li><li>MUDA <b>atau</b> gaji TINGGI = max = <b>0,8</b></li><li><b>TIDAK</b> MUDA = 1 − 0,6 = <b>0,4</b></li></ul>`
+},
+{
+p: "50–53", t: "Inferensi Fuzzy dan Metode Tsukamoto",
+h: `
+<p><b>Inferensi</b> = menarik kesimpulan dari fakta memakai aturan. Contoh: fakta suhu 32°C + aturan "IF suhu panas THEN kipas cepat" → kipas tinggi.</p>
+<p>Inferensi fuzzy: <b>fakta angka tegas</b> → aturan memakai himpunan fuzzy → <b>hasil angka tegas</b> lagi.</p>
+<h4>Tsukamoto (1979)</h4>
+<ol><li>Keluaran tiap rule berupa <b>nilai tegas z</b>, bukan himpunan fuzzy.</li>
+<li>Himpunan keluaran harus <b>monoton</b> (naik atau turun).</li>
+<li>Hasil akhir: <b>rata-rata terbobot</b> z = Σ(α·z) / Σα.</li></ol>
+<h4>Perbandingan metode (hal. 53)</h4>
+<table><tr><th></th><th>Mamdani (1975)</th><th>Sugeno (1985)</th><th>Tsukamoto (1979)</th></tr>
+<tr><td>Keluaran rule</td><td>Himpunan fuzzy</td><td>Konstanta/fungsi linier</td><td>Nilai tegas (monoton)</td></tr>
+<tr><td>Hasil akhir</td><td>Centroid</td><td>Rata-rata terbobot</td><td>Rata-rata terbobot</td></tr></table>`
+},
+{
+p: "54–55", t: "Cara Kerja dan Empat Tahap Logika Fuzzy",
+h: `
+<div class="formula">Input → Fuzzifikasi → Mesin inferensi → Defuzzifikasi → Output<br><small>(dibantu Basis pengetahuan fuzzy: himpunan fuzzy dan rule IF-THEN)</small></div>
+<ol class="steps">
+<li><b>Fuzzifikasi:</b> nilai input tegas → derajat keanggotaan.</li>
+<li><b>Basis pengetahuan:</b> rule fuzzy IF-THEN.</li>
+<li><b>Mesin inferensi:</b> fungsi implikasi max-min atau dot-product.</li>
+<li><b>Defuzzifikasi:</b> hasil inferensi → nilai tegas.</li>
+</ol>
+<div class="box tip">Tsukamoto: implikasi <b>MIN</b>, defuzzifikasi <b>rata-rata terbobot</b>.</div>`
+},
+{
+p: "56–59", t: "Langkah Metode Tsukamoto",
+h: `
+<div class="formula">IF (x is A) AND (y is B) THEN (z is C)</div>
+<p>X, Y = variabel input; A, B = himpunan fuzzy input; Z, C = variabel dan himpunan output; AND = ambil minimum. <b>C harus monoton</b>, sehingga satu α menghasilkan tepat satu z.</p>
+<ol class="steps">
+<li><b>Hitung α tiap rule:</b> α = min(µA, µB).</li>
+<li><b>Cari z tiap rule:</b> masukkan α ke kurva output C. Contoh BERKURANG: z = 7000 − 5000α; α = 0,25 → z = 5750.</li>
+<li><b>Gabungkan:</b> z = Σ(αi·zi) / Σαi.</li>
+</ol>
+<div class="box info"><b>Cara mencari z:</b> kurva output turun µ = (zmax − z)/(zmax − zmin). Set µ = α lalu selesaikan: z = zmax − α(zmax − zmin). Kurva naik: z = zmin + α(zmax − zmin).</div>`
+},
+{
+p: "60–61", t: "Contoh Membaca Skema dan Mengapa Rata-rata Terbobot",
+h: `
+<p>Rule: IF demam TINGGI AND batuk SERING THEN keparahan BERAT.</p>
+<ol class="steps"><li>Suhu 39°C → µTINGGI = 0,667; batuk 20 → µSERING = 0,75.</li><li>α = min(0,667; 0,75) = 0,667.</li><li>z = 20 + 80(0,667) = 73,4.</li><li>Ulangi semua rule, gabungkan.</li></ol>
+<h4>Rata-rata biasa vs terbobot (hal. 61)</h4>
+<p>α1 = 0,2, z1 = 3000; α2 = 0,8, z2 = 6000.</p>
+<ul><li>Biasa: (3000 + 6000)/2 = 4500 (kedua rule dianggap sama penting).</li>
+<li>Terbobot: (0,2·3000 + 0,8·6000)/(1,0) = <b>5400</b> (rule yang lebih benar berpengaruh lebih besar).</li></ul>`
+},
+{
+p: "62–68", t: "Contoh Lengkap: Produksi Makanan Kaleng ABC",
+h: `
+<p>Permintaan 1.000–5.000; persediaan 100–600; produksi 2.000–7.000 kemasan/hari.</p>
+<table><tr><th>Rule</th><th>Permintaan</th><th>Persediaan</th><th>Produksi</th></tr>
+<tr><td>R1</td><td>TURUN</td><td>BANYAK</td><td>BERKURANG</td></tr><tr><td>R2</td><td>TURUN</td><td>SEDIKIT</td><td>BERKURANG</td></tr>
+<tr><td>R3</td><td>NAIK</td><td>BANYAK</td><td>BERTAMBAH</td></tr><tr><td>R4</td><td>NAIK</td><td>SEDIKIT</td><td>BERTAMBAH</td></tr></table>
+<p><b>Pertanyaan:</b> permintaan 4.000, persediaan 300. Berapa produksi?</p>
+<h4>1. Fuzzifikasi</h4>
+<p>µTURUN(4000) = (5000 − 4000)/4000 = <b>0,25</b>; µNAIK = (4000 − 1000)/4000 = <b>0,75</b>.</p>
+<p>µSEDIKIT(300) = (600 − 300)/500 = <b>0,6</b>; µBANYAK = (300 − 100)/500 = <b>0,4</b>.</p>
+<h4>2. Output</h4>
+<p>BERKURANG: z = 7000 − 5000α. BERTAMBAH: z = 2000 + 5000α.</p>
+<h4>3. Inferensi (MIN)</h4>
+<table><tr><th>Rule</th><th>α</th><th>z</th><th>α·z</th></tr>
+<tr><td>R1</td><td>min(0,25; 0,4) = 0,25</td><td>7000 − 1250 = 5750</td><td>1437,5</td></tr>
+<tr><td>R2</td><td>min(0,25; 0,6) = 0,25</td><td>5750</td><td>1437,5</td></tr>
+<tr><td>R3</td><td>min(0,75; 0,4) = 0,4</td><td>2000 + 2000 = 4000</td><td>1600</td></tr>
+<tr><td>R4</td><td>min(0,75; 0,6) = 0,6</td><td>2000 + 3000 = 5000</td><td>3000</td></tr>
+<tr><td><b>Σ</b></td><td><b>1,5</b></td><td></td><td><b>7475</b></td></tr></table>
+<h4>4. Defuzzifikasi</h4>
+<div class="formula big">z = 7475 / 1,5 = <b>4983</b> kemasan</div>
+<p>Cek: 4983 ada di antara 2000 dan 7000 ✓. Coba ubah input di <a href="#lab/tsukamoto">Lab Tsukamoto</a>.</p>`
+},
+{
+p: "69–75", t: "Contoh Lengkap: Skor Keparahan Diagnosis",
+h: `
+<p>Suhu 36–41 °C (RENDAH, TINGGI, SANGAT TINGGI); batuk 0–30 kali/hari (JARANG, SERING); skor 0–100 (RINGAN, BERAT).</p>
+<table><tr><th>Rule</th><th>Suhu</th><th>Batuk</th><th>Skor</th></tr>
+<tr><td>R1</td><td>RENDAH</td><td>JARANG</td><td>RINGAN</td></tr><tr><td>R2</td><td>RENDAH</td><td>SERING</td><td>RINGAN</td></tr>
+<tr><td>R3</td><td>TINGGI</td><td>JARANG</td><td>RINGAN</td></tr><tr><td>R4</td><td>TINGGI</td><td>SERING</td><td>BERAT</td></tr>
+<tr><td>R5</td><td>SANGAT TINGGI</td><td>JARANG</td><td>BERAT</td></tr><tr><td>R6</td><td>SANGAT TINGGI</td><td>SERING</td><td>BERAT</td></tr></table>
+<p><b>Pertanyaan:</b> suhu 39 °C, batuk 20 kali/hari.</p>
+<h4>Fuzzifikasi</h4>
+<ul><li>RENDAH: bahu kiri 37–38,5 → µ(39) = 0.</li>
+<li>TINGGI: segitiga 37; 38,5; 40 → µ(39) = (40 − 39)/1,5 = <b>0,667</b>.</li>
+<li>SANGAT TINGGI: naik 38,5–40 → µ(39) = 0,5/1,5 = <b>0,333</b>.</li>
+<li>JARANG: (25 − 20)/20 = <b>0,25</b>; SERING: (20 − 5)/20 = <b>0,75</b>.</li></ul>
+<p>Output: RINGAN z = 100 − 80α; BERAT z = 20 + 80α. R1, R2 tidak aktif (α = 0).</p>
+<table><tr><th>Rule</th><th>α</th><th>z</th><th>α·z</th></tr>
+<tr><td>R3</td><td>min(0,667; 0,25) = 0,25</td><td>100 − 20 = 80</td><td>20,0</td></tr>
+<tr><td>R4</td><td>min(0,667; 0,75) = 0,667</td><td>20 + 53,4 = 73,4</td><td>48,9</td></tr>
+<tr><td>R5</td><td>min(0,333; 0,25) = 0,25</td><td>20 + 20 = 40</td><td>10,0</td></tr>
+<tr><td>R6</td><td>min(0,333; 0,75) = 0,333</td><td>20 + 26,6 = 46,6</td><td>15,5</td></tr>
+<tr><td><b>Σ</b></td><td><b>1,5</b></td><td></td><td><b>94,4</b></td></tr></table>
+<div class="formula big">z = 94,4 / 1,5 = <b>62,9</b></div>`
+},
+{
+p: "76–77", t: "Soal Latihan: Produksi Kerupuk Udang",
+h: `
+<p>Permintaan rata-rata ~54.000, tertinggi 65.000 (4 bulan). Persediaan rata-rata 8.000, kapasitas gudang maks 14.000. Produksi maks 110.000, min 50.000.</p>
+<table><tr><th>Rule</th><th>Permintaan</th><th>Persediaan</th><th>Produksi</th></tr>
+<tr><td>R1</td><td>TURUN</td><td>BANYAK</td><td>BERKURANG</td></tr><tr><td>R2</td><td>NAIK</td><td>SEDIKIT</td><td>BERTAMBAH</td></tr>
+<tr><td>R3</td><td>NAIK</td><td>BANYAK</td><td>BERTAMBAH</td></tr><tr><td>R4</td><td>TURUN</td><td>SEDIKIT</td><td>BERKURANG</td></tr></table>
+<p><b>Pertanyaan:</b> permintaan 63.000, persediaan 7.500. Slide tidak memberi kunci. Pembahasan lengkap (dengan asumsi batas kurva) ada di <a href="#latihan/fz">Latihan → Fuzzy</a>.</p>`
+},
+{
+p: "78–81", t: "Mengapa Fuzzy dan Ringkasan",
+h: `
+<h4>Alasan memakai logika fuzzy</h4>
+<ol><li>Konsep mudah dimengerti; matematika sederhana.</li><li>Sangat fleksibel.</li><li>Toleran terhadap data tidak tepat.</li><li>Mampu memodelkan fungsi nonlinier kompleks.</li><li>Pengalaman pakar langsung diterapkan tanpa pelatihan.</li><li>Bisa bekerja sama dengan teknik kendali konvensional.</li><li>Berdasarkan bahasa alami.</li></ol>
+<div class="box tip"><b>Ringkasan:</b><br>1. Crisp: 0 atau 1. Fuzzy: 0–1, satu nilai bisa masuk dua himpunan.<br>2. Fungsi keanggotaan: linier, segitiga, trapesium, bahu, kurva-S.<br>3. AND = min, OR = max, NOT = 1 − µ.<br>4. Empat tahap: fuzzifikasi, basis aturan, inferensi, defuzzifikasi.<br>5. Tsukamoto: α = MIN, z dari kurva monoton, z* = Σ(αz)/Σα.<br>6. Fuzzy menangani batas kategori yang kabur, <b>bukan peluang</b>.</div>`
+}
+  ]
+};
+
+</script>
+<script>
+/* Latihan soal dengan cara jawab bertahap.
+   jawab: angka untuk dicek otomatis (null = soal uraian), tol: toleransi selisih. */
+window.LATIHAN = [
+/* ================= SISTEM PAKAR ================= */
+{ m:"sp", judul:"Forward chaining: obligasi (dolar naik)", sumber:"Slide SP 18–19, 52",
+  soal:`Dengan aturan R1–R6 kasus obligasi, diketahui <b>dolar naik</b>. Telusuri dengan forward chaining. Apakah sebaiknya membeli obligasi?`,
+  jawab:null,
+  langkah:[
+   "Cari aturan yang IF-nya cocok dengan fakta <b>dolar naik</b>: <b>R4</b> → suku bunga <b>turun</b>.",
+   "Fakta baru <b>suku bunga turun</b> cocok dengan <b>R1</b> → harga obligasi <b>naik</b>.",
+   "Apakah ada aturan dengan IF \"harga obligasi naik\"? <b>Tidak ada</b> (R6 butuh harga obligasi <i>turun</i>). Tidak ada aturan lain yang bisa jalan → berhenti.",
+  ],
+  akhir:`Kesimpulan: <b>jangan beli obligasi</b> (di tabel inferensi: R4 → R1 → C1).` },
+{ m:"sp", judul:"Forward dan backward chaining (aturan huruf)", sumber:"Soal tambahan",
+  soal:`Aturan:<br><code>R1: IF A AND B THEN C</code><br><code>R2: IF C THEN D</code><br><code>R3: IF E OR F THEN G</code><br><code>R4: IF D AND G THEN H</code><br>Fakta: A, B, F.<br>(a) Tulis urutan forward chaining. (b) Buktikan goal H dengan backward chaining.`,
+  jawab:null,
+  langkah:[
+   "<b>(a) Forward.</b> Putaran 1: R1 (A, B benar) → C; R3 (F benar, OR cukup satu) → G. Working memory: A, B, F, C, G.",
+   "Putaran 2: R2 (C benar) → D. Working memory: A, B, F, C, G, D.",
+   "Putaran 3: R4 (D dan G benar) → <b>H</b>. Tidak ada aturan baru lagi → berhenti.",
+   "<b>(b) Backward.</b> Goal H. Aturan yang menghasilkan H: R4 → sub-goal D dan G.",
+   "Sub-goal D: dari R2 → sub-goal C. C dari R1 → sub-goal A dan B, keduanya fakta ✓.",
+   "Sub-goal G: dari R3 → E atau F. F fakta ✓ (E tidak perlu dibuktikan).",
+  ],
+  akhir:`Semua sub-goal terbukti, maka <b>H benar</b>. Perhatikan backward hanya menyentuh aturan yang dibutuhkan goal.` },
+{ m:"sp", judul:"Tabel inferensi: lamaran kerja", sumber:"Slide SP 45–50",
+  soal:`Dengan tabel inferensi lamaran kerja (Start, R1, R2, C1, C2), telusuri pseudocode untuk: (a) laki-laki umur 40, (b) perempuan umur 28.`,
+  jawab:null,
+  langkah:[
+   "(a) Used_Rule = Start → tanya gender → Male (Option 1) → R1.",
+   "R1 bukan kesimpulan → tanya \"umur &lt; 35?\" → 40, jawab No (Option 2) → C2.",
+   "C2 adalah kesimpulan → loop berhenti → tampilkan <b>Application Rejected</b>.",
+   "(b) Start → Female (Option 2) → R2 → \"umur &lt; 30?\" → 28, jawab Yes (Option 1) → C1 → <b>Application Accepted</b>.",
+  ],
+  akhir:`(a) Ditolak. (b) Diterima.` },
+{ m:"sp", judul:"Pilih metode: forward atau backward?", sumber:"Slide SP 23–25",
+  soal:`Tentukan metode yang lebih cocok: (a) sistem pemantau suhu reaktor yang menerima data sensor terus-menerus; (b) sistem diagnosis kerusakan motor yang bertanya gejala kepada montir.`,
+  jawab:null,
+  langkah:[
+   "(a) Data sudah tersedia terus-menerus dan tujuannya memantau apa yang akan terjadi → data-driven.",
+   "(b) Mulai dari dugaan kerusakan, lalu mencari/menanyakan gejala yang diperlukan → goal-driven; data diperoleh saat dibutuhkan.",
+  ],
+  akhir:`(a) <b>Forward chaining</b> (monitoring/control). (b) <b>Backward chaining</b> (diagnosis).` },
+
+/* ================= KETIDAKPASTIAN ================= */
+{ m:"cf", judul:"Latihan 1: Flu", sumber:"Slide CF 38, 42", jawab:0.50, tol:0.006,
+  soal:`Rule 1: IF Batuk AND Pilek THEN Flu {0.6}. Rule 2: IF Demam OR Pusing THEN Flu {0.7}.<br>Fakta: Batuk 0.8, Pilek 0.5, Demam −0.6, Pusing 0.4. Berapa CF Flu? (2 desimal)`,
+  langkah:[
+   "Rule 1 (AND): CF premis = min{0.8; 0.5} = 0.5 &gt; 0 → CF = 0.5 × 0.6 = <b>0.3</b>.",
+   "Rule 2 (OR): CF premis = max{−0.6; 0.4} = 0.4 &gt; 0 → CF = 0.4 × 0.7 = <b>0.28</b>.",
+   "Gabung (keduanya positif): 0.3 + 0.28 × (1 − 0.3) = 0.3 + 0.196 = 0.496.",
+  ], akhir:`CF Flu = <b>0.50</b>.` },
+{ m:"cf", judul:"Latihan 2: Malaria", sumber:"Slide CF 39, 43", jawab:0.42, tol:0.006,
+  soal:`Rule 1: IF Demam AND Menggigil THEN Malaria {0.8}. Rule 2: IF Berkeringat OR Lemas THEN Malaria {0.6}.<br>Fakta: Demam 0.9, Menggigil −0.2, Berkeringat 0.3, Lemas 0.7.`,
+  langkah:[
+   "Rule 1 (AND): min{0.9; −0.2} = −0.2 ≤ 0 → rule <b>tidak berlaku</b>, CF = 0.",
+   "Rule 2 (OR): max{0.3; 0.7} = 0.7 → 0.7 × 0.6 = <b>0.42</b>.",
+   "Gabung: 0 tidak mengubah hasil.",
+  ], akhir:`CF Malaria = <b>0.42</b>.` },
+{ m:"cf", judul:"Latihan 3: Tifus (CF rule negatif)", sumber:"Slide CF 40, 44", jawab:0.29, tol:0.006,
+  soal:`Rule 1: IF Diare OR Mual THEN Tifus {−0.3}. Rule 2: IF Demam AND Lemas THEN Tifus {0.8}.<br>Fakta: Diare 0.5, Mual 0.9, Demam 0.7, Lemas 0.6.`,
+  langkah:[
+   "Rule 1 (OR): max{0.5; 0.9} = 0.9 &gt; 0 → rule berlaku → 0.9 × (−0.3) = <b>−0.27</b>.",
+   "Rule 2 (AND): min{0.7; 0.6} = 0.6 → 0.6 × 0.8 = <b>0.48</b>.",
+   "Beda tanda: (−0.27 + 0.48) ÷ (1 − min{0.27; 0.48}) = 0.21 ÷ 0.73 = 0.288.",
+  ], akhir:`CF Tifus = <b>0.29</b>.` },
+{ m:"cf", judul:"Latihan 4: Alergi (tiga rule)", sumber:"Slide CF 41, 45", jawab:0.20, tol:0.006,
+  soal:`R1: IF Ruam AND Gatal THEN Alergi {0.5}. R2: IF Bersin OR Mata berair THEN Alergi {0.4}. R3: IF Demam THEN Alergi {−0.6}.<br>Fakta: Ruam 0.8, Gatal 0.6, Bersin 0.3, Mata berair 0.5, Demam 0.5.`,
+  langkah:[
+   "R1: min{0.8; 0.6} × 0.5 = 0.6 × 0.5 = <b>0.3</b>.",
+   "R2: max{0.3; 0.5} × 0.4 = 0.5 × 0.4 = <b>0.2</b>.",
+   "Gabung R1, R2 (positif): 0.3 + 0.2 × 0.7 = <b>0.44</b>.",
+   "R3: premis 0.5 &gt; 0 → 0.5 × (−0.6) = <b>−0.3</b>.",
+   "Gabung 0.44 dan −0.3 (beda tanda): (0.44 − 0.3) ÷ (1 − 0.3) = 0.14 ÷ 0.7.",
+  ], akhir:`CF Alergi = <b>0.20</b>.` },
+{ m:"cf", judul:"Rantai aturan dengan CF", sumber:"Soal tambahan (pola slide 17–20)", jawab:0.30, tol:0.006,
+  soal:`Rule 1: IF A THEN B {0.8}. Rule 2: IF B THEN C {0.5}. CF(A) = 0.75. Berapa CF(C)?`,
+  langkah:[
+   "Rule 1: CF(A) = 0.75 &gt; 0 → CF(B) = 0.75 × 0.8 = <b>0.6</b>.",
+   "Rule 2: CF(B) = 0.6 &gt; 0 → CF(C) = 0.6 × 0.5 = <b>0.3</b>.",
+  ], akhir:`CF(C) = <b>0.30</b>. Keyakinan menyusut di tiap langkah rantai.` },
+{ m:"cf", judul:"Gabung dua CF negatif", sumber:"Soal tambahan (rumus slide 31)", jawab:-0.70, tol:0.006,
+  soal:`Dua rule menghasilkan CF untuk hipotesis sama: CF1 = −0.4, CF2 = −0.5. Berapa CF gabungan?`,
+  langkah:["Kedua negatif → CF = CF1 + CF2 × (1 + CF1).","= −0.4 + (−0.5) × (1 − 0.4) = −0.4 − 0.3."],
+  akhir:`CF = <b>−0.70</b>.` },
+{ m:"cf", judul:"Hitung CF dari MB dan MD", sumber:"Soal tambahan (pola slide 116–118)", jawab:0.38, tol:0.006,
+  soal:`P(H) = 0.2. Setelah bukti E diamati, P(H|E) = 0.5. Hitung MB, MD, dan CF.`,
+  langkah:[
+   "MB = (max{0.5; 0.2} − 0.2) ÷ (1 − 0.2) = 0.3 ÷ 0.8 = <b>0.375</b>.",
+   "MD = (0.2 − min{0.5; 0.2}) ÷ 0.2 = 0 ÷ 0.2 = <b>0</b>.",
+   "CF = (0.375 − 0) ÷ (1 − min{0.375; 0}) = 0.375.",
+  ], akhir:`CF = <b>0.375 ≈ 0.38</b> (bukti menaikkan peluang → CF positif).` },
+{ m:"cf", judul:"Bayes: tes penyakit langka", sumber:"Soal tambahan (pola slide 85–86)", jawab:0.161, tol:0.005,
+  soal:`Penyakit X diderita 1% populasi. Tes memberi positif pada 95% penderita, dan positif palsu pada 5% orang sehat. Seseorang tesnya positif. Berapa P(X | positif)? (3 desimal)`,
+  langkah:[
+   "P(A) = 0.01, P(¬A) = 0.99, P(B|A) = 0.95, P(B|¬A) = 0.05.",
+   "Pembilang: 0.95 × 0.01 = 0.0095.",
+   "P(B) = 0.0095 + 0.05 × 0.99 = 0.0095 + 0.0495 = 0.059.",
+   "P(A|B) = 0.0095 ÷ 0.059 = 0.161.",
+  ], akhir:`P(X | positif) ≈ <b>0.161</b>. Walau tes akurat, prior yang kecil membuat posterior kecil.` },
+{ m:"cf", judul:"Bayes: dua pabrik", sumber:"Soal tambahan (pola slide 93)", jawab:0.462, tol:0.005,
+  soal:`Pabrik X membuat 70% produk (cacat 2%), pabrik Y 30% (cacat 4%). Produk cacat dipilih acak. Berapa peluang dari pabrik Y?`,
+  langkah:[
+   "P(cacat) = 0.02 × 0.7 + 0.04 × 0.3 = 0.014 + 0.012 = 0.026 (peluang total).",
+   "P(Y|cacat) = 0.012 ÷ 0.026 = 0.4615.",
+  ], akhir:`P(Y | cacat) ≈ <b>0.462</b>; P(X | cacat) ≈ 0.538.` },
+{ m:"cf", judul:"Bayes banyak bukti: nyeri sendi dan ruam", sumber:"Soal tambahan (tabel slide 100)", jawab:0.929, tol:0.005,
+  soal:`Pakai tabel pakar slide 100 (Flu/DBD/Tifus). Pasien mengalami <b>nyeri sendi (B1)</b> dan <b>ruam (B3)</b>, tanpa info mual. Berapa P(DBD | B1, B3)?`,
+  langkah:[
+   "Flu: 0.6 × 0.0 × 0.5 = 0.",
+   "DBD: 0.7 × 0.5 × 0.3 = 0.105.",
+   "Tifus: 0.1 × 0.4 × 0.2 = 0.008.",
+   "Penyebut = 0 + 0.105 + 0.008 = 0.113.",
+   "P(DBD | B1,B3) = 0.105 ÷ 0.113 = 0.929; Tifus = 0.071; Flu = 0.",
+  ], akhir:`P(DBD | B1, B3) ≈ <b>0.929</b>.` },
+{ m:"cf", judul:"Jaringan Bayes: peluang hujan dan sprinkler", sumber:"Soal tambahan (tabel slide 111)", jawab:0.30, tol:0.006,
+  soal:`Dari tabel jaringan Bayes slide 111, hitung P(Hujan) dan P(Sprinkler menyala). Masukkan P(Sprinkler) sebagai jawaban.`,
+  langkah:[
+   "P(Hujan) = P(H|M)P(M) + P(H|¬M)P(¬M) = 0.8 × 0.5 + 0.2 × 0.5 = <b>0.5</b>.",
+   "P(Sprinkler) = 0.1 × 0.5 + 0.5 × 0.5 = 0.05 + 0.25 = <b>0.3</b>.",
+  ], akhir:`P(Hujan) = 0.5, P(Sprinkler) = <b>0.30</b>.` },
+
+/* ================= FUZZY ================= */
+{ m:"fz", judul:"Linier naik PANAS (coba hitung)", sumber:"Slide Fuzzy 32", jawab:0.9, tol:0.006,
+  soal:`PANAS linier naik a = 25, b = 35. Hitung µ(27), µ(34), µ(38). Masukkan µ(34).`,
+  langkah:["µ(27): 25 &lt; 27 ≤ 35 → (27 − 25)/10 = <b>0,2</b>.","µ(34): (34 − 25)/10 = <b>0,9</b>.","µ(38): x &gt; b → <b>1</b>."],
+  akhir:`0,2; <b>0,9</b>; 1.` },
+{ m:"fz", judul:"Linier turun DINGIN (coba hitung)", sumber:"Slide Fuzzy 33", jawab:0.867, tol:0.006,
+  soal:`DINGIN linier turun a = 15, b = 30. Hitung µ(25), µ(17), µ(10). Masukkan µ(17).`,
+  langkah:["µ(25) = (30 − 25)/15 = <b>0,333</b>.","µ(17) = (30 − 17)/15 = 13/15 = <b>0,867</b>.","µ(10): x ≤ a → <b>1</b>."],
+  akhir:`0,333; <b>0,867</b>; 1.` },
+{ m:"fz", judul:"Soal Latihan 1: segitiga PANAS", sumber:"Slide Fuzzy 36", jawab:0.75, tol:0.006,
+  soal:`PANAS segitiga dengan a = 25, b = 45, c = 65. Hitung µ(10), µ(30), µ(50), µ(70). Masukkan µ(50).`,
+  langkah:["µ(10): x ≤ a → <b>0</b>.","µ(30): sisi naik → (30 − 25)/(45 − 25) = 5/20 = <b>0,25</b>.","µ(50): sisi turun → (65 − 50)/(65 − 45) = 15/20 = <b>0,75</b>.","µ(70): x ≥ c → <b>0</b>."],
+  akhir:`0; 0,25; <b>0,75</b>; 0.` },
+{ m:"fz", judul:"Soal Latihan 2: trapesium DINGIN", sumber:"Slide Fuzzy 39", jawab:0.75, tol:0.006,
+  soal:`DINGIN trapesium a = 10, b = 30, c = 40, d = 60. Hitung µ(5), µ(15), µ(35), µ(45), µ(65). Masukkan µ(45).`,
+  langkah:["µ(5) = <b>0</b> (x ≤ a).","µ(15) = (15 − 10)/20 = <b>0,25</b>.","µ(35) = <b>1</b> (30 ≤ x ≤ 40).","µ(45) = (60 − 45)/20 = <b>0,75</b>.","µ(65) = <b>0</b>."],
+  akhir:`0; 0,25; 1; <b>0,75</b>; 0.` },
+{ m:"fz", judul:"Trapesium NORMAL (coba hitung)", sumber:"Slide Fuzzy 38", jawab:0.667, tol:0.006,
+  soal:`NORMAL trapesium a = 15, b = 24, c = 27, d = 35. Hitung µ(21), µ(25), µ(33). Masukkan µ(21).`,
+  langkah:["µ(21) = (21 − 15)/(24 − 15) = 6/9 = <b>0,667</b>.","µ(25): 24 ≤ 25 ≤ 27 → <b>1</b>.","µ(33) = (35 − 33)/8 = <b>0,25</b>."],
+  akhir:`<b>0,667</b>; 1; 0,25.` },
+{ m:"fz", judul:"Kurva-S pertumbuhan TUA", sumber:"Slide Fuzzy 45", jawab:0.92, tol:0.006,
+  soal:`TUA: α = 35, β = 47,5, γ = 60. Hitung µ(42), µ(55), µ(30). Masukkan µ(55).`,
+  langkah:["µ(42): 42 &lt; β → 2((42 − 35)/25)² = 2(0,28)² = 2(0,0784) = <b>0,157</b>.","µ(55): 55 &gt; β → 1 − 2((60 − 55)/25)² = 1 − 2(0,04) = <b>0,92</b>.","µ(30): x ≤ α → <b>0</b>."],
+  akhir:`0,157; <b>0,92</b>; 0.` },
+{ m:"fz", judul:"Kurva-S penyusutan MUDA", sumber:"Slide Fuzzy 46", jawab:0.944, tol:0.006,
+  soal:`MUDA: α = 20, β = 35, γ = 50. Hitung µ(42), µ(25), µ(55). Masukkan µ(25).`,
+  langkah:["µ(42): 42 &gt; β → 2((50 − 42)/30)² = 2(0,0711) = <b>0,142</b>.","µ(25): 25 &lt; β → 1 − 2((25 − 20)/30)² = 1 − 2(0,0278) = <b>0,944</b>.","µ(55): x ≥ γ → <b>0</b>."],
+  akhir:`0,142; <b>0,944</b>; 0.` },
+{ m:"fz", judul:"Operasi fuzzy", sumber:"Soal tambahan (pola slide 49)", jawab:0.3, tol:0.006,
+  soal:`µCEPAT[x] = 0,7 dan µMAHAL[y] = 0,3. Hitung CEPAT AND MAHAL, CEPAT OR MAHAL, dan NOT CEPAT. Masukkan nilai AND.`,
+  langkah:["AND = min(0,7; 0,3) = <b>0,3</b>.","OR = max(0,7; 0,3) = <b>0,7</b>.","NOT CEPAT = 1 − 0,7 = <b>0,3</b>."],
+  akhir:`AND <b>0,3</b>; OR 0,7; NOT 0,3.` },
+{ m:"fz", judul:"Tsukamoto makanan kaleng (input berbeda)", sumber:"Soal tambahan (model slide 62–68)", jawab:4500, tol:2,
+  soal:`Model makanan kaleng ABC yang sama (permintaan 1000–5000, persediaan 100–600, produksi 2000–7000, R1–R4). Permintaan <b>3000</b>, persediaan <b>500</b>. Berapa produksi?`,
+  langkah:[
+   "µTURUN(3000) = (5000 − 3000)/4000 = 0,5; µNAIK = 0,5.",
+   "µSEDIKIT(500) = (600 − 500)/500 = 0,2; µBANYAK = (500 − 100)/500 = 0,8.",
+   "R1 TURUN∧BANYAK: α = min(0,5; 0,8) = 0,5 → z = 7000 − 5000(0,5) = 4500.",
+   "R2 TURUN∧SEDIKIT: α = min(0,5; 0,2) = 0,2 → z = 7000 − 1000 = 6000.",
+   "R3 NAIK∧BANYAK: α = 0,5 → z = 2000 + 2500 = 4500.",
+   "R4 NAIK∧SEDIKIT: α = 0,2 → z = 2000 + 1000 = 3000.",
+   "Σα = 1,4; Σαz = 2250 + 1200 + 2250 + 600 = 6300.",
+  ], akhir:`z = 6300 / 1,4 = <b>4500</b> kemasan. Cek: di antara 2000 dan 7000 ✓.` },
+{ m:"fz", judul:"Soal Latihan: Produksi Kerupuk Udang", sumber:"Slide Fuzzy 76–77 (tanpa kunci di slide)", jawab:99091, tol:60,
+  soal:`Permintaan rata-rata ~54.000, tertinggi 65.000. Persediaan rata-rata 8.000, maks 14.000. Produksi min 50.000, maks 110.000. Rule: R1 TURUN∧BANYAK→BERKURANG, R2 NAIK∧SEDIKIT→BERTAMBAH, R3 NAIK∧BANYAK→BERTAMBAH, R4 TURUN∧SEDIKIT→BERKURANG. Permintaan <b>63.000</b>, persediaan <b>7.500</b>. Berapa produksi?<br><small><b>Asumsi</b> (slide tidak menuliskan batas kurva): nilai rata-rata dipakai sebagai batas bawah dan nilai tertinggi sebagai batas atas, seperti pola soal makanan kaleng. Tanyakan ke dosen jika batasnya berbeda; langkahnya tetap sama.</small>`,
+  langkah:[
+   "<b>Kurva.</b> Permintaan: TURUN = (65000 − x)/11000, NAIK = (x − 54000)/11000 untuk 54000 ≤ x ≤ 65000. Persediaan: SEDIKIT = (14000 − y)/6000, BANYAK = (y − 8000)/6000 untuk 8000 ≤ y ≤ 14000; y ≤ 8000 → SEDIKIT = 1, BANYAK = 0. Produksi: BERKURANG z = 110000 − 60000α; BERTAMBAH z = 50000 + 60000α.",
+   "<b>Fuzzifikasi.</b> µTURUN(63000) = 2000/11000 = 0,1818; µNAIK = 9000/11000 = 0,8182. Persediaan 7500 &lt; 8000 → µSEDIKIT = 1, µBANYAK = 0.",
+   "R1 TURUN∧BANYAK: α = min(0,1818; 0) = 0 → tidak aktif.",
+   "R2 NAIK∧SEDIKIT: α = min(0,8182; 1) = 0,8182 → z = 50000 + 60000(0,8182) = 99090,9.",
+   "R3 NAIK∧BANYAK: α = 0 → tidak aktif.",
+   "R4 TURUN∧SEDIKIT: α = min(0,1818; 1) = 0,1818 → z = 110000 − 60000(0,1818) = 99090,9.",
+   "Σα = 0,8182 + 0,1818 = 1; Σαz = 0,8182(99090,9) + 0,1818(99090,9) = 99090,9.",
+  ], akhir:`z ≈ <b>99.091 pak</b> kerupuk udang. Cek: di antara 50.000 dan 110.000 ✓.` },
+];
+/* ===== Soal dari PDF "QUIZ AI" (asli) dan soal mirip ===== */
+window.LATIHAN.push(
+{ m:"cf", quiz:true, judul:"[Quiz AI] CF Flu: OR dan AND", sumber:"Quiz AI (soal asli)", jawab:0.24, tol:0.006,
+  soal:`Rule 1: IF Batuk OR Pusing THEN Flu = true {CF = 0.3}<br>Rule 2: IF Demam AND Bersin THEN Flu = true {CF = 0.8}<br>Pasien: Batuk dan Pusing CF = 0.8, Demam CF = 0.8, Bersin CF = −0.2. Berapa tingkat kepercayaan pasien terkena Flu?`,
+  langkah:["Rule 1 (OR): CF premis = max{0.8; 0.8} = 0.8 &gt; 0 → CF = 0.8 × 0.3 = <b>0.24</b>.","Rule 2 (AND): CF premis = min{0.8; −0.2} = −0.2 ≤ 0 → rule <b>tidak berlaku</b>, CF = 0.","Gabung 0.24 dengan 0: rule yang gugur tidak mengubah hasil."],
+  akhir:`CF Flu = <b>0.24</b>.` },
+{ m:"cf", quiz:true, judul:"[Quiz AI] CF Covid: AND dengan premis negatif", sumber:"Quiz AI (soal asli)", jawab:0.72, tol:0.006,
+  soal:`Rule 1: IF Batuk AND Diare THEN Covid = true {CF = 0.3}<br>Rule 2: IF Demam OR Pusing THEN Covid = true {CF = 0.8}<br>Pasien: Batuk CF = −0.3, Diare CF = 0.7, Demam CF = 0.8, Pusing CF = 0.9. Berapa tingkat kepercayaan pasien terkena Covid?`,
+  langkah:["Rule 1 (AND): min{−0.3; 0.7} = −0.3 ≤ 0 → rule <b>tidak berlaku</b>, CF = 0.","Rule 2 (OR): max{0.8; 0.9} = 0.9 &gt; 0 → CF = 0.9 × 0.8 = <b>0.72</b>.","Hanya Rule 2 yang berlaku, jadi tidak ada yang perlu digabung."],
+  akhir:`CF Covid = <b>0.72</b>. (Jebakan: jangan langsung mengalikan −0.3 × 0.3 atau memakai 0.7 untuk AND.)` },
+{ m:"cf", quiz:true, judul:"[Quiz AI] Bayes: pelamar dari Lombok", sumber:"Quiz AI (soal asli)", jawab:0.61, tol:0.006,
+  soal:`Ada 1 lowongan dengan 50 pendaftar dari NTB: 15 laki-laki dan 35 perempuan. Laki-laki: 40% dari Sumbawa, 60% dari Lombok. Perempuan: 40% dari Lombok, 60% dari Sumbawa. Yang terpilih ternyata berasal dari Lombok. Berapa peluang ia perempuan? (2 desimal)`,
+  langkah:["Prior: P(L) = 15/50 = 0.3, P(P) = 35/50 = 0.7.","Likelihood: P(Lombok | L) = 0.6, P(Lombok | P) = 0.4.","Peluang total Lombok: 0.6 × 0.3 + 0.4 × 0.7 = 0.18 + 0.28 = 0.46.","Bayes: P(P | Lombok) = 0.28 ÷ 0.46 = 0.6087.","Cek dengan orang: laki-laki Lombok = 9, perempuan Lombok = 14 → 14/23 = 0.6087 ✓"],
+  akhir:`P(perempuan | Lombok) ≈ <b>0.61</b>.` },
+{ m:"cf", quiz:true, judul:"[Quiz AI] Bayes: bakso dan mie ayam", sumber:"Quiz AI (soal asli)", jawab:0.56, tol:0.006,
+  soal:`Di kelas ada 54 mahasiswa; 14 orang ber-NIM ganjil. Dari mahasiswa ber-NIM <b>genap</b>: 60% suka bakso, 90% suka mie ayam, 50% suka keduanya. Mahasiswa yang suka mie ayam dipilih acak. Berapa peluang ia suka bakso? (2 desimal)`,
+  langkah:["Data persentase hanya berlaku untuk kelompok NIM genap (40 orang). Angka 54 dan 14 adalah <b>pengecoh</b> (sama seperti slide 92).","P(bakso ∩ mie) = 0.5, P(mie) = 0.9.","P(bakso | mie) = 0.5 ÷ 0.9 = 0.5556.","Cek dengan Bayes: P(mie | bakso) = 0.5/0.6 = 0.8333 → 0.8333 × 0.6 ÷ 0.9 = 0.5556 ✓"],
+  akhir:`P(bakso | mie ayam) ≈ <b>0.56</b>.` },
+{ m:"cf", quiz:true, judul:"[Quiz AI] IF A THEN B: CF(A) positif dan negatif", sumber:"Quiz AI (soal asli)", jawab:0.18, tol:0.006,
+  soal:`IF A THEN B dengan CF = 0.6.<br>(a) Jika CF(A) = 0.3, berapa CF(B)?<br>(b) Jika CF(A) = −1, berapa CF(B)? Masukkan jawaban (a).`,
+  langkah:["(a) CF(A) = 0.3 &gt; 0 → CF(B) = 0.3 × 0.6 = <b>0.18</b>.","(b) CF(A) = −1 ≤ 0 → rule tidak berlaku → CF(B) = <b>0</b> (bukan −0.6 dan bukan 0.6)."],
+  akhir:`(a) <b>0.18</b>; (b) <b>0</b>.` },
+/* --- mirip --- */
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] CF Maag: OR berlaku, AND gugur", sumber:"Mirip Quiz AI", jawab:0.36, tol:0.006,
+  soal:`Rule 1: IF Mual OR Pusing THEN Maag {0.4}. Rule 2: IF Nyeri ulu hati AND Kembung THEN Maag {0.7}.<br>Mual 0.6, Pusing 0.9, Nyeri ulu hati 0.8, Kembung −0.4. Berapa CF Maag?`,
+  langkah:["Rule 1 (OR): max{0.6; 0.9} = 0.9 → 0.9 × 0.4 = <b>0.36</b>.","Rule 2 (AND): min{0.8; −0.4} = −0.4 ≤ 0 → gugur, CF = 0."],
+  akhir:`CF Maag = <b>0.36</b>.` },
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] CF Covid: dua rule berlaku", sumber:"Mirip Quiz AI", jawab:0.66, tol:0.006,
+  soal:`Rule 1: IF Batuk AND Demam THEN Covid {0.5}. Rule 2: IF Pilek OR Sesak THEN Covid {0.6}.<br>Batuk 0.7, Demam 0.9, Pilek −0.5, Sesak 0.8. Berapa CF Covid?`,
+  langkah:["Rule 1 (AND): min{0.7; 0.9} = 0.7 → 0.7 × 0.5 = <b>0.35</b>.","Rule 2 (OR): max{−0.5; 0.8} = 0.8 → 0.8 × 0.6 = <b>0.48</b>.","Gabung (positif): 0.35 + 0.48 × (1 − 0.35) = 0.35 + 0.312 = 0.662."],
+  akhir:`CF Covid ≈ <b>0.66</b>.` },
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] CF Flu: rule dengan CF negatif", sumber:"Mirip Quiz AI (pola soal Q14 di PDF)", jawab:0.50, tol:0.006,
+  soal:`Rule 1: IF Diare OR Pusing THEN Flu {−0.2}. Rule 2: IF Demam AND Batuk THEN Flu {0.7}.<br>Diare 0.6, Pusing 0.3, Demam 0.9, Batuk 0.8. Berapa CF Flu?`,
+  langkah:["Rule 1 (OR): max{0.6; 0.3} = 0.6 &gt; 0 → rule berlaku → 0.6 × (−0.2) = <b>−0.12</b>.","Rule 2 (AND): min{0.9; 0.8} = 0.8 → 0.8 × 0.7 = <b>0.56</b>.","Beda tanda: (0.56 + (−0.12)) ÷ (1 − min{0.56; 0.12}) = 0.44 ÷ 0.88 = 0.5."],
+  akhir:`CF Flu = <b>0.50</b>.` },
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] IF A THEN B", sumber:"Mirip Quiz AI", jawab:0.4, tol:0.006,
+  soal:`IF A THEN B dengan CF = 0.8. (a) CF(A) = 0.5 → CF(B)? (b) CF(A) = −0.7 → CF(B)? (c) CF(A) = 1 → CF(B)? Masukkan (a).`,
+  langkah:["(a) 0.5 &gt; 0 → 0.5 × 0.8 = <b>0.4</b>.","(b) −0.7 ≤ 0 → <b>0</b>.","(c) 1 × 0.8 = <b>0.8</b> (A pasti benar → CF(B) = CF rule)."],
+  akhir:`(a) <b>0.4</b>; (b) 0; (c) 0.8.` },
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] Bayes: pelamar dari Mataram", sumber:"Mirip Quiz AI", jawab:0.23, tol:0.006,
+  soal:`60 pendaftar: 20 laki-laki, 40 perempuan. Laki-laki: 30% dari Mataram, 70% dari Bima. Perempuan: 50% dari Mataram, 50% dari Bima. Yang terpilih berasal dari Mataram. Berapa peluang ia laki-laki?`,
+  langkah:["P(L) = 20/60 = 0.333, P(P) = 0.667.","P(Mataram | L) = 0.3, P(Mataram | P) = 0.5.","P(Mataram) = 0.3 × 0.333 + 0.5 × 0.667 = 0.1 + 0.333 = 0.433.","P(L | Mataram) = 0.1 ÷ 0.433 = 0.2308. Cek orang: 6 laki-laki dan 20 perempuan dari Mataram → 6/26 = 0.2308 ✓"],
+  akhir:`P(laki-laki | Mataram) ≈ <b>0.23</b>.` },
+{ m:"cf", quiz:true, judul:"[Mirip Quiz] Bayes: kopi dan teh dengan pengecoh", sumber:"Mirip Quiz AI", jawab:0.50, tol:0.006,
+  soal:`Kelas berisi 60 mahasiswa; 20 orang angkatan lama tidak ikut survei. Dari mahasiswa angkatan baru: 70% suka kopi, 50% suka teh, 35% suka keduanya. Pemilih kopi dipilih acak. Berapa peluang ia juga suka teh?`,
+  langkah:["Hitung hanya di dalam kelompok yang disurvei; 60 dan 20 adalah pengecoh.","P(teh | kopi) = P(teh ∩ kopi) ÷ P(kopi) = 0.35 ÷ 0.7 = 0.5.","Bonus: P(kopi | teh) = 0.35 ÷ 0.5 = 0.7."],
+  akhir:`P(teh | kopi) = <b>0.50</b>.` },
+{ m:"sp", quiz:true, judul:"[Mirip Quiz] Pohon aturan: forward atau backward?", sumber:"Mirip Quiz AI", jawab:null,
+  soal:`Aturan disusun sebagai pohon: <b>root</b> = hipotesis, <b>daun</b> = fakta/gejala. (a) Jenis inferensi apa yang menelusuri dari daun ke root? (b) Dari root ke daun?`,
+  langkah:["Daun adalah fakta. Bergerak dari fakta ke kesimpulan = bottom-up = <b>forward chaining</b>.","Mulai dari root (hipotesis/goal) lalu turun mencari fakta pendukung = top-down = <b>backward chaining</b>."],
+  akhir:`(a) Forward chaining; (b) Backward chaining.` }
+);
+
+</script>
+<script>
+/* Bank soal pilihan ganda. a = indeks jawaban benar (0-based). e = pembahasan. */
+window.KUIS = [
+/* ---------- Sistem Pakar ---------- */
+{m:"sp", q:"Bagian IF pada aturan produksi disebut…", o:["Consequent","Antecedent","Conclusion","Action"], a:1, e:"IF = antecedent/premise/condition. THEN = consequent/conclusion/action."},
+{m:"sp", q:"Komponen sistem pakar yang berisi fakta untuk dicocokkan dengan bagian IF aturan adalah…", o:["Knowledge base","Inference engine","Database (working memory)","Explanation subsystem"], a:2, e:"Database/working memory menyimpan fakta. Knowledge base menyimpan aturan."},
+{m:"sp", q:"Komponen yang menjelaskan kepada pengguna bagaimana kesimpulan dicapai adalah…", o:["User interface","Explanation subsystem","Knowledge acquisition subsystem","Database"], a:1, e:"Explanation subsystem menganalisis struktur penalaran dan menjelaskannya ke pengguna."},
+{m:"sp", q:"Forward chaining bersifat…", o:["Goal-driven, top-down","Data-driven, bottom-up","Goal-driven, bottom-up","Data-driven, top-down"], a:1, e:"Forward mulai dari data/fakta (data-driven) dan bergerak ke atas menuju goal (bottom-up)."},
+{m:"sp", q:"Strategi pencarian yang dipakai backward chaining adalah…", o:["Breadth-first search","Depth-first search","Best-first search","Random search"], a:1, e:"Tabel slide 23: forward = BFS, backward = DFS."},
+{m:"sp", q:"Aplikasi yang paling cocok memakai backward chaining adalah…", o:["Monitoring","Planning","Diagnosis","Control"], a:2, e:"Backward cocok untuk diagnosis, preskripsi, dan debugging."},
+{m:"sp", q:"Dengan aturan obligasi R1–R6, jika dolar turun maka urutan aturan forward chaining adalah…", o:["R4 → R1 → R6","R5 → R2 → R6","R5 → R1 → R6","R6 → R2 → R5"], a:1, e:"Dolar turun → R5 (suku bunga naik) → R2 (harga obligasi turun) → R6 (beli obligasi)."},
+{m:"sp", q:"Kumpulan aturan yang kondisinya terpenuhi pada satu putaran inferensi disebut…", o:["Working memory","Rule base","Himpunan konflik (conflict set)","Kriteria berhenti"], a:2, e:"Slide 16: subset aturan yang kondisinya terpenuhi = himpunan konflik."},
+{m:"sp", q:"Backward chaining dipilih jika…", o:["Semua data sudah tersedia di soal","Sulit merumuskan hipotesis","Mudah merumuskan tujuan/hipotesis","Ada sangat banyak tujuan potensial"], a:2, e:"Slide 25: backward dipilih jika data belum tersedia dan tujuan mudah dirumuskan."},
+{m:"sp", q:"Orang yang menggali pengetahuan dari pakar dan mengodekannya ke basis pengetahuan disebut…", o:["User","Knowledge engineer","System analyst","Domain expert"], a:1, e:"Knowledge engineer berdialog dengan pakar dan mengodekan pengetahuan secara eksplisit."},
+{m:"sp", q:"Kelebihan pendekatan soft-coded dibanding hard-coded adalah…", o:["Lebih cepat dieksekusi","Aturan ditulis langsung sebagai if-else","Fleksibel saat pengetahuan diperbarui tanpa mengubah kode","Tidak butuh inference engine"], a:2, e:"Soft-coded memisahkan basis pengetahuan dari loop inferensi, sehingga pembaruan aturan tidak mengubah kode."},
+{m:"sp", q:"Manakah yang termasuk KELEMAHAN sistem pakar?", o:["Steady response","Easy to replicate","Tidak punya common sense dan intuisi","Reducing risk"], a:2, e:"Sistem pakar tidak dapat menerapkan penilaian dan intuisi (lack human common sense)."},
+{m:"sp", q:"Dibanding pakar manusia, performa sistem pakar…", o:["Bervariasi","Konsisten","Selalu lebih baik","Tidak dapat diukur"], a:1, e:"Tabel slide 26: performa dan kecepatan sistem pakar konsisten."},
+{m:"sp", q:"Dua cara aturan menetapkan nilai baru pada data adalah…", o:["By assignment dan by assertion","By forward dan by backward","By premise dan by conclusion","By training dan by testing"], a:0, e:"Slide 6: by assignment dan by assertion."},
+/* ---------- Ketidakpastian ---------- */
+{m:"cf", q:"Rentang nilai certainty factor adalah…", o:["0 sampai 1","−1 sampai 1","−1 sampai 0","0 sampai 100"], a:1, e:"CF −1 (pasti tidak) sampai 1 (pasti). Peluang dan derajat fuzzy 0 sampai 1."},
+{m:"cf", q:"CF(E) = −0.2 dan CF rule = 0.7. Berapa CF(H)?", o:["−0.14","0","0.14","0.5"], a:1, e:"Jika CF(E) ≤ 0 rule tidak berlaku, CF(H) = 0 (bukan −0.14)."},
+{m:"cf", q:"Premis AND dengan CF 0.8, 0.5, 0.9 dan CF rule 0.6. CF(H) = …", o:["0.48","0.30","0.54","0.72"], a:1, e:"min{0.8, 0.5, 0.9} = 0.5; 0.5 × 0.6 = 0.30."},
+{m:"cf", q:"Premis OR dengan CF −0.4 dan 0.7, CF rule 0.5. CF(H) = …", o:["0","−0.2","0.35","0.15"], a:2, e:"OR ambil max = 0.7 > 0; 0.7 × 0.5 = 0.35."},
+{m:"cf", q:"Gabungan CF1 = 0.5 dan CF2 = 0.6 adalah…", o:["1.1","0.8","0.55","0.3"], a:1, e:"Keduanya positif: 0.5 + 0.6(1 − 0.5) = 0.8."},
+{m:"cf", q:"Gabungan CF1 = 0.6 dan CF2 = −0.3 adalah…", o:["0.3","0.43","0.18","0.5"], a:1, e:"Beda tanda: (0.6 − 0.3)/(1 − 0.3) = 0.3/0.7 = 0.43."},
+{m:"cf", q:"Arti CF = 0 adalah…", o:["Hipotesis pasti salah","Hipotesis pasti benar","Tidak tahu apa-apa; pengetahuan tidak berubah","Peluang 50%"], a:2, e:"Slide 21: CF 0 berarti tidak tahu, bukan salah."},
+{m:"cf", q:"Rule AND gugur jika…", o:["Semua premis ≤ 0","Satu saja premis ≤ 0","CF rule negatif","Premis lebih dari dua"], a:1, e:"AND gugur bila satu premis ≤ 0. OR gugur hanya bila semua premis ≤ 0."},
+{m:"cf", q:"Dalam rantai A → B → C dengan CF rule 0.4 dan 0.3, CF(A) = 0.9. CF(C) = …", o:["0.108","0.36","0.12","0.7"], a:0, e:"CF(B) = 0.9 × 0.4 = 0.36; CF(C) = 0.36 × 0.3 = 0.108."},
+{m:"cf", q:"Pada rumus Bayes P(A|B) = P(B|A)P(A)/P(B), P(A) disebut…", o:["Posterior","Likelihood","Prior","Evidence ratio"], a:2, e:"Prior = peluang hipotesis sebelum bukti. P(B|A) likelihood, P(A|B) posterior."},
+{m:"cf", q:"Flu 10% pasien; tes positif pada 90% pasien flu dan 20% pasien sehat. P(flu | positif) = …", o:["0.90","0.33","0.10","0.50"], a:1, e:"0.09 / (0.09 + 0.18) = 0.33."},
+{m:"cf", q:"Tiga obat dipakai 50%, 30%, 20% pasien dengan tingkat sembuh 0.8, 0.6, 0.5. P(sembuh) = …", o:["0.63","0.68","0.70","0.60"], a:1, e:"Peluang total: 0.40 + 0.18 + 0.10 = 0.68."},
+{m:"cf", q:"Kejadian yang tidak dapat terjadi bersamaan disebut…", o:["Independen","Dependen","Mutually exclusive","Joint"], a:2, e:"Mutually exclusive = saling lepas."},
+{m:"cf", q:"Perkalian P(B1|A)·P(B2|A) pada Bayes banyak bukti sah jika…", o:["Bukti saling bebas bila hipotesis diketahui","Hipotesis saling bebas","Prior sama besar","CF positif"], a:0, e:"Asumsi kebebasan bersyarat. Jika dilanggar, posterior bisa terlalu yakin."},
+{m:"cf", q:"P(H) = 0.3, P(H|E) = 0.12. CF = …", o:["0.6","−0.6","−0.18","0.18"], a:1, e:"MB = 0, MD = (0.3 − 0.12)/0.3 = 0.6, CF = −0.6."},
+{m:"cf", q:"Pada contoh Flu/DBD/Tifus, mengapa flu gugur setelah bukti ruam?", o:["Prior flu kecil","P(ruam | flu) = 0","Flu tidak menyebabkan mual","Penyebut nol"], a:1, e:"Likelihood ruam pada flu 0, sehingga pembilang flu menjadi 0."},
+{m:"cf", q:"Salah satu masalah CF adalah…", o:["Rentangnya terlalu sempit","Banyak aturan dengan bukti sama membuat keyakinan terlalu naik","Tidak bisa negatif","Membutuhkan peluang bersyarat lengkap"], a:1, e:"Slide 120: rumus penggabungan menganggap tiap aturan membawa bukti baru."},
+/* ---------- Fuzzy ---------- */
+{m:"fz", q:"Pada himpunan tegas (crisp), nilai keanggotaan hanya…", o:["0 sampai 1","0 atau 1","−1 sampai 1","Bilangan bulat apa saja"], a:1, e:"Crisp: 1 anggota, 0 bukan anggota."},
+{m:"fz", q:"Teori himpunan fuzzy diperkenalkan oleh…", o:["Tsukamoto (1979)","Lotfi Zadeh (1965)","Mamdani (1975)","Sugeno (1985)"], a:1, e:"Lotfi Zadeh, 1965."},
+{m:"fz", q:"Rentang seluruh nilai yang boleh dioperasikan dalam satu variabel fuzzy disebut…", o:["Domain","Semesta pembicaraan","Himpunan fuzzy","Derajat keanggotaan"], a:1, e:"Semesta = seluruh variabel; domain = untuk satu himpunan."},
+{m:"fz", q:"Linier naik a = 25, b = 35. µ(30) = …", o:["0.3","0.5","0.7","1"], a:1, e:"(30 − 25)/10 = 0.5."},
+{m:"fz", q:"Segitiga a = 15, b = 25, c = 35. µ(30) = …", o:["0.5","0.3","1","0.75"], a:0, e:"Sisi turun: (35 − 30)/10 = 0.5."},
+{m:"fz", q:"Trapesium a = 10, b = 30, c = 40, d = 60. µ(35) = …", o:["0.25","0.5","0.75","1"], a:3, e:"35 berada di dataran b ≤ x ≤ c, jadi µ = 1."},
+{m:"fz", q:"Pada kurva-S, titik infleksi β memiliki µ = …", o:["0","0.25","0.5","1"], a:2, e:"Titik infleksi µ = 0.5."},
+{m:"fz", q:"µA = 0.6 dan µB = 0.8. Nilai A AND B menurut Zadeh = …", o:["0.48","0.6","0.8","0.7"], a:1, e:"AND = min = 0.6."},
+{m:"fz", q:"NOT dari µ = 0.35 adalah…", o:["0.35","0.65","−0.35","1.35"], a:1, e:"1 − 0.35 = 0.65."},
+{m:"fz", q:"Ciri metode Tsukamoto: keluaran tiap rule berupa…", o:["Himpunan fuzzy","Konstanta linier","Nilai tegas z dari himpunan monoton","Centroid"], a:2, e:"Tsukamoto: z tegas dari himpunan konsekuen yang monoton."},
+{m:"fz", q:"Defuzzifikasi pada Tsukamoto memakai…", o:["Centroid","Rata-rata terbobot Σ(αz)/Σα","Maksimum","Mean of maximum"], a:1, e:"Weighted average. Mamdani memakai centroid."},
+{m:"fz", q:"Urutan empat tahap logika fuzzy yang benar:", o:["Defuzzifikasi → Inferensi → Fuzzifikasi → Basis","Fuzzifikasi → Basis pengetahuan → Inferensi → Defuzzifikasi","Inferensi → Fuzzifikasi → Defuzzifikasi → Basis","Basis → Defuzzifikasi → Fuzzifikasi → Inferensi"], a:1, e:"Slide 55."},
+{m:"fz", q:"Pada contoh makanan kaleng, α R4 (NAIK ∧ SEDIKIT) = min(0.75; 0.6) = 0.6. Nilai z-nya (BERTAMBAH: z = 2000 + 5000α) = …", o:["3000","4000","5000","5750"], a:2, e:"2000 + 5000(0.6) = 5000."},
+{m:"fz", q:"Hasil akhir contoh makanan kaleng ABC (permintaan 4000, persediaan 300) adalah…", o:["4500","4983","5000","5750"], a:1, e:"7475 / 1.5 = 4983."},
+{m:"fz", q:"Perbedaan utama fuzzy dan probabilitas:", o:["Fuzzy memakai angka negatif","Probabilitas menyatakan apakah kejadian terjadi; fuzzy menyatakan seberapa besar derajat keadaan","Keduanya sama","Fuzzy hanya untuk data diskret"], a:1, e:"Slide 15 (kasus dua peti)."},
+{m:"fz", q:"α = 0.2, z1 = 3000 dan α = 0.8, z2 = 6000. Rata-rata terbobotnya…", o:["4500","5400","4800","6000"], a:1, e:"(600 + 4800)/1.0 = 5400."},
+];
+/* ===== Soal dari PDF "QUIZ AI" (asli) dan soal mirip; quiz:true ===== */
+window.KUIS.push(
+{m:"sp",quiz:true,q:"[Quiz AI] Dalam sistem pakar, dari manakah sistem mendapatkan nilai kebenaran untuk suatu fakta awal?",o:["User/Pengguna","Knowledge Engineer","Database","Knowledge base"],a:0,e:"Fakta awal (dan CF fakta, misal CF(E) pasien) diberikan oleh pengguna saat konsultasi. Knowledge base berisi aturan, bukan nilai fakta awal."},
+{m:"sp",quiz:true,q:"[Quiz AI] Manakah dari berikut ini yang BUKAN aplikasi dari sistem pakar?",o:["Tidak ada jawaban yang benar","Diagnosa kerusakan motor","Pengambilan keputusan","Diagnosa penyakit"],a:0,e:"Ketiganya adalah aplikasi sistem pakar, jadi tidak ada yang 'bukan'."},
+{m:"sp",quiz:true,q:"[Quiz AI] Seorang knowledge engineer memiliki tugas mengekstraksi pengetahuan dari seorang pakar dan membangun basis pengetahuan sistem pakar.",o:["True","False"],a:0,e:"Slide SP 14: knowledge engineer berdialog dengan pakar, lalu mengodekan pengetahuan ke basis pengetahuan."},
+{m:"sp",quiz:true,q:"[Quiz AI] Sistem forward chaining adalah ____, sedangkan sistem backward chaining adalah ____.",o:["Goal-driven, data-driven","Data-driven, goal-driven","Goal-driven, goal-driven","Data-driven, data-driven"],a:1,e:"Forward mulai dari data; backward mulai dari goal."},
+{m:"sp",quiz:true,q:"[Quiz AI] Algoritma mana yang lebih mirip dengan algoritma backward chaining?",o:["Hill-climbing search","A-Star","Breadth-first search","Depth-first search"],a:3,e:"Tabel slide SP 23: backward = depth-first search; forward = breadth-first."},
+{m:"sp",quiz:true,q:"[Quiz AI] Dalam sistem backward chaining dimulai dengan fakta awal, dan terus menggunakan aturan untuk menarik kesimpulan baru berdasarkan fakta tersebut.",o:["True","False"],a:1,e:"Itu definisi FORWARD chaining. Backward dimulai dari hipotesis/goal."},
+{m:"sp",quiz:true,q:"[Quiz AI] Jika himpunan rules diubah menjadi pohon dan hipotesis adalah root-nya, jenis inferensi manakah yang menelusuri mulai dari child paling bawah (leaf/daun) terlebih dahulu?",o:["Backward Chaining","Tidak ada jawaban yang benar","Forward Chaining","Forward dan Backward Chaining"],a:2,e:"Daun = fakta. Dari fakta naik ke hipotesis (root) = bottom-up = forward chaining. Backward justru mulai dari root."},
+{m:"sp",quiz:true,q:"[Quiz AI] Jika dibandingkan antara manusia dan sistem pakar, cara berpikir manusia mirip dengan cara penalaran/eksekusi rules sistem pakar yakni…",o:["Forward dan Backward Chaining","Backward Chaining","Tidak ada jawaban yang benar","Forward Chaining"],a:0,e:"Slide SP 24: pakar ada yang mengumpulkan semua informasi dulu (forward) dan ada yang mulai dari hipotesis (backward). Manusia memakai keduanya. (Kunci resmi tidak tersedia; ini jawaban yang paling sesuai slide.)"},
+{m:"sp",quiz:true,q:"[Quiz AI] Dalam pengambilan keputusan akhir untuk permasalahan yang penting, contohnya dalam hal kesehatan, sebaiknya dilakukan oleh…",o:["Aplikasi diagnosa kesehatan","Seorang atau beberapa pakar","Tidak ada jawaban yang benar","Sistem pakar"],a:1,e:"Slide SP 28 dan CF 121: keluaran sistem adalah saran; keputusan akhir tetap pada manusia (pakar)."},
+{m:"cf",quiz:true,q:"[Quiz AI] Dalam metode Certainty Factor, nilai CF dapat diterapkan pada bagian berikut, kecuali…",o:["Tidak ada jawaban yang benar","Premis","Fakta dan Aturan","Aturan","Fakta"],a:0,e:"Slide CF 11: CF bisa pada fakta/premis, rule, maupun keduanya. Semua opsi bisa, jadi jawabannya 'tidak ada jawaban yang benar'."},
+{m:"cf",quiz:true,q:"[Quiz AI] Dalam sistem pakar yang menangani ketidakpastian dengan metode Bayes, nilai probabilitas rule dapat diperoleh dari hal berikut, kecuali…",o:["Tidak ada jawaban yang benar","Sekumpulan data primer yang terkait","Dari pengguna","Dari pengalaman pakar"],a:2,e:"Slide CF 97: pakar menyediakan probabilitas (atau dihitung dari data). Pengguna hanya memberi bukti yang diamati, bukan probabilitas rule."},
+{m:"cf",quiz:true,q:"[Quiz AI] Pada saat manakah aturan Bayes dapat digunakan?",o:["Untuk mengurangi kompleksitas","Untuk meningkatkan kompleksitas","Untuk mempermudah expert","Untuk menjawab permasalahan probabilistik"],a:3,e:"Bayes berbasis teori peluang, dipakai untuk masalah probabilistik."},
+{m:"cf",quiz:true,q:"[Quiz AI] Berikut adalah metode yang dapat digunakan untuk menangani masalah ketidakpastian, kecuali…",o:["Fuzzy Logic","Teori Bayes","Certainty Factor","Tidak ada jawaban yang benar"],a:3,e:"Slide CF 9: CF, Bayes, dan fuzzy semuanya metode menangani ketidakpastian. Tidak ada yang dikecualikan."},
+{m:"cf",quiz:true,q:"[Quiz AI] Nilai CF yang dapat diberikan pada metode Certainty Factor adalah −1 dan 1.",o:["True","False"],a:0,e:"Rentang CF dari −1 sampai 1."},
+{m:"cf",quiz:true,q:"[Quiz AI] IF A THEN B dengan CF = 0.6. Jika fakta A bernilai 0.3, maka nilai kebenaran B adalah…",o:["0.6","Tidak ada jawaban yang benar","0.3","0.18"],a:3,e:"0.3 > 0 → 0.3 × 0.6 = 0.18."},
+{m:"cf",quiz:true,q:"[Quiz AI] IF A THEN B dengan CF = 0.6. Jika fakta A bernilai −1, maka nilai kebenaran B adalah…",o:["0","Tidak ada jawaban yang benar","−0.6","0.6"],a:0,e:"CF(A) ≤ 0 → rule tidak berlaku → CF(B) = 0."},
+{m:"cf",quiz:true,q:"[Quiz AI] R1: IF Batuk OR Pusing THEN Flu {0.3}; R2: IF Demam AND Bersin THEN Flu {0.8}. Batuk 0.8, Pusing 0.8, Demam 0.8, Bersin −0.2. CF Flu = …",o:["0.24","0.70","0.86","0"],a:0,e:"R1 = 0.8 × 0.3 = 0.24; R2 gugur (min = −0.2). Hasil 0.24."},
+{m:"cf",quiz:true,q:"[Quiz AI] R1: IF Batuk AND Diare THEN Covid {0.3}; R2: IF Demam OR Pusing THEN Covid {0.8}. Batuk −0.3, Diare 0.7, Demam 0.8, Pusing 0.9. CF Covid = …",o:["0.69","0.72","0.64","0.80"],a:1,e:"R1 gugur (min = −0.3). R2 = max{0.8; 0.9} × 0.8 = 0.72."},
+{m:"cf",quiz:true,q:"[Quiz AI] 50 pelamar: 15 L (60% Lombok), 35 P (40% Lombok). Yang terpilih dari Lombok. P(perempuan) = …",o:["0.40","0.61","0.70","0.46"],a:1,e:"0.28 / (0.18 + 0.28) = 0.61."},
+{m:"cf",quiz:true,q:"[Quiz AI] Mahasiswa NIM genap: 60% bakso, 90% mie ayam, 50% keduanya. P(bakso | mie ayam) = …",o:["0.83","0.56","0.50","0.54"],a:1,e:"0.5 / 0.9 = 0.56. Jumlah 54 dan 14 hanya pengecoh."},
+/* --- mirip --- */
+{m:"sp",quiz:true,q:"[Mirip Quiz] Dalam sistem pakar, aturan IF-THEN disimpan pada…",o:["Database","Knowledge base","User interface","Explanation subsystem"],a:1,e:"Knowledge base = aturan. Database/working memory = fakta."},
+{m:"sp",quiz:true,q:"[Mirip Quiz] Dalam sistem forward chaining, sistem dimulai dari hipotesis lalu mencari fakta pendukung.",o:["True","False"],a:1,e:"Itu backward chaining."},
+{m:"sp",quiz:true,q:"[Mirip Quiz] Algoritma pencarian yang lebih mirip forward chaining adalah…",o:["Depth-first search","Breadth-first search","Hill-climbing","Minimax"],a:1,e:"Forward = BFS (menguji semua aturan yang tersedia)."},
+{m:"sp",quiz:true,q:"[Mirip Quiz] Penelusuran yang dimulai dari root (hipotesis) menuju daun (fakta) adalah…",o:["Forward chaining","Backward chaining","Hill climbing","Tidak ada jawaban yang benar"],a:1,e:"Top-down dari goal = backward chaining."},
+{m:"sp",quiz:true,q:"[Mirip Quiz] Siapa yang mengevaluasi sistem pakar dan memberi kritik kepada knowledge engineer?",o:["User","Pakar","Programmer","Database"],a:1,e:"Slide SP 14 langkah 3: pakar mengevaluasi sistem pakar."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] Pada metode Bayes, siapa yang memberi informasi tentang bukti/gejala yang diamati?",o:["Pakar","Pengguna","Knowledge engineer","Sistem pakar"],a:1,e:"Slide CF 97: pengguna memberi bukti; pakar memberi peluang; sistem menghitung posterior."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] IF A THEN B dengan CF = 0.8. CF(A) = −0.5. CF(B) = …",o:["−0.4","0","0.4","0.8"],a:1,e:"Premis ≤ 0 → rule tidak berlaku → 0."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] IF A THEN B dengan CF = 0.7. CF(A) = 0.4. CF(B) = …",o:["0.28","0.4","0.7","1.1"],a:0,e:"0.4 × 0.7 = 0.28."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] R1: IF Batuk AND Demam THEN Covid {0.5}; R2: IF Pilek OR Sesak THEN Covid {0.6}. Batuk 0.7, Demam 0.9, Pilek −0.5, Sesak 0.8. CF Covid = …",o:["0.48","0.66","0.83","0.35"],a:1,e:"R1 = 0.35, R2 = 0.48; 0.35 + 0.48 × 0.65 = 0.662."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] R1: IF Diare OR Pusing THEN Flu {−0.2}; R2: IF Demam AND Batuk THEN Flu {0.7}. Diare 0.6, Pusing 0.3, Demam 0.9, Batuk 0.8. CF Flu = …",o:["0.44","0.56","0.50","0.38"],a:2,e:"R1 = −0.12, R2 = 0.56; beda tanda: 0.44 / 0.88 = 0.50."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] 60 pelamar: 20 L (30% Mataram), 40 P (50% Mataram). Terpilih dari Mataram. P(laki-laki) = …",o:["0.30","0.23","0.33","0.77"],a:1,e:"0.1 / (0.1 + 0.333) = 0.23."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] Survei 40 mahasiswa baru (kelas 60 orang): 70% kopi, 50% teh, 35% keduanya. P(kopi | teh) = …",o:["0.50","0.70","0.35","0.58"],a:1,e:"0.35 / 0.5 = 0.70. Jumlah 60 hanya pengecoh."},
+{m:"cf",quiz:true,q:"[Mirip Quiz] Nilai peluang (probabilitas) boleh bernilai negatif.",o:["True","False"],a:1,e:"Aksioma 1: 0 ≤ P ≤ 1. Yang boleh negatif adalah CF."}
+);
+
+</script>
+<script>
+/* Lab Hitung: kalkulator interaktif yang menampilkan langkah-langkahnya. */
+window.LAB = (function(){
+const f = (x,d=3)=>{ if(!isFinite(x)) return "–"; const r=Math.round(x*10**d)/10**d; return String(r); };
+const num = v=>{ const n=window.parseNum? window.parseNum(String(v).trim()) : parseFloat(v); return n; };
+const TABS = {chaining:"Forward/Backward Chaining", cf:"Certainty Factor", bayes:"Teorema Bayes", mf:"Fungsi Keanggotaan", tsukamoto:"Tsukamoto"};
+
+function render(app, tab){
+  if(!TABS[tab]) tab="chaining";
+  app.innerHTML = `<h1>Lab Hitung</h1><p class="muted">Ubah angkanya, lalu lihat langkah perhitungannya. Cocok untuk mengecek jawaban latihan atau membuat soal sendiri.</p>
+  <div class="labnav">${Object.entries(TABS).map(([k,v])=>`<a href="#lab/${k}" class="${k===tab?'active':''}">${v}</a>`).join("")}</div>
+  <div class="card" id="lab"></div>`;
+  ({chaining, cf, bayes, mf, tsukamoto})[tab](document.getElementById("lab"));
+}
+
+/* ================= CHAINING ================= */
+const OBLIGASI = `R1: IF suku bunga turun THEN harga obligasi naik
+R2: IF suku bunga naik THEN harga obligasi turun
+R3: IF suku bunga tetap THEN harga obligasi tetap
+R4: IF dolar naik THEN suku bunga turun
+R5: IF dolar turun THEN suku bunga naik
+R6: IF harga obligasi turun THEN beli obligasi`;
+function parseRules(txt){
+  return txt.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    let name="R"+(i+1); const m0=l.match(/^(\w+)\s*:\s*(.*)$/); if(m0){ name=m0[1]; l=m0[2]; }
+    const m=l.match(/^IF\s+(.+?)\s+THEN\s+(.+)$/i); if(!m) return null;
+    let op="AND", conds=[m[1].trim()];
+    if(/\s+OR\s+/i.test(m[1])){ op="OR"; conds=m[1].split(/\s+OR\s+/i).map(s=>s.trim()); }
+    else if(/\s+AND\s+/i.test(m[1])){ conds=m[1].split(/\s+AND\s+/i).map(s=>s.trim()); }
+    return {name, op, conds:conds.map(c=>c.toLowerCase()), then:m[2].trim().toLowerCase()};
+  }).filter(Boolean);
+}
+function chaining(el){
+  el.innerHTML = `<h2>Forward dan Backward Chaining</h2>
+  <p class="muted">Satu aturan per baris, format <code>R1: IF a AND b THEN c</code> (boleh OR). Fakta dipisah koma.</p>
+  <textarea id="cr" rows="7" style="width:100%;font-family:monospace;padding:8px;border-radius:8px;border:1px solid #c9d0e0">${OBLIGASI}</textarea>
+  <div class="form"><label>Fakta awal<input type="text" id="cf_" value="dolar turun" style="width:260px"></label>
+  <label>Goal (untuk backward)<input type="text" id="cg" value="beli obligasi" style="width:220px"></label>
+  <button class="btn" id="fw">Jalankan forward</button><button class="btn ghost" id="bw">Jalankan backward</button></div>
+  <div id="cout"></div>`;
+  const get=()=>({rules:parseRules(el.querySelector("#cr").value), facts:el.querySelector("#cf_").value.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean)});
+  el.querySelector("#fw").onclick=()=>{
+    const {rules,facts}=get(); const wm=new Set(facts); const fired=new Set(); const log=[]; let round=0;
+    while(round<50){
+      round++;
+      const conflict=rules.filter(r=>!fired.has(r.name) && (r.op==="AND"? r.conds.every(c=>wm.has(c)) : r.conds.some(c=>wm.has(c))));
+      if(!conflict.length) break;
+      const names=conflict.map(r=>r.name).join(", ");
+      conflict.forEach(r=>{ fired.add(r.name); const isNew=!wm.has(r.then); wm.add(r.then);
+        log.push(`Putaran ${round}: <b>${r.name}</b> (IF ${r.conds.join(" "+r.op+" ")}) → <b>${r.then}</b>${isNew?"":" (sudah ada)"}`); });
+      log.push(`<span class="muted">Himpunan konflik putaran ${round}: ${names}</span>`);
+    }
+    log.push("Tidak ada aturan baru yang bisa dijalankan → <b>berhenti</b>.");
+    el.querySelector("#cout").innerHTML=`<h4>Langkah</h4><ol class="log">${log.map(l=>`<li>${l}</li>`).join("")}</ol>
+    <h4>Working memory akhir</h4>${[...wm].map(x=>`<span class="fact ${facts.includes(x)?'':'new'}">${x}</span>`).join("")}
+    <p class="muted">Biru = fakta awal, hijau = fakta hasil inferensi.</p>`;
+  };
+  el.querySelector("#bw").onclick=()=>{
+    const {rules,facts}=get(); const goal=el.querySelector("#cg").value.trim().toLowerCase(); const log=[];
+    function prove(g,depth,stack){
+      const pad="&nbsp;".repeat(depth*4);
+      if(facts.includes(g)){ log.push(`${pad}✓ <b>${g}</b> adalah fakta.`); return true; }
+      if(stack.includes(g)){ log.push(`${pad}✗ ${g}: berputar (siklus).`); return false; }
+      const cand=rules.filter(r=>r.then===g);
+      if(!cand.length){ log.push(`${pad}✗ <b>${g}</b>: bukan fakta dan tidak ada aturan yang menghasilkannya.`); return false; }
+      for(const r of cand){
+        log.push(`${pad}Goal <b>${g}</b> ← ${r.name}: sub-goal ${r.conds.join(" "+r.op+" ")}`);
+        let ok;
+        if(r.op==="AND") ok=r.conds.every(c=>prove(c,depth+1,[...stack,g]));
+        else ok=r.conds.some(c=>prove(c,depth+1,[...stack,g]));
+        if(ok){ log.push(`${pad}✓ <b>${g}</b> terbukti lewat ${r.name}.`); return true; }
+      }
+      log.push(`${pad}✗ <b>${g}</b> tidak terbukti.`); return false;
+    }
+    const ok=prove(goal,0,[]);
+    el.querySelector("#cout").innerHTML=`<h4>Penelusuran backward</h4><div class="formula" style="font-family:inherit">${log.join("<br>")}</div>
+    <div class="box ${ok?'tip':'warn'}">Goal <b>${goal}</b> ${ok?"TERBUKTI":"TIDAK terbukti"} dari fakta yang ada.</div>`;
+  };
+  el.querySelector("#fw").click();
+}
+
+/* ================= CF ================= */
+function combine(a,b){
+  if(a>=0&&b>=0) return {v:a+b*(1-a), how:`kedua positif: ${f(a)} + ${f(b)} × (1 − ${f(a)})`};
+  if(a<0&&b<0) return {v:a+b*(1+a), how:`kedua negatif: ${f(a)} + (${f(b)}) × (1 + (${f(a)}))`};
+  const d=1-Math.min(Math.abs(a),Math.abs(b));
+  return {v:d===0?NaN:(a+b)/d, how:`beda tanda: (${f(a)} + (${f(b)})) ÷ (1 − min{${f(Math.abs(a))}, ${f(Math.abs(b))}})`};
+}
+function cf(el){
+  const rows=[{op:"AND",p:"0.8, 0.5",r:"0.6"},{op:"OR",p:"-0.6, 0.4",r:"0.7"}];
+  el.innerHTML=`<h2>Certainty Factor</h2>
+  <p class="muted">Setiap baris = satu rule dengan kesimpulan yang sama. Isi CF premis (pisahkan koma) dan CF rule. Contoh awal = Latihan 1.</p>
+  <div id="rules"></div>
+  <div class="btnrow"><button class="btn ghost" id="add">+ Tambah rule</button><button class="btn" id="hit">Hitung</button></div>
+  <div id="out"></div>`;
+  const box=el.querySelector("#rules");
+  const addRow=(o)=>{ const d=document.createElement("div"); d.className="rule-row";
+    d.innerHTML=`<b class="rn"></b><select class="op"><option>AND</option><option>OR</option></select>
+    <label class="muted">CF premis <input type="text" class="pr" value="${o.p}" style="width:150px"></label>
+    <label class="muted">CF rule <input type="text" class="rr" value="${o.r}" style="width:70px"></label>
+    <button class="btn ghost del" title="hapus">✕</button>`;
+    d.querySelector(".op").value=o.op; d.querySelector(".del").onclick=()=>{d.remove();renum();}; box.appendChild(d); renum(); };
+  const renum=()=>box.querySelectorAll(".rn").forEach((b,i)=>b.textContent="Rule "+(i+1));
+  rows.forEach(addRow);
+  el.querySelector("#add").onclick=()=>addRow({op:"AND",p:"0.5",r:"0.5"});
+  el.querySelector("#hit").onclick=()=>{
+    const res=[]; const lines=[];
+    box.querySelectorAll(".rule-row").forEach((d,i)=>{
+      const op=d.querySelector(".op").value; const ps=d.querySelector(".pr").value.split(/\s*[;,]\s*|\s+/).map(num).filter(x=>!isNaN(x));
+      const r=num(d.querySelector(".rr").value);
+      if(!ps.length||isNaN(r)){ lines.push(`Rule ${i+1}: data belum lengkap.`); return; }
+      const prem = ps.length===1? ps[0] : (op==="AND"? Math.min(...ps):Math.max(...ps));
+      const lab = ps.length===1? `CF premis = ${f(prem)}` : `CF premis = ${op==="AND"?"min":"max"}{${ps.map(x=>f(x)).join("; ")}} = ${f(prem)}`;
+      if(prem<=0){ lines.push(`<b>Rule ${i+1}</b>: ${lab} ≤ 0 → rule <b>tidak berlaku</b>, CF = 0.`); res.push(0); }
+      else { const v=prem*r; lines.push(`<b>Rule ${i+1}</b>: ${lab} &gt; 0 → CF = ${f(prem)} × ${f(r)} = <b>${f(v,4)}</b>`); res.push(v); }
+    });
+    const act=res.filter(x=>x!==0);
+    let cur=act.length?act[0]:0; const comb=[];
+    for(let k=1;k<act.length;k++){ const c=combine(cur,act[k]); comb.push(`Gabung ${c.how} = <b>${f(c.v,4)}</b>`); cur=c.v; }
+    el.querySelector("#out").innerHTML=`<h4>Langkah</h4><ol class="steps">${lines.map(l=>`<li>${l}</li>`).join("")}${comb.map(l=>`<li>${l}</li>`).join("")}</ol>
+    ${res.length-act.length?`<p class="muted">Rule yang gugur (CF 0) tidak ikut digabung.</p>`:""}
+    <div class="box tip">CF akhir = <b>${f(cur,4)}</b> ≈ <b>${(Math.round(cur*100)/100).toFixed(2)}</b> → ${label(cur)}</div>`;
+  };
+  el.querySelector("#hit").click();
+}
+function label(c){ if(c>=0.8) return "hampir pasti"; if(c>=0.6) return "sangat mungkin"; if(c>=0.4) return "mungkin"; if(c>0.2) return "dugaan lemah"; if(c>-0.2) return "tidak diketahui / sangat lemah"; if(c>-0.6) return "mungkin tidak"; return "hampir pasti tidak"; }
+
+/* ================= BAYES ================= */
+function bayes(el){
+  const H=["Flu","DBD","Tifus"], prior=[0.5,0.3,0.2];
+  const E=[["Nyeri sendi",[0.6,0.7,0.1]],["Mual",[0.3,0.3,0.9]],["Ruam",[0,0.5,0.4]]];
+  el.innerHTML=`<h2>Teorema Bayes (banyak hipotesis, banyak bukti)</h2>
+  <p class="muted">Contoh awal = tabel pakar slide 100. Ubah angka, centang bukti yang diamati, lalu hitung. Hipotesis harus saling lepas dan bukti dianggap bebas bersyarat.</p>
+  <div class="tablewrap"><table id="bt"><tr><th></th>${H.map((h,i)=>`<th><input type="text" class="hn" value="${h}" style="width:90px"></th>`).join("")}</tr>
+  <tr><td><b>P(Ai) prior</b></td>${prior.map(p=>`<td><input type="text" class="pr" value="${p}" style="width:70px"></td>`).join("")}</tr>
+  ${E.map(([n,l],j)=>`<tr><td><label><input type="checkbox" class="ck" ${j<3?"checked":""}> P(<input type="text" class="en" value="${n}" style="width:110px">|Ai)</label></td>${l.map(v=>`<td><input type="text" class="lk" data-e="${j}" value="${v}" style="width:70px"></td>`).join("")}</tr>`).join("")}
+  </table></div>
+  <div class="btnrow"><button class="btn" id="go">Hitung posterior</button></div><div id="out"></div>
+  <hr style="border:none;border-top:1px solid var(--line);margin:22px 0">
+  <h3>Bayes dua kejadian (A dan ¬A)</h3>
+  <div class="form"><label>P(A)<input type="text" id="pa" value="0.1"></label><label>P(B|A)<input type="text" id="pba" value="0.9"></label><label>P(B|¬A)<input type="text" id="pbn" value="0.2"></label><button class="btn" id="go2">Hitung P(A|B)</button></div><div id="out2"></div>`;
+  el.querySelector("#go").onclick=()=>{
+    const hn=[...el.querySelectorAll(".hn")].map(x=>x.value), pr=[...el.querySelectorAll(".pr")].map(x=>num(x.value));
+    const ck=[...el.querySelectorAll(".ck")].map(x=>x.checked), en=[...el.querySelectorAll(".en")].map(x=>x.value);
+    const lk=E.map((_,j)=>[...el.querySelectorAll(`.lk[data-e="${j}"]`)].map(x=>num(x.value)));
+    const sp=pr.reduce((a,b)=>a+b,0);
+    const num_=hn.map((_,i)=>{ let v=pr[i]; const parts=[]; E.forEach((_,j)=>{ if(ck[j]){ v*=lk[j][i]; parts.push(f(lk[j][i])); }}); parts.push(f(pr[i])); return {v, s:parts.join(" × ")}; });
+    const den=num_.reduce((a,b)=>a+b.v,0);
+    const used=en.filter((_,j)=>ck[j]);
+    el.querySelector("#out").innerHTML=`${Math.abs(sp-1)>1e-6?`<div class="box warn">Jumlah prior = ${f(sp)}, seharusnya 1 (aksioma 2).</div>`:""}
+    <p>Bukti diamati: <b>${used.join(", ")||"(tidak ada)"}</b></p>
+    <table><tr><th>Hipotesis</th><th>Pembilang = Π likelihood × prior</th><th>Posterior</th></tr>
+    ${num_.map((o,i)=>`<tr><td>${hn[i]}</td><td>${o.s} = ${f(o.v,5)}</td><td><b>${den?f(o.v/den,3):"–"}</b></td></tr>`).join("")}
+    <tr><td><b>Penyebut</b></td><td>${num_.map(o=>f(o.v,5)).join(" + ")} = <b>${f(den,5)}</b></td><td>jumlah = 1</td></tr></table>`;
+  };
+  el.querySelector("#go2").onclick=()=>{
+    const a=num(el.querySelector("#pa").value), b=num(el.querySelector("#pba").value), c=num(el.querySelector("#pbn").value);
+    const n=b*a, d=n+c*(1-a);
+    el.querySelector("#out2").innerHTML=`<ol class="steps"><li>Pembilang: P(B|A)P(A) = ${f(b)} × ${f(a)} = ${f(n,4)}</li>
+    <li>Penyebut (peluang total): ${f(n,4)} + ${f(c)} × ${f(1-a)} = ${f(d,4)}</li><li>P(A|B) = ${f(n,4)} ÷ ${f(d,4)} = <b>${f(n/d,4)}</b></li></ol>`;
+  };
+  el.querySelector("#go").click(); el.querySelector("#go2").click();
+}
+
+/* ================= FUNGSI KEANGGOTAAN ================= */
+const MFS = {
+  naik:{n:"Linier naik", p:["a","b"], d:[25,35], x:32},
+  turun:{n:"Linier turun", p:["a","b"], d:[15,30], x:20},
+  segitiga:{n:"Segitiga", p:["a","b","c"], d:[15,25,35], x:23},
+  trapesium:{n:"Trapesium", p:["a","b","c","d"], d:[15,24,27,35], x:32},
+  snaik:{n:"Kurva-S pertumbuhan", p:["α","γ"], d:[35,60], x:50},
+  sturun:{n:"Kurva-S penyusutan", p:["α","γ"], d:[20,50], x:37},
+};
+function mfCalc(t,P,x){
+  const [a,b,c,d]=P; let v, s;
+  if(t==="naik"){ if(x<=a){v=0;s=`x ≤ a → µ = 0`;} else if(x<=b){v=(x-a)/(b-a); s=`a &lt; x ≤ b → (x − a)/(b − a) = (${x} − ${a})/(${b} − ${a}) = ${f(x-a)}/${f(b-a)}`;} else {v=1;s=`x &gt; b → µ = 1`;} }
+  else if(t==="turun"){ if(x<=a){v=1;s=`x ≤ a → µ = 1`;} else if(x<b){v=(b-x)/(b-a); s=`a &lt; x &lt; b → (b − x)/(b − a) = (${b} − ${x})/(${b} − ${a}) = ${f(b-x)}/${f(b-a)}`;} else {v=0;s=`x ≥ b → µ = 0`;} }
+  else if(t==="segitiga"){ if(x<=a||x>=c){v=0;s=`x ≤ a atau x ≥ c → µ = 0`;} else if(x<=b){v=(x-a)/(b-a); s=`a ≤ x ≤ b → (x − a)/(b − a) = (${x} − ${a})/(${b} − ${a})`;} else {v=(c-x)/(c-b); s=`b ≤ x ≤ c → (c − x)/(c − b) = (${c} − ${x})/(${c} − ${b})`;} }
+  else if(t==="trapesium"){ if(x<=a||x>=d){v=0;s=`x ≤ a atau x ≥ d → µ = 0`;} else if(x<b){v=(x-a)/(b-a); s=`a ≤ x ≤ b → (x − a)/(b − a) = (${x} − ${a})/(${b} − ${a})`;} else if(x<=c){v=1;s=`b ≤ x ≤ c → µ = 1`;} else {v=(d-x)/(d-c); s=`c ≤ x ≤ d → (d − x)/(d − c) = (${d} − ${x})/(${d} − ${c})`;} }
+  else { const al=a, ga=b, be=(al+ga)/2; const grow=t==="snaik";
+    if(x<=al){v=grow?0:1; s=`x ≤ α → µ = ${v}`;}
+    else if(x>=ga){v=grow?1:0; s=`x ≥ γ → µ = ${v}`;}
+    else if(x<=be){ const q=(x-al)/(ga-al); v=grow?2*q*q:1-2*q*q; s=`β = (α + γ)/2 = ${f(be)}; x ≤ β → ${grow?"":"1 − "}2((x − α)/(γ − α))² = ${grow?"":"1 − "}2((${x} − ${al})/${f(ga-al)})² = ${grow?"":"1 − "}2(${f(q,4)})²`; }
+    else { const q=(ga-x)/(ga-al); v=grow?1-2*q*q:2*q*q; s=`β = (α + γ)/2 = ${f(be)}; x ≥ β → ${grow?"1 − ":""}2((γ − x)/(γ − α))² = ${grow?"1 − ":""}2((${ga} − ${x})/${f(ga-al)})² = ${grow?"1 − ":""}2(${f(q,4)})²`; }
+  }
+  return {v,s};
+}
+function mf(el){
+  el.innerHTML=`<h2>Fungsi Keanggotaan</h2>
+  <div class="form"><label>Bentuk<select id="mt">${Object.entries(MFS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("")}</select></label>
+  <span id="mp" class="form" style="margin:0"></span><label>x<input type="number" id="mx" step="any"></label></div>
+  <input type="range" id="mr" style="width:100%">
+  <canvas id="mc" width="760" height="260"></canvas>
+  <div id="mo"></div>`;
+  const sel=el.querySelector("#mt");
+  const setup=()=>{ const m=MFS[sel.value];
+    el.querySelector("#mp").innerHTML=m.p.map((p,i)=>`<label>${p}<input type="number" step="any" class="pp" value="${m.d[i]}"></label>`).join("");
+    el.querySelector("#mx").value=m.x; el.querySelectorAll(".pp").forEach(i=>i.oninput=draw); draw(); };
+  const draw=()=>{
+    const t=sel.value, P=[...el.querySelectorAll(".pp")].map(i=>parseFloat(i.value)); let x=parseFloat(el.querySelector("#mx").value);
+    const lo=Math.min(...P), hi=Math.max(...P), pad=(hi-lo)*0.3||5, x0=lo-pad, x1=hi+pad;
+    const rng=el.querySelector("#mr"); rng.min=x0; rng.max=x1; rng.step=(x1-x0)/400; rng.value=x;
+    const c=el.querySelector("#mc"), g=c.getContext("2d"), W=c.width, Hh=c.height, L=40, R=W-15, T=15, B=Hh-35;
+    const X=v=>L+(v-x0)/(x1-x0)*(R-L), Y=u=>B-u*(B-T);
+    g.clearRect(0,0,W,Hh); g.fillStyle="#fffdf8"; g.fillRect(0,0,W,Hh); g.font="12px system-ui"; g.fillStyle="#141414"; g.strokeStyle="#141414"; g.lineWidth=2;
+    g.beginPath(); g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.stroke();
+    [0,0.5,1].forEach(u=>{ g.fillText(String(u),12,Y(u)+4); g.strokeStyle="#eef0f5"; g.beginPath(); g.moveTo(L,Y(u)); g.lineTo(R,Y(u)); g.stroke(); });
+    const ticks=[...P]; if(t==="snaik"||t==="sturun") ticks.splice(1,0,(P[0]+P[1])/2);
+    ticks.forEach(v=>{ g.fillStyle="#5d6678"; g.fillText(f(v,2),X(v)-8,B+16); });
+    g.strokeStyle="#141414"; g.lineWidth=3.5; g.beginPath();
+    for(let k=0;k<=400;k++){ const xv=x0+(x1-x0)*k/400, u=mfCalc(t,P,xv).v; k?g.lineTo(X(xv),Y(u)):g.moveTo(X(xv),Y(u)); } g.stroke();
+    if(isFinite(x)){ const r=mfCalc(t,P,x); g.strokeStyle="#f46a63"; g.setLineDash([6,5]); g.lineWidth=2.5;
+      g.beginPath(); g.moveTo(X(x),B); g.lineTo(X(x),Y(r.v)); g.lineTo(L,Y(r.v)); g.stroke(); g.setLineDash([]);
+      g.fillStyle="#f46a63"; g.beginPath(); g.arc(X(x),Y(r.v),7,0,7); g.fill(); g.lineWidth=2.5; g.strokeStyle="#141414"; g.stroke(); g.fillStyle="#141414"; g.font="bold 13px system-ui"; g.fillText(`x = ${f(x,2)}, µ = ${f(r.v)}`,Math.min(X(x)+8,W-130),Math.max(Y(r.v)-8,12));
+      el.querySelector("#mo").innerHTML=`<div class="formula">${r.s} = <b>${f(r.v,4)}</b></div>`; }
+  };
+  sel.onchange=setup; el.querySelector("#mx").oninput=draw;
+  el.querySelector("#mr").oninput=e=>{ el.querySelector("#mx").value=Math.round(parseFloat(e.target.value)*100)/100; draw(); };
+  setup();
+}
+
+/* ================= TSUKAMOTO ================= */
+const PRESET = {
+  kaleng:{nm:"Makanan kaleng ABC (slide 62–68)", v1:["Permintaan",1000,5000,"TURUN","NAIK",4000], v2:["Persediaan",100,600,"SEDIKIT","BANYAK",300], out:["Produksi",2000,7000,"BERKURANG","BERTAMBAH"],
+    rules:[[0,1,0],[0,0,0],[1,1,1],[1,0,1]]},
+  kerupuk:{nm:"Kerupuk udang (slide 76–77, asumsi batas)", v1:["Permintaan",54000,65000,"TURUN","NAIK",63000], v2:["Persediaan",8000,14000,"SEDIKIT","BANYAK",7500], out:["Produksi",50000,110000,"BERKURANG","BERTAMBAH"],
+    rules:[[0,1,0],[1,0,1],[1,1,1],[0,0,0]]},
+};
+function tsukamoto(el){
+  el.innerHTML=`<h2>Inferensi Fuzzy Tsukamoto</h2>
+  <p class="muted">Dua variabel input, masing-masing dua himpunan linier (turun dan naik), dan satu output monoton. Himpunan pertama = kurva turun, himpunan kedua = kurva naik.</p>
+  <div class="form"><label>Contoh<select id="ps">${Object.entries(PRESET).map(([k,v])=>`<option value="${k}">${v.nm}</option>`).join("")}</select></label></div>
+  <div id="tf"></div><div class="btnrow"><button class="btn" id="tg">Hitung</button></div><div id="to"></div>`;
+  const ps=el.querySelector("#ps");
+  const load=()=>{ const p=PRESET[ps.value];
+    const varRow=(id,v,inp)=>`<div class="rule-row"><b style="min-width:90px">${v[0]}</b>
+      <label class="muted">min <input type="number" step="any" id="${id}a" value="${v[1]}"></label><label class="muted">max <input type="number" step="any" id="${id}b" value="${v[2]}"></label>
+      <label class="muted">himpunan turun <input type="text" id="${id}l" value="${v[3]}" style="width:110px"></label><label class="muted">himpunan naik <input type="text" id="${id}h" value="${v[4]}" style="width:110px"></label>
+      ${inp?`<label class="muted">input <input type="number" step="any" id="${id}x" value="${v[5]}"></label>`:""}</div>`;
+    el.querySelector("#tf").innerHTML = varRow("v1",p.v1,true)+varRow("v2",p.v2,true)+varRow("o",p.out,false)+
+      `<h4>Rule</h4>`+p.rules.map((r,i)=>`<div class="rule-row">R${i+1}: IF ${p.v1[0]} <select class="r1"><option value="0">${p.v1[3]}</option><option value="1">${p.v1[4]}</option></select>
+       AND ${p.v2[0]} <select class="r2"><option value="0">${p.v2[3]}</option><option value="1">${p.v2[4]}</option></select>
+       THEN ${p.out[0]} <select class="r3"><option value="0">${p.out[3]}</option><option value="1">${p.out[4]}</option></select></div>`).join("");
+    el.querySelectorAll(".rule-row").forEach((row,i)=>{ if(i<3) return; const r=p.rules[i-3]; row.querySelector(".r1").value=r[0]; row.querySelector(".r2").value=r[1]; row.querySelector(".r3").value=r[2]; });
+    el.querySelector("#tg").click();
+  };
+  ps.onchange=load;
+  el.querySelector("#tg").onclick=()=>{
+    const g=id=>parseFloat(el.querySelector("#"+id).value), s=id=>el.querySelector("#"+id).value;
+    const V=[["v1"],["v2"]].map(([id])=>({a:g(id+"a"),b:g(id+"b"),x:g(id+"x"),L:s(id+"l"),H:s(id+"h")}));
+    const O={a:g("oa"),b:g("ob"),L:s("ol"),H:s("oh")};
+    const fz=v=>{ const lo = v.x<=v.a?1: v.x>=v.b?0:(v.b-v.x)/(v.b-v.a); return [lo,1-lo]; };
+    const mu=V.map(fz);
+    const step=[];
+    V.forEach((v,i)=>{ const nm=i?PRESET[ps.value].v2[0]:PRESET[ps.value].v1[0];
+      const how = v.x<=v.a? `x ≤ ${v.a} → µ${v.L} = 1, µ${v.H} = 0` : v.x>=v.b? `x ≥ ${v.b} → µ${v.L} = 0, µ${v.H} = 1` :
+       `µ${v.L}(${v.x}) = (${v.b} − ${v.x})/(${v.b} − ${v.a}) = <b>${f(mu[i][0],4)}</b>; µ${v.H} = (${v.x} − ${v.a})/(${v.b} − ${v.a}) = <b>${f(mu[i][1],4)}</b>`;
+      step.push(`<b>Fuzzifikasi ${nm}:</b> ${how}`); });
+    step.push(`<b>Kurva output:</b> ${O.L}: z = ${O.b} − ${f(O.b-O.a)}α; ${O.H}: z = ${O.a} + ${f(O.b-O.a)}α`);
+    const rows=[...el.querySelectorAll("#tf .rule-row")].slice(3).map((row,i)=>{
+      const r1=+row.querySelector(".r1").value, r2=+row.querySelector(".r2").value, r3=+row.querySelector(".r3").value;
+      const a1=mu[0][r1], a2=mu[1][r2], al=Math.min(a1,a2); const z = r3? O.a+al*(O.b-O.a) : O.b-al*(O.b-O.a);
+      return {i, n1:r1?V[0].H:V[0].L, n2:r2?V[1].H:V[1].L, n3:r3?O.H:O.L, a1,a2,al,z, zs: r3? `${O.a} + ${f(O.b-O.a)}(${f(al,4)})` : `${O.b} − ${f(O.b-O.a)}(${f(al,4)})`};
+    });
+    const sa=rows.reduce((t,r)=>t+r.al,0), saz=rows.reduce((t,r)=>t+r.al*r.z,0);
+    el.querySelector("#to").innerHTML=`<h4>Langkah</h4><ol class="steps">${step.map(x=>`<li>${x}</li>`).join("")}<li><b>Inferensi MIN dan z tiap rule</b> (tabel di bawah)</li><li><b>Defuzzifikasi:</b> z = Σαz / Σα = ${f(saz,3)} / ${f(sa,4)}</li></ol>
+    <div class="tablewrap"><table><tr><th>Rule</th><th>α = min(…)</th><th>z</th><th>α·z</th></tr>
+    ${rows.map(r=>`<tr><td>R${r.i+1}: ${r.n1} ∧ ${r.n2} → ${r.n3}</td><td>min(${f(r.a1,4)}; ${f(r.a2,4)}) = <b>${f(r.al,4)}</b></td><td>${r.zs} = ${f(r.z,2)}</td><td>${f(r.al*r.z,2)}</td></tr>`).join("")}
+    <tr><td><b>Σ</b></td><td><b>${f(sa,4)}</b></td><td></td><td><b>${f(saz,2)}</b></td></tr></table></div>
+    <div class="box tip">Hasil: z = <b>${sa?f(saz/sa,2):"tidak terdefinisi (Σα = 0)"}</b></div>`;
+  };
+  load();
+}
+
+return {render};
+})();
+
+</script>
+<script>
+/* Router dan tampilan utama. Hash: #home, #materi/<id>/<n>, #latihan/<id|semua>, #kuis, #lab/<nama>, #rumus */
+(function(){
+const M = window.MATERI;
+const ORDER = ["sp","cf","fz"];
+const COLOR = {sp:"var(--sp)", cf:"var(--cf)", fz:"var(--fz)"};
+const SHORT = {sp:"Sistem Pakar", cf:"Ketidakpastian", fz:"Fuzzy", quiz:"Soal Quiz AI + mirip"};
+const app = document.getElementById("app");
+const KEY = "uasAI.progress.v1";
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+let prog = load();
+prog.read = prog.read || {}; prog.solved = prog.solved || {}; prog.last = prog.last || null; prog.quiz = prog.quiz || {};
+
+function readCount(id){ return M[id].entries.filter((_,i)=>prog.read[id+":"+i]).length; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- Beranda ---------- */
+function home(){
+  const cards = ORDER.map(id=>{
+    const m = M[id], n = m.entries.length, r = readCount(id);
+    const lat = LATIHAN.filter(x=>x.m===id).length;
+    return `<div class="card mcard" style="--c:${COLOR[id]}">
+      <h3>${m.judul}</h3><p class="muted">${m.sub}</p>
+      <div class="bar"><span style="width:${Math.round(r/n*100)}%"></span></div>
+      <p class="muted" style="margin:0 0 10px">${r} dari ${n} bagian sudah dipahami · ${lat} soal latihan</p>
+      <div class="btnrow"><a class="btn" href="#materi/${id}">Belajar</a><a class="btn ghost" href="#latihan/${id}">Latihan</a></div>
+    </div>`;
+  }).join("");
+  const last = prog.last ? `<p><a class="btn ok" href="#materi/${prog.last.id}/${prog.last.i}">Lanjutkan: ${esc(M[prog.last.id].entries[prog.last.i].t)}</a></p>` : "";
+  app.innerHTML = `
+  <section class="hero"><div class="dots"><span style="background:var(--coral)"></span><span style="background:var(--purple)"></span><span style="background:var(--orange)"></span><span style="background:#fff"></span><span style="background:var(--teal)"></span></div><h1>Persiapan UAS Kecerdasan Buatan</h1>
+  <p>Penjelasan setiap halaman slide dengan bahasa sederhana, latihan soal dengan cara jawab langkah demi langkah, kuis, dan kalkulator untuk mengecek hitunganmu.</p>${last}</section>
+  <div class="grid3">${cards}</div>
+  <div class="card" style="margin-top:20px;background:var(--mint)"><h3 style="margin-top:0">Soal dari Quiz AI</h3><p>Semua soal dari PDF Quiz AI sudah masuk, lengkap dengan kunci, cara jawab, dan soal yang mirip.</p><div class="btnrow"><a class="btn" href="#latihan/quiz">Latihan Quiz AI</a><a class="btn ghost" href="#kuis">Kuis (pilih "Soal Quiz AI + mirip")</a></div></div>
+  <div class="card" style="margin-top:20px"><h3>Cara belajar yang disarankan</h3>
+  <ol class="howto">
+    <li><b>Baca materi</b> per bagian. Nomor di label (mis. "hal. 16") adalah nomor halaman PDF, jadi bisa dibuka berdampingan dengan slide. Tekan <b>Sudah paham</b> untuk menandai progres.</li>
+    <li><b>Kerjakan latihan</b> dulu di kertas, masukkan jawabanmu untuk dicek, baru buka <b>cara jawab</b> satu langkah demi satu langkah.</li>
+    <li><b>Kuis</b> 10 soal acak untuk konsep dan hitungan cepat. Ulangi sampai skor stabil di atas 80%.</li>
+    <li>Pakai <b>Lab Hitung</b> untuk membuat soal sendiri dan mengecek jawaban (CF, Bayes, fungsi keanggotaan, Tsukamoto, chaining).</li>
+    <li>Sehari sebelum UAS, baca halaman <b>Rumus</b>.</li>
+  </ol>
+  <div class="btnrow"><button class="btn ghost" id="resetBtn">Hapus semua progres</button></div></div>`;
+  document.getElementById("resetBtn").onclick = ()=>{ if(confirmReset()){ prog={read:{},solved:{},last:null,quiz:{}}; save(prog); home(); } };
+}
+function confirmReset(){ const b=document.getElementById("resetBtn"); if(b.dataset.c){ return true; } b.dataset.c="1"; b.textContent="Klik sekali lagi untuk menghapus"; return false; }
+
+/* ---------- Materi ---------- */
+function materi(id, i){
+  if(!M[id]) id = "sp";
+  const m = M[id]; i = Math.max(0, Math.min(m.entries.length-1, parseInt(i)||0));
+  const e = m.entries[i];
+  prog.last = {id, i}; save(prog);
+  const tabs = ORDER.map(k=>`<a href="#materi/${k}" style="--c:${COLOR[k]}" class="${k===id?'active':''}">${SHORT[k]} (${readCount(k)}/${M[k].entries.length})</a>`).join("");
+  const side = m.entries.map((x,j)=>`<a href="#materi/${id}/${j}" class="${j===i?'active':''} ${prog.read[id+':'+j]?'done':''}"><span class="pg">hal. ${x.p}</span><span>${x.t}</span></a>`).join("");
+  const isRead = !!prog.read[id+":"+i];
+  app.innerHTML = `<div class="mtabs">${tabs}</div>
+  <div class="layout"><aside class="card side">${side}</aside>
+  <article class="card content">
+    <p class="muted" style="margin:0">${m.judul}</p>
+    <h2><span class="pgtag">hal. ${e.p}</span>${e.t}</h2>
+    <div class="tablewrap">${e.h}</div>
+    <div class="navrow">
+      <span>${i>0?`<a class="btn ghost" href="#materi/${id}/${i-1}">← Sebelumnya</a>`:""}</span>
+      <button class="btn ${isRead?'ok':''}" id="readBtn">${isRead?'✓ Sudah paham':'Sudah paham'}</button>
+      <span>${i<m.entries.length-1?`<a class="btn" href="#materi/${id}/${i+1}">Berikutnya →</a>`:`<a class="btn" href="#latihan/${id}">Ke latihan →</a>`}</span>
+    </div>
+  </article></div>`;
+  document.getElementById("readBtn").onclick = ()=>{
+    const k=id+":"+i; if(prog.read[k]) delete prog.read[k]; else prog.read[k]=1; save(prog);
+    if(prog.read[k] && i<m.entries.length-1) location.hash = `#materi/${id}/${i+1}`; else materi(id,i);
+  };
+  const act = app.querySelector(".side a.active"); if(act) act.scrollIntoView({block:"nearest"});
+  window.scrollTo(0,0);
+}
+
+/* ---------- Latihan ---------- */
+function latihan(filter){
+  filter = filter || "semua";
+  const list = LATIHAN.map((s,idx)=>({s,idx})).filter(o=>filter==="semua"||(filter==="quiz"?o.s.quiz:o.s.m===filter));
+  const fl = ["semua",...ORDER,"quiz"].map(k=>`<a href="#latihan/${k}" class="${k===filter?'active':''}">${k==="semua"?"Semua":SHORT[k]}</a>`).join("");
+  app.innerHTML = `<h1>Latihan Soal dan Cara Jawab</h1>
+  <p class="muted">Kerjakan dulu di kertas. Masukkan jawaban (pakai titik atau koma untuk desimal) untuk dicek, lalu buka langkah-langkahnya satu per satu.</p>
+  <div class="filter">${fl}</div>
+  ${list.map(({s,idx},n)=>`
+   <div class="card soal" id="s${idx}">
+     <div class="meta"><span class="tag" style="--c:${COLOR[s.m]}">${SHORT[s.m]}</span>${esc(s.sumber||"")} ${prog.solved[idx]?'· <b style="color:var(--ok)">✓ sudah benar</b>':''}</div>
+     <h3>${n+1}. ${s.judul}</h3>
+     <div>${s.soal}</div>
+     <div class="btnrow">
+       ${s.jawab!==null?`<input type="text" inputmode="decimal" placeholder="jawabanmu" data-in="${idx}"><button class="btn ghost" data-cek="${idx}">Cek</button><span class="fb" data-fb="${idx}"></span>`:""}
+       <button class="btn" data-step="${idx}">Lihat langkah 1</button>
+       <button class="btn ghost" data-all="${idx}">Tampilkan semua</button>
+     </div>
+     <ul class="steplist" data-list="${idx}"></ul>
+   </div>`).join("")}`;
+  app.querySelectorAll("[data-cek]").forEach(b=>b.onclick=()=>{
+    const idx=+b.dataset.cek, s=LATIHAN[idx];
+    const raw=app.querySelector(`[data-in="${idx}"]`).value.trim().replace(/\s/g,"");
+    const v=parseNum(raw); const fb=app.querySelector(`[data-fb="${idx}"]`);
+    if(isNaN(v)){ fb.className="fb bad"; fb.textContent="Masukkan angka."; return; }
+    if(Math.abs(v-s.jawab)<=(s.tol||0.01)){ fb.className="fb ok"; fb.textContent="Benar! 🎉"; prog.solved[idx]=1; save(prog); }
+    else { fb.className="fb bad"; fb.textContent="Belum tepat. Cek langkahmu atau buka cara jawab."; }
+  });
+  app.querySelectorAll("[data-in]").forEach(inp=>inp.onkeydown=e=>{ if(e.key==="Enter") app.querySelector(`[data-cek="${inp.dataset.in}"]`).click(); });
+  const show=(idx,all)=>{
+    const s=LATIHAN[idx], ul=app.querySelector(`[data-list="${idx}"]`), btn=app.querySelector(`[data-step="${idx}"]`);
+    let k=ul.children.length; const total=s.langkah.length+1;
+    const add=()=>{ if(k<s.langkah.length){ ul.insertAdjacentHTML("beforeend",`<li><b>Langkah ${k+1}.</b> ${s.langkah[k]}</li>`);} else if(k===s.langkah.length){ ul.insertAdjacentHTML("beforeend",`<li class="final"><b>Jawaban.</b> ${s.akhir}</li>`);} k++; };
+    if(all){ while(k<total) add(); } else if(k<total) add();
+    btn.textContent = k>=total ? "Selesai" : (k===s.langkah.length ? "Lihat jawaban akhir" : `Lihat langkah ${k+1}`);
+    btn.disabled = k>=total;
+  };
+  app.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>show(+b.dataset.step,false));
+  app.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>show(+b.dataset.all,true));
+}
+function parseNum(s){
+  if(!s) return NaN;
+  // "99.091" atau "4.983" sebagai ribuan bila >3 digit setelah titik tidak masuk akal; terima koma sebagai desimal
+  if(/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,"").replace(",",".");
+  else s=s.replace(",",".");
+  s=s.replace("−","-");
+  return parseFloat(s);
+}
+window.parseNum = parseNum;
+
+/* ---------- Kuis ---------- */
+let Q = null;
+function kuis(){
+  if(!Q || Q.done===undefined){ return kuisStart(); }
+  kuisRender();
+}
+function kuisStart(){
+  const opts = ["semua","quiz",...ORDER].map(k=>`<option value="${k}">${k==="semua"?"Semua materi":SHORT[k]}</option>`).join("");
+  const best = Object.entries(prog.quiz).map(([k,v])=>`${k==="semua"?"Semua":SHORT[k]}: ${v}%`).join(" · ");
+  app.innerHTML = `<h1>Kuis Pilihan Ganda</h1><div class="card">
+   <p>10 soal acak per materi. Pilih <b>Soal Quiz AI + mirip</b> untuk mengerjakan semua soal dari PDF Quiz AI beserta soal sejenisnya. Setelah menjawab, pembahasan langsung muncul.</p>
+   <div class="form"><label>Materi<select id="qm">${opts}</select></label><button class="btn" id="qgo">Mulai kuis</button></div>
+   ${best?`<p class="muted">Skor terbaik: ${best}</p>`:""}</div>`;
+  document.getElementById("qgo").onclick=()=>{
+    const m=document.getElementById("qm").value;
+    const pool=KUIS.filter(q=>m==="semua"||(m==="quiz"?q.quiz:q.m===m)).slice();
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    Q={m, qs:pool.slice(0,m==="quiz"?pool.length:10), i:0, benar:0, done:false, answered:false};
+    kuisRender();
+  };
+}
+function kuisRender(){
+  if(Q.done){
+    const pct=Math.round(Q.benar/Q.qs.length*100);
+    if(!prog.quiz[Q.m] || pct>prog.quiz[Q.m]){ prog.quiz[Q.m]=pct; save(prog); }
+    app.innerHTML=`<h1>Hasil Kuis</h1><div class="card"><div class="score">${Q.benar}/${Q.qs.length}</div><p>${pct>=80?"Mantap, kamu siap! 💪":pct>=60?"Lumayan. Ulangi materi yang salah, lalu coba lagi.":"Baca ulang materinya dulu, lalu coba lagi ya."}</p>
+    <div class="btnrow"><button class="btn" id="again">Kuis baru</button><a class="btn ghost" href="#materi/${(Q.m==="semua"||Q.m==="quiz")?"sp":Q.m}">Baca materi</a></div></div>`;
+    document.getElementById("again").onclick=()=>{Q=null;kuisStart();};
+    return;
+  }
+  const q=Q.qs[Q.i];
+  app.innerHTML=`<h1>Kuis</h1><div class="card">
+   <p class="qprog">Soal ${Q.i+1} dari ${Q.qs.length} · Benar: ${Q.benar} · <span class="tag" style="--c:${COLOR[q.m]}">${SHORT[q.m]}</span></p>
+   <h3>${esc(q.q)}</h3>
+   ${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}
+   <div id="qexp"></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k; app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(+x.dataset.k===q.a) x.classList.add("right");});
+    if(k===q.a) Q.benar++; else b.classList.add("wrong");
+    document.getElementById("qexp").innerHTML=`<div class="box ${k===q.a?'tip':'warn'}"><b>${k===q.a?'Benar.':'Kurang tepat.'}</b> ${esc(q.e)}</div>
+      <button class="btn" id="qnext">${Q.i<Q.qs.length-1?'Soal berikutnya →':'Lihat hasil'}</button>`;
+    document.getElementById("qnext").onclick=()=>{ Q.i++; if(Q.i>=Q.qs.length) Q.done=true; kuisRender(); };
+  });
+}
+
+/* ---------- Rumus ---------- */
+function rumus(){
+  app.innerHTML=`<h1>Ringkasan Rumus dan Konsep</h1>
+  <div class="card" style="--c:var(--sp)"><h2>Sistem Pakar</h2>
+  <table><tr><th>Forward chaining</th><th>Backward chaining</th></tr>
+  <tr><td>Fakta → goal · data-driven · bottom-up · BFS · uji semua aturan · planning, monitoring, control, interpretasi</td><td>Goal → fakta · goal-driven · top-down · DFS · uji aturan yang perlu · diagnosis, preskripsi, debugging</td></tr></table>
+  <p><b>Struktur:</b> knowledge base (aturan), database/working memory (fakta), inference engine, knowledge acquisition, explanation subsystem, user interface.</p>
+  <p><b>Aturan:</b> IF = antecedent/premise, THEN = consequent/conclusion. AND = semua benar, OR = cukup satu.</p></div>
+  <div class="card" style="margin-top:16px"><h2>Certainty Factor</h2>
+  <div class="formula">Satu premis: CF(H) = CF(E) × CF(rule), jika CF(E) &gt; 0; selain itu 0<br>AND: CF premis = min · OR: CF premis = max<br>
+  Gabung (+,+): CF1 + CF2(1 − CF1)<br>Gabung (−,−): CF1 + CF2(1 + CF1)<br>Gabung beda tanda: (CF1 + CF2) / (1 − min{|CF1|,|CF2|})<br>
+  MB = (max{P(H|E),P(H)} − P(H)) / (1 − P(H)) · MD = (P(H) − min{P(H|E),P(H)}) / P(H) · CF = (MB − MD)/(1 − min{MB,MD})</div>
+  <p>Urutan: CF premis → cek tanda → kalikan → gabung dua-dua. Hasil 2 desimal.</p></div>
+  <div class="card" style="margin-top:16px"><h2>Peluang dan Bayes</h2>
+  <div class="formula">P(A|B) = P(A∩B)/P(B) · P(A∪B) = P(A)+P(B)−P(A∩B) · independen: P(A∩B)=P(A)P(B)<br>
+  Bayes: P(A|B) = P(B|A)P(A) / P(B)<br>Peluang total: P(B) = Σ P(B|Ai)P(Ai) = P(B|A)P(A) + P(B|¬A)P(¬A)<br>
+  Banyak hipotesis: P(Ai|B) = P(B|Ai)P(Ai) / Σ P(B|Aj)P(Aj)<br>Banyak bukti (bebas bersyarat): P(Ai|B1..Bn) ∝ P(Ai) Π P(Bk|Ai), lalu normalisasi</div>
+  <p>Prior P(A) · Likelihood P(B|A) · Posterior P(A|B). Tiga aksioma: 0 ≤ P ≤ 1; total = 1; mutually exclusive dijumlahkan.</p></div>
+  <div class="card" style="margin-top:16px"><h2>Fuzzy</h2>
+  <div class="formula">Linier naik: (x − a)/(b − a) · Linier turun: (b − x)/(b − a)<br>
+  Segitiga(a,b,c): (x − a)/(b − a) naik, (c − x)/(c − b) turun<br>Trapesium(a,b,c,d): naik, 1 di [b,c], (d − x)/(d − c) turun<br>
+  Kurva-S naik: 2((x−α)/(γ−α))² untuk x ≤ β; 1 − 2((γ−x)/(γ−α))² untuk x ≥ β; β = (α+γ)/2<br>
+  Kurva-S turun: 1 − 2((x−α)/(γ−α))² untuk x ≤ β; 2((γ−x)/(γ−α))² untuk x ≥ β<br>
+  AND = min · OR = max · NOT = 1 − µ<br>Tsukamoto: α = min(µA, µB) · turun z = zmax − α(zmax − zmin) · naik z = zmin + α(zmax − zmin) · z* = Σαz / Σα</div>
+  <p>Empat tahap: fuzzifikasi → basis pengetahuan → inferensi → defuzzifikasi. Mamdani: centroid; Sugeno & Tsukamoto: rata-rata terbobot.</p></div>
+  <div class="btnrow"><button class="btn ghost" onclick="window.print()">Cetak halaman ini</button></div>`;
+}
+
+/* ---------- Router ---------- */
+function route(){
+  const h = location.hash.replace(/^#/,"") || "home";
+  const [a,b,c] = h.split("/");
+  document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active", x.dataset.nav===a));
+  document.getElementById("mainNav").classList.remove("open");
+  if(a==="materi") materi(b||"sp", c||0);
+  else if(a==="latihan") { latihan(b); window.scrollTo(0,0); }
+  else if(a==="kuis") { Q=null; kuisStart(); }
+  else if(a==="lab") { window.LAB.render(app, b||"chaining"); window.scrollTo(0,0); }
+  else if(a==="rumus") { rumus(); window.scrollTo(0,0); }
+  else { home(); window.scrollTo(0,0); }
+}
+document.getElementById("menuBtn").onclick=()=>document.getElementById("mainNav").classList.toggle("open");
+window.addEventListener("hashchange", route);
+route();
+})();
+
+</script>
+</body>
+</html>
